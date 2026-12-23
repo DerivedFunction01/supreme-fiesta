@@ -7,7 +7,6 @@ import os
 import pickle
 import time
 from array import array
-from bisect import bisect_right
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -35,10 +34,6 @@ _REGISTER_KNOWNS_CSV = REPO_ROOT / "register" / "knowns.csv"
 KNOWNS_CSV = Path(
     os.environ.get("DERIVATIVE_USER_KNOWNS_CSV")
     or (_HF_KNOWNS_CSV if _HF_KNOWNS_CSV.exists() else _REGISTER_KNOWNS_CSV)
-)
-SENT_ENDS_PKL = Path(
-    os.environ.get("DERIVATIVE_USER_SENT_ENDS_PKL")
-    or (REPO_ROOT / "var" / "cache" / "sent_ends_n6050.pkl")
 )
 
 
@@ -87,8 +82,6 @@ class EFTSRule:
     pos: EFTSQuery
     neg: tuple[EFTSQuery, ...] = ()
     tier: str = "standard"  # "strong" | "standard"
-    scope: str = "doc"  # "doc" | "sent_fy2" | "sent_fy5" | "sent_pos"
-    sent_neg: tuple[EFTSQuery, ...] = ()
     era_max: int | None = None
     min_hits: int = 1
     local_neg: tuple[EFTSQuery, ...] = ()
@@ -204,7 +197,6 @@ class EFTSIndex:
     def __init__(
         self,
         pkl_path: Path | None = None,
-        sent_ends_path: Path | None = None,
         duckdb_path: Path | None = None,
     ) -> None:
         t0 = time.time()
@@ -268,16 +260,6 @@ class EFTSIndex:
         self.fy_strs = [str(m["fy"]) for m in self.meta]
         self.fy_m1_strs = [str(m["fy"] - 1) for m in self.meta]
         self.fy_p1_strs = [str(m["fy"] + 1) for m in self.meta]
-        env_sent = os.environ.get("DERIVATIVE_USER_SENT_ENDS_PKL")
-        resolved_sent = (
-            Path(sent_ends_path)
-            if sent_ends_path is not None
-            else (Path(env_sent) if env_sent else None)
-        )
-        if resolved_sent is not None and resolved_sent.exists():
-            self.sent_ends = pickle.loads(resolved_sent.read_bytes())
-        else:
-            self.sent_ends = None
         self.load_secs = time.time() - t0
 
     def _load_duck_tok(self, tok: str) -> list[int] | None:
@@ -527,136 +509,6 @@ class EFTSIndex:
                     return set()
         return cur if cur is not None else set()
 
-    def _tok_sents(self, tok: str, d: int) -> set[int]:
-        pl = self._get_doc_map(tok).get(d)
-        if not pl or self.sent_ends is None:
-            return set()
-        se = self.sent_ends[d]
-        return {bisect_right(se, pos) for pos in pl}
-
-    def _phrase_sents(self, phrase: str, d: int) -> set[int]:
-        words = phrase.lower().split()
-        if not words:
-            return set()
-        if len(words) == 1:
-            tok = (
-                self._resolve_dyn_tok(words[0], d).lower()
-                if words[0].startswith("{fy")
-                else words[0]
-            )
-            return self._tok_sents(tok, d)
-        pls = []
-        for w in words:
-            tok = self._resolve_dyn_tok(w, d).lower() if w.startswith("{fy") else w
-            pl = self._get_doc_map(tok).get(d)
-            if not pl:
-                return set()
-            pls.append(pl)
-        s_sets = [set(pls[k]) for k in range(1, len(words))]
-        se = self.sent_ends[d]
-        out: set[int] = set()
-        for pos in pls[0]:
-            ok = True
-            for k, ss in enumerate(s_sets, 1):
-                if (pos + k) not in ss:
-                    ok = False
-                    break
-            if ok:
-                out.add(bisect_right(se, pos))
-        return out
-
-    def _near_sents(
-        self, left: str, right: str, width: int, d: int, ordered: bool = False
-    ) -> set[int]:
-        ltok = (
-            self._resolve_dyn_tok(left, d).lower()
-            if left.startswith("{fy")
-            else left.lower()
-        )
-        rtok = (
-            self._resolve_dyn_tok(right, d).lower()
-            if right.startswith("{fy")
-            else right.lower()
-        )
-        p1 = self._get_doc_map(ltok).get(d)
-        p2 = self._get_doc_map(rtok).get(d)
-        if not p1 or not p2 or self.sent_ends is None:
-            return set()
-        i = j = 0
-        n1, n2 = len(p1), len(p2)
-        se = self.sent_ends[d]
-        out: set[int] = set()
-        if ordered:
-            while i < n1 and j < n2:
-                a, b = p1[i], p2[j]
-                if b <= a:
-                    j += 1
-                elif (b - a) <= width:
-                    out.add(bisect_right(se, a))
-                    i += 1
-                else:
-                    i += 1
-            return out
-        while i < n1 and j < n2:
-            a, b = p1[i], p2[j]
-            if a == b:
-                i += 1
-                continue
-            dist = a - b if a > b else b - a
-            if dist <= width:
-                out.add(bisect_right(se, a))
-            if a < b:
-                i += 1
-            else:
-                j += 1
-        return out
-
-    def eval_query_sents(self, q: EFTSQuery, d: int, fy_win: int = 2) -> set[int]:
-        cur: set[int] | None = None
-        dyn_legs: list[str] = []
-        for leg in q.legs:
-            if isinstance(leg, EToken):
-                if leg.token.startswith("{fy"):
-                    dyn_legs.append(leg.token)
-                    continue
-                s = self._tok_sents(leg.token.lower(), d)
-            elif isinstance(leg, EPhrase):
-                s = self._phrase_sents(leg.text, d)
-            elif isinstance(leg, ENear):
-                s = self._near_sents(
-                    leg.left, leg.right, leg.width, d, ordered=leg.ordered
-                )
-            else:
-                continue
-            cur = s if cur is None else (cur & s)
-            if not cur:
-                return set()
-        if q.or_series:
-            or_s: set[int] = set()
-            for item in q.or_series:
-                or_s |= self._phrase_sents(item, d)
-            cur = or_s if cur is None else (cur & or_s)
-            if not cur:
-                return set()
-        if cur is None:
-            return set()
-        for dtok in dyn_legs:
-            ytok = self._resolve_dyn_tok(dtok, d)
-            fy_sents = self._tok_sents(ytok, d)
-            if not fy_sents:
-                return set()
-            if fy_win == 0:
-                cur &= fy_sents
-            else:
-                expanded: set[int] = set()
-                for fs in fy_sents:
-                    for off in range(-fy_win, fy_win + 1):
-                        expanded.add(fs + off)
-                cur &= expanded
-            if not cur:
-                return set()
-        return cur
-
     def count_primary_leg(self, q: EFTSQuery, cand: set[int]) -> dict[int, int]:
         """Count minimum occurrences across all non-{fy} ENear and EPhrase legs (fixes [EP<EN!])."""
         leg_counts: list[dict[int, int]] = []
@@ -781,7 +633,7 @@ class EFTSIndex:
     def eval_span_subtract(
         self, rule: EFTSRule, pos_docs: set[int], window: int = 12
     ) -> set[int]:
-        """Span subtraction (POS_chain - local_NEG_window) for sent_ends=None.
+        """Span subtraction (POS_chain - local_NEG_window).
         Drops a doc only when EVERY matched POS anchor occurrence falls within
         `window` tokens of a `local_neg` anchor match."""
         if not rule.local_neg or not pos_docs:
@@ -818,70 +670,10 @@ class EFTSIndex:
             pos_docs = {d for d in pos_docs if self.meta[d]["fy"] <= rule.era_max}
             if not pos_docs:
                 return set()
-        sent_map: dict[int, set[int]] | None = None
-        if rule.scope in ("sent_fy2", "sent_fy5") and self.sent_ends is not None:
-            fy_w = 5 if rule.scope == "sent_fy5" else 2
-            sent_map = {}
-            for d in pos_docs:
-                sm = self.eval_query_sents(rule.pos, d, fy_win=fy_w)
-                if sm:
-                    sent_map[d] = sm
-            pos_docs = set(sent_map.keys())
-            if not pos_docs:
-                return set()
-        elif rule.scope == "sent_pos" and self.sent_ends is not None:
-            q_nofy = EFTSQuery(
-                legs=tuple(
-                    l
-                    for l in rule.pos.legs
-                    if not (isinstance(l, EToken) and l.token.startswith("{fy"))
-                ),
-                or_series=rule.pos.or_series,
-            )
-            if q_nofy.legs or q_nofy.or_series:
-                sent_map = {}
-                for d in pos_docs:
-                    sm = self.eval_query_sents(q_nofy, d, fy_win=0)
-                    if sm:
-                        sent_map[d] = sm
-                pos_docs = set(sent_map.keys())
-                if not pos_docs:
-                    return set()
         if rule.neg:
             for nq in rule.neg:
                 excl = self.eval_query(nq, candidate_docs=pos_docs)
                 pos_docs -= excl
-                if not pos_docs:
-                    return set()
-        if rule.sent_neg and self.sent_ends is not None:
-            if sent_map is None:
-                q_nofy = EFTSQuery(
-                    legs=tuple(
-                        l
-                        for l in rule.pos.legs
-                        if not (isinstance(l, EToken) and l.token.startswith("{fy"))
-                    ),
-                    or_series=rule.pos.or_series,
-                )
-                sent_map = {
-                    d: self.eval_query_sents(q_nofy, d, fy_win=0) for d in pos_docs
-                }
-            for nq in rule.sent_neg:
-                cand_neg = self.eval_query(nq, candidate_docs=pos_docs)
-                if not cand_neg:
-                    continue
-                drop_docs = set()
-                for d in cand_neg:
-                    sm = sent_map.get(d)
-                    if not sm:
-                        continue
-                    sn = self.eval_query_sents(nq, d, fy_win=0)
-                    rem = sm - sn
-                    if not rem:
-                        drop_docs.add(d)
-                    else:
-                        sent_map[d] = rem
-                pos_docs -= drop_docs
                 if not pos_docs:
                     return set()
         if rule.local_neg:
@@ -1357,7 +1149,7 @@ class EFTSIndex:
         candidate_docs: set[int] | None = None,
         ordered: bool = True,
     ) -> set[int]:
-        """Pure positional Within-clause token span check using inv_pos (0 re, 0 sent_ends)."""
+        """Pure positional Within-clause token span check using inv_pos (0 re)."""
         out: set[int] = set()
         d1 = self.inv_docs.get(left_tok)
         p1 = self.inv_pos.get(left_tok)

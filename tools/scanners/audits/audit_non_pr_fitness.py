@@ -7,8 +7,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-os.environ.setdefault("DERIVATIVE_USER_SENT_ENDS_PKL", "/tmp/nonexistent_sent_ends.pkl")
-
 try:
     from derivative_user.foundation.paths import RootPaths as _RootPaths
 
@@ -71,7 +69,6 @@ def load_rules_from_ref(ref: str):
         )
         sub_env = dict(os.environ)
         sub_env["PYTHONPATH"] = tmpdir
-        sub_env["DERIVATIVE_USER_SENT_ENDS_PKL"] = "/tmp/nonexistent_sent_ends.pkl"
         sub = subprocess.run(
             [sys.executable, "-c", sub_code],
             cwd=tmpdir,
@@ -117,10 +114,17 @@ def check_structural_tier(rule: EFTSRule):
         for l in rule.pos.legs
     ):
         elems.add("fy_pin")
-    if rule.neg or rule.sent_neg:
+    if rule.neg:
         elems.add("inst_neg_cascade")
     trivial = len(rule.pos.legs) < 3 and len(rule.pos.or_series) == 0
     return len(elems), trivial
+
+
+def _negs(rule) -> int:
+    """Neg count across the sentence-removal boundary: base refs predating
+    the removal unpickle with a sent_neg entry in the instance dict; the
+    current face has no such field."""
+    return len(rule.neg) + len(getattr(rule, "sent_neg", ()))
 
 
 def main():
@@ -156,14 +160,11 @@ def main():
     for rc, cur_rules in RULES_BY_CLASS.items():
         base_rules = base_rules_map.get(rc, [])
         base_by_id = {r.rule_id: r for r in base_rules}
-        cur_negs_tot = sum(len(r.neg) + len(r.sent_neg) for r in cur_rules)
-        base_negs_tot = sum(len(r.neg) + len(r.sent_neg) for r in base_rules)
+        cur_negs_tot = sum(_negs(r) for r in cur_rules)
+        base_negs_tot = sum(_negs(r) for r in base_rules)
         delta_negs = cur_negs_tot - base_negs_tot
         removed_big_neg = any(
-            (
-                len(r.neg) + len(r.sent_neg) >= 15
-                and r.rule_id not in {x.rule_id for x in cur_rules}
-            )
+            (_negs(r) >= 15 and r.rule_id not in {x.rule_id for x in cur_rules})
             for r in base_rules
         )
         if removed_big_neg and delta_negs > 0:
@@ -178,7 +179,7 @@ def main():
         for r in cur_rules:
             if r.rule_id not in base_by_id:
                 n_elems, trivial = check_structural_tier(r)
-                nt = len(r.neg) + len(r.sent_neg)
+                nt = _negs(r)
                 if trivial:
                     errors.append(
                         f"[TRIVIAL_FRAGMENT] {rc.upper()} {r.rule_id}: <3 legs and no or_series"
@@ -201,10 +202,6 @@ def main():
                 ):
                     errors.append(
                         f"[MH1_BANNED] {rc.upper()} {r.rule_id}: min_hits={r.min_hits} < 2 banned (require min_hits >= 2)"
-                    )
-                if r.sent_neg:
-                    errors.append(
-                        f"[DEAD_SENT_NEG_BANNED] {rc.upper()} {r.rule_id}: sent_neg is dead under sent_ends=None (use scoped neg)"
                     )
                 has_or = len(r.pos.or_series) >= 2 and all(
                     len(s.split()) <= 3 for s in r.pos.or_series
@@ -231,7 +228,7 @@ def main():
                 added_rules.append((rc, r))
             else:
                 br = base_by_id[r.rule_id]
-                if len(r.neg) + len(r.sent_neg) > len(br.neg) + len(br.sent_neg):
+                if _negs(r) > _negs(br):
                     modified_neg_rules.append((rc, br, r))
 
     if added_rules or modified_neg_rules:

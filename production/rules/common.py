@@ -8,7 +8,6 @@ __all__ = [
     "EToken",
     "EPhrase",
     "ENear",
-    "LONG_PHRASE_EXCEPTIONS",
     "SHARED_NEG_01",
     "SHARED_NEG_02",
     "SHARED_NEG_03",
@@ -102,26 +101,3 @@ SHARED_NEG_12 = (
     EFTSQuery(legs=(EToken("cftc"),)),
     EFTSQuery(legs=(EPhrase("normal purchases"), EPhrase("normal sales"))),
 )
-
-LONG_PHRASE_EXCEPTIONS = {
-    ("eq_v237_warr_liab_fv_mark_ord", "warrants classified as equity"): {
-        "firm_overfit_check": "PASS (generic US GAAP ASC 815 / EITF 00-19 equity-classification boilerplate, 0 firm-specific terms)",
-        "non_cartesian_proof": "PASS (single contiguous 4-word accounting exclusion phrase)",
-        "explicit_reason": "Excludes non-derivative equity-classified warrants from EQ derivative-liability rule eq_v237_warr_liab_fv_mark_ord",
-    },
-    ("eq_v237_warr_liab_fv_mark_ord", "classified in stockholders equity"): {
-        "firm_overfit_check": "PASS (generic US GAAP ASC 815 balance-sheet classification boilerplate, 0 firm-specific terms)",
-        "non_cartesian_proof": "PASS (single contiguous 4-word accounting exclusion phrase)",
-        "explicit_reason": "Excludes equity-classified warrants in stockholders equity from EQ derivative-liability rule eq_v237_warr_liab_fv_mark_ord",
-    },
-    ("ir_v555_treasury_lock_cpty_notl_m2", "did not have any"): {
-        "firm_overfit_check": "PASS (generic negative-attestation boilerplate, 0 firm-specific terms)",
-        "non_cartesian_proof": "PASS (single contiguous 4-word negative-attestation exclusion phrase)",
-        "explicit_reason": "Excludes no-derivative negative attestations from IR treasury-lock rule ir_v555_treasury_lock_cpty_notl_m2",
-    },
-    ("ir_v555_ir_futures_desig_hedge_m2", "did not have any"): {
-        "firm_overfit_check": "PASS (generic negative-attestation boilerplate, 0 firm-specific terms)",
-        "non_cartesian_proof": "PASS (single contiguous 4-word negative-attestation exclusion phrase)",
-        "explicit_reason": "Excludes no-derivative negative attestations from IR futures rule ir_v555_ir_futures_desig_hedge_m2",
-    },
-}

@@ -4,11 +4,10 @@ from production.efts_pure_scorer import EFTSIndex, EFTSQuery, EFTSRule, ENear, E
 
 
 class _MiniIndex(EFTSIndex):
-    """Minimal in-memory EFTSIndex (sent_ends=None) for span-subtraction tests."""
+    """Minimal in-memory EFTSIndex for span-subtraction tests."""
 
     def __init__(self, docs_tokens):
         self.meta = {d: {"fy": 2021, "cik": str(1000 + d)} for d in docs_tokens}
-        self.sent_ends = None
         self._pos = {}
         for d, toks in docs_tokens.items():
             for i, tok in enumerate(toks):

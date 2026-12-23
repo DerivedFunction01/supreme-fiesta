@@ -35,7 +35,6 @@ from production.efts_pure_rules import RULES_BY_CLASS
 from production.efts_pure_scorer import ENear, EPhrase, EToken
 
 VALID_CLASSES = ("IR", "FX", "CP", "CR", "EQ")
-VALID_SCOPES = ("doc", "sent_fy2", "sent_fy5", "sent_pos")
 VALID_TIERS = ("strong", "standard", "tier1", "tier1_5", "tier2", "tier3", "tier4")
 MAX_PRICED_WIDTH = max(PRICED_WIDTHS) if PRICED_WIDTHS else 8
 REQUIRED_TARGET_STATES = (
@@ -90,8 +89,6 @@ def main() -> None:
             seen_ids.add(r.rule_id)
             if r.risk_class.upper() != rc:
                 errors.append(f"[CLASS_MISMATCH] {r.rule_id}: {r.risk_class} != {rc}")
-            if r.scope not in VALID_SCOPES:
-                errors.append(f"[INVALID_SCOPE] {r.rule_id}: {r.scope!r}")
             if r.tier not in VALID_TIERS:
                 errors.append(f"[INVALID_TIER] {r.rule_id}: {r.tier!r}")
             if not r.pos.legs and not r.pos.or_series:

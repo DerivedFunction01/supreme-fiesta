@@ -26,6 +26,7 @@ from tools.scanners.mechanics import (
     csv_loader,
     fire_materialization,
     json_io,
+    sentence_level,
     sql_interpolation,
     uncompiled_regex,
     whole_file_read,
@@ -76,6 +77,7 @@ SCANNERS = [
     whole_file_read,
     uncompiled_regex,
     sql_interpolation,
+    sentence_level,
 ]
 
 

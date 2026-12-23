@@ -1,19 +1,9 @@
 """Aggregates EQ rules from instrument-family and era modules in canonical order."""
 
-from production.rules.eq.convertible import RULES as _CONVERTIBLE_RULES
 from production.rules.eq.core import RULES as _CORE_RULES
-from production.rules.eq.forwards_swaps import RULES as _FORWARDS_SWAPS_RULES
-from production.rules.eq.legacy_era import RULES as _LEGACY_ERA_RULES
-from production.rules.eq.warrants import RULES as _WARRANTS_RULES
 
 _ALL_BY_ID = {}
-_MODULE_ORDER = (
-    _WARRANTS_RULES,
-    _CONVERTIBLE_RULES,
-    _FORWARDS_SWAPS_RULES,
-    _LEGACY_ERA_RULES,
-    _CORE_RULES,
-)
+_MODULE_ORDER = (_CORE_RULES,)
 for _group in _MODULE_ORDER:
     for _rule in _group:
         if _rule.rule_id in _ALL_BY_ID:

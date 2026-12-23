@@ -27,7 +27,6 @@ def _make_synthetic_index(docs_tokens):
     idx.fy_strs = [str(m["fy"]) for m in idx.meta]
     idx.fy_m1_strs = [str(m["fy"] - 1) for m in idx.meta]
     idx.fy_p1_strs = [str(m["fy"] + 1) for m in idx.meta]
-    idx.sent_ends = None
     for d, (_, toks) in enumerate(docs_tokens):
         per_tok = {}
         for pos, tok in enumerate(toks):
@@ -165,7 +164,7 @@ class TestEFTSScorerLifecycle(unittest.TestCase):
         for rc, rules in RULES_BY_CLASS.items():
             for r in rules:
                 self.assertFalse(
-                    r.min_hits == 1 and len(r.neg) == 0 and len(r.sent_neg) == 0,
+                    r.min_hits == 1 and len(r.neg) == 0,
                     f"mh=1/nq=0: {rc}:{r.rule_id}",
                 )
                 if r.min_hits > 1:

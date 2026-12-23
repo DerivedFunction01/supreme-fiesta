@@ -9,7 +9,6 @@ from production.efts_token_matcher import tokenize_alnum
 
 class _MiniIndex(EFTSIndex):
     def __init__(self, docs):
-        self.sent_ends = []
         self.meta = []
         self.fy_strs = []
         self.fy_m1_strs = []
@@ -24,7 +23,6 @@ class _MiniIndex(EFTSIndex):
             self.fy_m1_strs.append(str(fy - 1))
             self.fy_p1_strs.append(str(fy + 1))
             toks = tokenize_alnum(text)
-            self.sent_ends.append([len(toks)])
             pm = defaultdict(list)
             for pos, tok in enumerate(toks):
                 pm[tok].append(pos)
@@ -53,11 +51,6 @@ class TestDynamicEPhrase(unittest.TestCase):
         self.assertEqual(self.idx._match_phrase_docs("december 31 {fy_m1}"), {0})
         self.assertEqual(self.idx._match_phrase_docs("december 31 {fy}"), {1})
         self.assertEqual(self.idx._match_phrase_docs("december 31 {fy_p1}"), {2})
-
-    def test_phrase_sents_dynamic(self):
-        self.assertEqual(self.idx._phrase_sents("december 31 {fy_m1}", 0), {0})
-        self.assertEqual(self.idx._phrase_sents("december 31 {fy_m1}", 1), set())
-        self.assertEqual(self.idx._phrase_sents("{fy_m1}", 3), {0})
 
     def test_eval_rule_with_dynamic_ephrase(self):
         rule = EFTSRule(

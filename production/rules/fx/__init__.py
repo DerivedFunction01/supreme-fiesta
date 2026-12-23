@@ -1,16 +1,12 @@
 """Aggregates FX rules from instrument-family and era modules in canonical order."""
 
-from production.rules.fx.core import RULES as _CORE_RULES
 from production.rules.fx.forwards import RULES as _FORWARDS_RULES
-from production.rules.fx.legacy_era import RULES as _LEGACY_ERA_RULES
 from production.rules.fx.swaps_options import RULES as _SWAPS_OPTIONS_RULES
 
 _ALL_BY_ID = {}
 _MODULE_ORDER = (
     _FORWARDS_RULES,
     _SWAPS_OPTIONS_RULES,
-    _LEGACY_ERA_RULES,
-    _CORE_RULES,
 )
 for _group in _MODULE_ORDER:
     for _rule in _group:

@@ -1,15 +1,9 @@
 """Aggregates CR rules from instrument-family and era modules in canonical order."""
 
-from production.rules.cr.cds_trs import RULES as _CDS_TRS_RULES
 from production.rules.cr.core import RULES as _CORE_RULES
-from production.rules.cr.legacy_era import RULES as _LEGACY_ERA_RULES
 
 _ALL_BY_ID = {}
-_MODULE_ORDER = (
-    _CDS_TRS_RULES,
-    _LEGACY_ERA_RULES,
-    _CORE_RULES,
-)
+_MODULE_ORDER = (_CORE_RULES,)
 for _group in _MODULE_ORDER:
     for _rule in _group:
         if _rule.rule_id in _ALL_BY_ID:

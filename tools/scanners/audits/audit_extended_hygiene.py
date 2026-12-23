@@ -372,45 +372,19 @@ def main() -> None:
     doc_count = 0
     unpinned_count = 0
     uncertified_gt3 = 0
-    unregistered_doc = 0
     coreless_count = 0
     bow_count = 0
-    sent_pos_bare_fy = 0
     mh1_nq0_count = 0
     ep_before_en_count = 0
     firm_brand_count = 0
 
     for rc, rules in RULES_BY_CLASS.items():
         for r in rules:
-            if r.scope == "doc":
-                doc_count += 1
-                unregistered_doc += 1
-                errors.append(
-                    f"[DOC_SCOPE_BANNED] {rc}:{r.rule_id} uses scope='doc' (banned per §10.10)"
-                )
+            doc_count += 1
 
-            if r.scope in (
-                "sent_pos",
-                "sent_fy2",
-                "sent_fy5",
-                "doc",
-            ) and not has_fy_pin(r.pos):
+            if not has_fy_pin(r.pos):
                 unpinned_count += 1
-                errors.append(
-                    f"[UNPINNED_FY] {rc}:{r.rule_id} ({r.scope}) lacks {{fy}} pin"
-                )
-
-            if r.scope == "sent_pos":
-                has_near_fy = any(
-                    isinstance(l, ENear)
-                    and (l.left in FY_TOKENS or l.right in FY_TOKENS)
-                    for l in r.pos.legs
-                )
-                if not has_near_fy:
-                    sent_pos_bare_fy += 1
-                    errors.append(
-                        f"[SENT_POS_BARE_FY] {rc}:{r.rule_id} sent_pos lacks ENear(..., '{{fy}}', <=8)"
-                    )
+                errors.append(f"[UNPINNED_FY] {rc}:{r.rule_id} lacks {{fy}} pin")
 
             if not has_strict_core(r.pos):
                 coreless_count += 1
@@ -427,12 +401,11 @@ def main() -> None:
             if (
                 r.min_hits == 1
                 and len(r.neg) == 0
-                and len(r.sent_neg) == 0
                 and len(getattr(r, "local_neg", ())) == 0
             ):
                 mh1_nq0_count += 1
                 errors.append(
-                    f"[MH1_NQ0] {rc}:{r.rule_id} has min_hits=1 and zero neg/sent_neg/local_neg exclusions"
+                    f"[MH1_NQ0] {rc}:{r.rule_id} has min_hits=1 and zero neg/local_neg exclusions"
                 )
 
             if has_ep_before_en(r):
@@ -444,7 +417,6 @@ def main() -> None:
             for slot_name, qs in (
                 ("pos", (r.pos,)),
                 ("neg", r.neg),
-                ("sent_neg", r.sent_neg),
                 ("local_neg", getattr(r, "local_neg", ())),
             ):
                 for q in qs:
@@ -507,10 +479,6 @@ def main() -> None:
                 errors.append(f"[JLP_MISSING_FIELD] {key} missing {req}")
         if key not in rules_by_id:
             errors.append(f"[JLP_STALE_RULE] {key} absent from RULES_BY_CLASS")
-        elif rules_by_id[key].scope != "doc":
-            errors.append(
-                f"[JLP_NON_DOC] {key} has scope={rules_by_id[key].scope!r}, expected 'doc'"
-            )
 
     # Full-registry LONG_PHRASE_EXCEPTIONS staleness & proof validation
     for key, entry in long_exc.items():
@@ -541,14 +509,12 @@ def main() -> None:
     print("=== Extended Static Hygiene Gate ===")
     print(f"  doc_rules_count       : {doc_count} (cap <= 25)")
     print(f"  unpinned_fy_rules     : {unpinned_count}")
-    print(f"  sent_pos_bare_fy      : {sent_pos_bare_fy}")
     print(f"  coreless_rules        : {coreless_count}")
     print(f"  unordered_bow_rules   : {bow_count}")
     print(f"  mh1_nq0_rules         : {mh1_nq0_count}")
     print(f"  ep_before_en_rules    : {ep_before_en_count}")
     print(f"  firm_brand_rules      : {firm_brand_count}")
     print(f"  uncertified_gt3_words : {uncertified_gt3}")
-    print(f"  unregistered_doc_rules: {unregistered_doc}")
     print(
         f"  vacuous_registries    : {sum(1 for e in errors if e.startswith('[VACUOUS_REGISTRY]'))}"
     )

@@ -1,7 +1,6 @@
 """Modular EFTS pure rule definitions organized by risk class, instrument family, and era."""
 
 from production.rules.common import (
-    LONG_PHRASE_EXCEPTIONS,
     EFTSQuery,
     EFTSRule,
     ENear,
@@ -28,7 +27,6 @@ __all__ = [
     "EToken",
     "EPhrase",
     "ENear",
-    "LONG_PHRASE_EXCEPTIONS",
     "IR_RULES",
     "FX_RULES",
     "CP_RULES",

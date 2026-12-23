@@ -246,12 +246,6 @@ def main():
                     file=sys.stderr,
                 )
                 sys.exit(1)
-            if not data.get("stage_b_sent_ends_reconciled"):
-                print(
-                    f"FAIL: {pf.name} missing stage_b_sent_ends_reconciled=true",
-                    file=sys.stderr,
-                )
-                sys.exit(1)
             if data.get("gen2_draws_checked", 0) < 75:
                 print(
                     f"FAIL: {pf.name} gen2_draws_checked={data.get('gen2_draws_checked')} < 75",

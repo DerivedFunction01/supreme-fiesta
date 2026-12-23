@@ -2770,3 +2770,28 @@ does not stand until re-priced under it.
   and the rule face): a workspace absolute path, a foreign
   config key, or a cache-layout default in that layer is a
   defect of the same class as a side-local scanner.
+- **11.R10 Evaluation is doc-level only**: the production
+  core carries no sentence-level evaluation. No
+  sentence-scoped rule stands in the rule face, no
+  sentence-ends store is loaded or consumed, no code path
+  dispatches on a sentence scope, no sentence guard
+  attaches to a rule, and no flag, parameter, or config
+  key toggles sentence-level behavior; the enabling code
+  is the defect, not the data alone, so a sentence form
+  re-enters the core only by removing this rule and its
+  check together. A sentence form may be presented at
+  exactly one surface: PseudoSentenceTranslator, the
+  wrapper class specified by Lane AY, which accepts a
+  sentence-form rule and emits an explicit doc-level NEAR
+  query, and nowhere else; pseudo-sentence queries exist
+  only as inputs to that wrapper, and the wrapper emits
+  doc-level NEAR only. The check is
+  tools/scanners/mechanics/sentence_level.py, registered
+  in the scanner run under the same form as the other
+  mechanics scanners: it convicts a sentence-scoped rule,
+  a scope dispatch, a sentence-ends consumer, a sentence
+  guard, a sentence dispatch, and a sentence toggle
+  anywhere in the production tree, and it is proven on
+  fictional fixtures in
+  tests/tools/test_sentence_level_scanner.py (every
+  conviction class fires; the doc-level tree passes).
