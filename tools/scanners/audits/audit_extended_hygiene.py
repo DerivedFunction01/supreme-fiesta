@@ -349,6 +349,103 @@ def has_ep_before_en(rule) -> bool:
     return False
 
 
+def rule_violations(rule, *, long_exc=None) -> list[tuple[str, str]]:
+    """Per-rule hygiene convictions for one rule, as (class, reason)
+    pairs: the callable form of main()'s per-rule checks; the face
+    compiler consumes this. Registry/face-level checks stay in main()."""
+    if long_exc is None:
+        import production.efts_pure_rules as _rules_mod
+
+        long_exc = getattr(_rules_mod, "LONG_PHRASE_EXCEPTIONS", None) or {}
+    rc = rule.risk_class
+    rid = rule.rule_id
+    out: list[tuple[str, str]] = []
+    if not has_fy_pin(rule.pos):
+        out.append(("UNPINNED_FY", f"{rc}:{rid} lacks {{fy}} pin"))
+    if not has_strict_core(rule.pos):
+        out.append(("CORELESS_RULE", f"{rc}:{rid} lacks strict derivative core in pos"))
+    if is_unordered_bow(rule.pos):
+        out.append(
+            (
+                "UNORDERED_BOW",
+                f"{rc}:{rid} uses >=3 bare ETokens with zero EPhrase/ENear",
+            )
+        )
+    if (
+        rule.min_hits == 1
+        and len(rule.neg) == 0
+        and len(getattr(rule, "local_neg", ())) == 0
+    ):
+        out.append(
+            (
+                "MH1_NQ0",
+                f"{rc}:{rid} has min_hits=1 and zero neg/local_neg exclusions",
+            )
+        )
+    if has_ep_before_en(rule):
+        out.append(
+            (
+                "EP_BEFORE_EN",
+                f"{rc}:{rid} has EPhrase before ENear with min_hits={rule.min_hits}",
+            )
+        )
+    for slot_name, qs in (
+        ("pos", (rule.pos,)),
+        ("neg", rule.neg),
+        ("local_neg", getattr(rule, "local_neg", ())),
+    ):
+        for q in qs:
+            brand_hits = _query_firm_brand_hits(q)
+            if brand_hits:
+                out.append(
+                    (
+                        "FIRM_BRAND",
+                        f"{rc}:{rid} ({slot_name}) contains firm/brand "
+                        f"token(s): {brand_hits}",
+                    )
+                )
+            for leg in q.legs:
+                if isinstance(leg, EPhrase) and len(leg.text.split()) > 3:
+                    key = (rid, leg.text)
+                    if slot_name == "pos":
+                        out.append(
+                            (
+                                "POS_GT3",
+                                f"{rid} has >3-word pos EPhrase: {leg.text!r}",
+                            )
+                        )
+                    elif key not in long_exc:
+                        out.append(
+                            (
+                                "LONG_PHRASE",
+                                f"({rid}, {leg.text!r}) missing in "
+                                "LONG_PHRASE_EXCEPTIONS",
+                            )
+                        )
+                    else:
+                        e = long_exc[key]
+                        if (
+                            not e.get("firm_overfit_check")
+                            or not e.get("non_cartesian_proof")
+                            or not e.get("explicit_reason")
+                        ):
+                            out.append(
+                                (
+                                    "LONG_PHRASE",
+                                    f"({rid}, {leg.text!r}) incomplete metadata",
+                                )
+                            )
+            for item in q.or_series:
+                if len(item.split()) > 3:
+                    out.append(
+                        (
+                            "OR_SERIES_GT3",
+                            f"{rid} has >3-word or_series: {item!r}",
+                        )
+                    )
+    return out
+
+
 def main() -> None:
     errors: list[str] = []
     long_exc = getattr(rules_mod, "LONG_PHRASE_EXCEPTIONS", None)
@@ -378,84 +475,25 @@ def main() -> None:
     ep_before_en_count = 0
     firm_brand_count = 0
 
-    for rc, rules in RULES_BY_CLASS.items():
+    for rules in RULES_BY_CLASS.values():
         for r in rules:
             doc_count += 1
-
-            if not has_fy_pin(r.pos):
-                unpinned_count += 1
-                errors.append(f"[UNPINNED_FY] {rc}:{r.rule_id} lacks {{fy}} pin")
-
-            if not has_strict_core(r.pos):
-                coreless_count += 1
-                errors.append(
-                    f"[CORELESS_RULE] {rc}:{r.rule_id} lacks strict derivative core in pos"
-                )
-
-            if is_unordered_bow(r.pos):
-                bow_count += 1
-                errors.append(
-                    f"[UNORDERED_BOW] {rc}:{r.rule_id} uses >=3 bare ETokens with zero EPhrase/ENear"
-                )
-
-            if (
-                r.min_hits == 1
-                and len(r.neg) == 0
-                and len(getattr(r, "local_neg", ())) == 0
-            ):
-                mh1_nq0_count += 1
-                errors.append(
-                    f"[MH1_NQ0] {rc}:{r.rule_id} has min_hits=1 and zero neg/local_neg exclusions"
-                )
-
-            if has_ep_before_en(r):
-                ep_before_en_count += 1
-                errors.append(
-                    f"[EP_BEFORE_EN] {rc}:{r.rule_id} has EPhrase before ENear with min_hits={r.min_hits}"
-                )
-
-            for slot_name, qs in (
-                ("pos", (r.pos,)),
-                ("neg", r.neg),
-                ("local_neg", getattr(r, "local_neg", ())),
-            ):
-                for q in qs:
-                    brand_hits = _query_firm_brand_hits(q)
-                    if brand_hits:
-                        firm_brand_count += 1
-                        errors.append(
-                            f"[FIRM_BRAND] {rc}:{r.rule_id} ({slot_name}) contains firm/brand token(s): {brand_hits}"
-                        )
-                    for leg in q.legs:
-                        if isinstance(leg, EPhrase) and len(leg.text.split()) > 3:
-                            key = (r.rule_id, leg.text)
-                            if slot_name == "pos":
-                                uncertified_gt3 += 1
-                                errors.append(
-                                    f"[POS_GT3] {r.rule_id} has >3-word pos EPhrase: {leg.text!r}"
-                                )
-                            elif key not in long_exc:
-                                uncertified_gt3 += 1
-                                errors.append(
-                                    f"[LONG_PHRASE] ({r.rule_id}, {leg.text!r}) missing in LONG_PHRASE_EXCEPTIONS"
-                                )
-                            else:
-                                e = long_exc[key]
-                                if (
-                                    not e.get("firm_overfit_check")
-                                    or not e.get("non_cartesian_proof")
-                                    or not e.get("explicit_reason")
-                                ):
-                                    uncertified_gt3 += 1
-                                    errors.append(
-                                        f"[LONG_PHRASE] ({r.rule_id}, {leg.text!r}) incomplete metadata"
-                                    )
-                    for item in q.or_series:
-                        if len(item.split()) > 3:
-                            uncertified_gt3 += 1
-                            errors.append(
-                                f"[OR_SERIES_GT3] {r.rule_id} has >3-word or_series: {item!r}"
-                            )
+            for cls, reason in rule_violations(r, long_exc=long_exc):
+                errors.append(f"[{cls}] {reason}")
+                if cls == "UNPINNED_FY":
+                    unpinned_count += 1
+                elif cls == "CORELESS_RULE":
+                    coreless_count += 1
+                elif cls == "UNORDERED_BOW":
+                    bow_count += 1
+                elif cls == "MH1_NQ0":
+                    mh1_nq0_count += 1
+                elif cls == "EP_BEFORE_EN":
+                    ep_before_en_count += 1
+                elif cls == "FIRM_BRAND":
+                    firm_brand_count += 1
+                elif cls in ("POS_GT3", "LONG_PHRASE", "OR_SERIES_GT3"):
+                    uncertified_gt3 += 1
 
     # Full-registry JUSTIFIED_LOOSE_PHRASES validation
     for key, entry in just_loose.items():

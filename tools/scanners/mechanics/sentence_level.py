@@ -61,6 +61,53 @@ def scan(root: Path) -> list[tuple[str, int, str]]:
     return hits
 
 
+_SENTENCE_SCOPES = frozenset({"sent_fy2", "sent_fy5", "sent_pos"})
+_SCOPE_LITERAL = _PATTERNS[0][0]
+
+
+def rule_violations(rule) -> list[tuple[str, str]]:
+    """Sentence-level convictions for one rule object presented to
+    the core (CHECKLIST 11.R10), under this scanner's class names:
+    a sentence scope, guard, or leg-text literal is invalid here."""
+    out: list[tuple[str, str]] = []
+    scope = getattr(rule, "scope", None)
+    if scope in _SENTENCE_SCOPES:
+        out.append(
+            (
+                "sentence-level/sentence-scope",
+                f"rule presents sentence scope {scope!r} to the core",
+            )
+        )
+    if getattr(rule, "sent_neg", ()):
+        out.append(
+            (
+                "sentence-level/sentence-guard",
+                "rule carries a sentence guard (sent_neg)",
+            )
+        )
+    texts: list[str] = []
+    for query in (rule.pos, *rule.neg, *getattr(rule, "local_neg", ())):
+        for leg in query.legs:
+            for value in (
+                getattr(leg, "token", None),
+                getattr(leg, "text", None),
+                getattr(leg, "left", None),
+                getattr(leg, "right", None),
+            ):
+                if value:
+                    texts.append(value)
+        texts.extend(query.or_series)
+    for text in texts:
+        if _SCOPE_LITERAL.search(text):
+            out.append(
+                (
+                    "sentence-level/sentence-scope",
+                    f"leg text {text!r} carries a sentence-scope literal",
+                )
+            )
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(

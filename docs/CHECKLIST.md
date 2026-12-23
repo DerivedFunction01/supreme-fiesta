@@ -2795,3 +2795,28 @@ does not stand until re-priced under it.
   fictional fixtures in
   tests/tools/test_sentence_level_scanner.py (every
   conviction class fires; the doc-level tree passes).
+- **11.R11 Compilation carries validity modes**: the rule
+  face compiles through production/face_compiler.py under
+  an explicit validity mode. FAIL is the default, and the
+  behavior when no mode is given: any invalid rule fails
+  the compilation, and the failure names every invalid
+  rule with its invalidity class and reason, never only
+  the first hit. WARN WITH OVERRIDE (warn-override) is
+  chosen explicitly, never defaulted into: each invalid
+  rule is warned and excluded from the compiled face, and
+  the compiled artifact carries the exclusion record
+  (rule ids, invalidity classes, reasons) and the mode
+  used, so a face compiled under override is auditable as
+  such from its own artifact; ignoring is never silent.
+  Validity is consumed from its owners, never redefined
+  in the compiler: the hygiene rule classes
+  (tools/scanners/audits/audit_extended_hygiene.py,
+  rule_violations), the ENear width ceiling
+  (tools/scanners/audits/audit_gate_violations.py,
+  enear_width_offenders), and the sentence-level
+  conviction classes (tools/scanners/mechanics/
+  sentence_level.py, rule_violations, under 11.R10). The
+  modes are proven on fictional fixtures in
+  tests/production/test_face_compiler.py (one invalid
+  rule per consumed class; a valid face compiles
+  byte-identically under both modes).
