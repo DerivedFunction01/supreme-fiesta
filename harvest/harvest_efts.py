@@ -12,8 +12,9 @@ Resumable: counts.json / hits.jsonl / progress.json beside this file
 are the state; cells recorded complete are skipped on re-fire (the
 staging loop re-uploads them). A cell whose EFTS call fails is
 recorded errored in the run's state (query_error in counts for the
-counts phase, errored_cells in progress for the hit phase), skipped
-for this run, and retried on the next fire; no one cell's error ends
+year-count leg, errored_cells in progress for the split leg and
+the hit phase), skipped for this run, and retried on the next
+fire; no one cell's error ends
 a run. The tranche runs leaves in priced
 order (NEAR, then PHRASE, then TERM; classes ir, fx, cp, cr, eq,
 gen) and stops at the soft deadline with coverage recorded.
@@ -194,6 +195,9 @@ def main():
             counts_path.write_text(json.dumps(counts, indent=1))
         log(f"C1 {lid} done")
     # ---- Phase C2: splits for over-margin cells
+    # Errored split cells ride the hit phase's "errored_cells" record
+    # (see Phase H), materialized only when a cell errors.
+    errored = progress.get("errored_cells")
     for leaf in leaves:
         lid = leaf["id"]
         if counts.get(lid, {}).get("query_error"):
@@ -207,24 +211,40 @@ def main():
                 key = f"{form}:{y}"
                 if key in counts[lid]["splits"]:
                     continue
-                subs = []
-                for (s, e) in split_cells(f"{y}-01-01", f"{y}-12-31", "quarter"):
-                    v, rel = count_cell(leaf, form, s, e)
-                    entry = {"start": s, "end": e, "total": v, "relation": rel, "level": "quarter"}
-                    if v > MARGIN or rel == "gte":
-                        entry["months"] = []
-                        for (ms, me) in split_cells(s, e, "month"):
-                            mv, mrel = count_cell(leaf, form, ms, me)
-                            mentry = {"start": ms, "end": me, "total": mv, "relation": mrel, "level": "month"}
-                            if mv > MARGIN or mrel == "gte":
-                                mentry["weeks"] = []
-                                for (ws, we) in split_cells(ms, me, "week"):
-                                    wv, wrel = count_cell(leaf, form, ws, we)
-                                    mentry["weeks"].append({"start": ws, "end": we, "total": wv, "relation": wrel, "level": "week"})
-                            entry["months"].append(mentry)
-                    subs.append(entry)
-                counts[lid]["splits"][key] = subs
+                ckey = f"{lid}|{key}"
+                try:
+                    subs = []
+                    for (s, e) in split_cells(f"{y}-01-01", f"{y}-12-31", "quarter"):
+                        v, rel = count_cell(leaf, form, s, e)
+                        entry = {"start": s, "end": e, "total": v, "relation": rel, "level": "quarter"}
+                        if v > MARGIN or rel == "gte":
+                            entry["months"] = []
+                            for (ms, me) in split_cells(s, e, "month"):
+                                mv, mrel = count_cell(leaf, form, ms, me)
+                                mentry = {"start": ms, "end": me, "total": mv, "relation": mrel, "level": "month"}
+                                if mv > MARGIN or mrel == "gte":
+                                    mentry["weeks"] = []
+                                    for (ws, we) in split_cells(ms, me, "week"):
+                                        wv, wrel = count_cell(leaf, form, ws, we)
+                                        mentry["weeks"].append({"start": ws, "end": we, "total": wv, "relation": wrel, "level": "week"})
+                                entry["months"].append(mentry)
+                        subs.append(entry)
+                    counts[lid]["splits"][key] = subs
+                except Exception as exc:
+                    # The hit phase's semantics, in the split leg:
+                    # record the cell, skip it, continue; the split
+                    # stands uncomputed, so a re-fire retries it.
+                    if errored is None:
+                        errored = progress["errored_cells"] = {}
+                    errored[ckey] = error_text(exc)
+                    progress_path.write_text(json.dumps(progress, indent=1))
+                    log(f"C2 {lid} {key}: CELL ERROR "
+                        f"{error_text(exc)} — cell skipped")
+                    continue
                 counts_path.write_text(json.dumps(counts, indent=1))
+                if errored and ckey in errored:
+                    del errored[ckey]
+                    progress_path.write_text(json.dumps(progress, indent=1))
                 log(f"C2 {lid} {key}: split into {len(subs)} quarters")
     log("counts phase complete")
 
@@ -232,6 +252,8 @@ def main():
     if SOFT_MIN <= 0:
         progress["counts_complete"] = True
         progress_path.write_text(json.dumps(progress, indent=1))
+        if errored:
+            log(f"errored cells {len(errored)}: {', '.join(sorted(errored))}")
         (HERE / "efts-harvest-log.txt").write_text("\n".join(LOG))
         return 0
     deadline = time.time() + SOFT_MIN * 60

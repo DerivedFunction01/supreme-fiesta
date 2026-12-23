@@ -1,6 +1,6 @@
 """Harvest payload error-semantics tests: failures injected at
-the efts_retry seam, never the live endpoint — a hit-phase 500 is
-recorded, skipped, and outlived; counts behavior stands as-is.
+the efts_retry seam, never the live endpoint — hit-phase and
+split-leg 500s are recorded, skipped, and outlived.
 """
 
 from __future__ import annotations
@@ -23,6 +23,7 @@ GOOD = {"id": "fx.demo_good", "class": "fx", "kind": "term", "query": '"demo goo
 BAD = {"id": "fx.demo_bad", "class": "fx", "kind": "term", "query": '"demo bad"'}
 BAD_CELL = "fx.demo_bad|10-K|2011-01-01|2011-12-31"
 GOOD_CELL = "fx.demo_good|10-K|2011-01-01|2011-12-31"
+BAD_SPLIT = "fx.demo_bad|10-K:2011"
 
 
 def load_payload(out_dir: Path, soft_minutes: str):
@@ -181,6 +182,83 @@ class HarvestErrorSemanticsTests(unittest.TestCase):
         self.assertEqual(progress["hits_stored"], 3)
         self.assertEqual(len(self.hits()), 3)
         self.assertEqual((self.out / "counts.json").read_bytes(), counts_bytes)
+        log = self.log_text()
+        self.assertNotIn("CELL ERROR", log)
+        self.assertNotIn("errored cells", log)
+
+    def write_state_bad_first(self, counts: dict) -> None:
+        (self.out / "leaves.json").write_text(json.dumps([BAD, GOOD]))
+        (self.out / "counts.json").write_text(json.dumps(counts, indent=1))
+
+    def test_c2_split_500_recorded_skipped_and_run_continues(self):
+        self.write_state_bad_first(
+            counts_fixture(
+                {(BAD["id"], "10-K", 2011): 9000, (GOOD["id"], "10-K", 2011): 9000}
+            )
+        )
+
+        def retry(q, form, start, end, frm=0, size=1, tries=4):
+            if q == BAD["query"]:
+                raise http500()
+            return page(100, [])
+
+        rc, _ = self.run_main("0", retry)
+        self.assertEqual(rc, 0)
+        progress = self.progress()
+        self.assertTrue(progress["counts_complete"])
+        self.assertEqual(progress["errored_cells"], {BAD_SPLIT: "HTTP 500"})
+        counts = json.loads((self.out / "counts.json").read_text())
+        bad = counts[BAD["id"]]
+        self.assertEqual(bad["10-K"]["2011"], {"total": 9000, "relation": "eq"})
+        self.assertNotIn("10-K:2011", bad.get("splits", {}))
+        good_splits = counts[GOOD["id"]]["splits"]["10-K:2011"]
+        self.assertEqual(len(good_splits), 4)
+        self.assertTrue(all(q["total"] == 100 for q in good_splits))
+        log = self.log_text()
+        self.assertIn(
+            "C2 fx.demo_bad 10-K:2011: CELL ERROR HTTP 500 — cell skipped", log
+        )
+        self.assertIn(f"errored cells 1: {BAD_SPLIT}", log)
+        self.assertIn("C2 fx.demo_good 10-K:2011: split into 4 quarters", log)
+
+    def test_c2_month_500_discards_the_partial_split(self):
+        self.write_state_bad_first(
+            counts_fixture(
+                {(BAD["id"], "10-K", 2011): 9000, (GOOD["id"], "10-K", 2011): 9000}
+            )
+        )
+
+        def retry(q, form, start, end, frm=0, size=1, tries=4):
+            if q == BAD["query"]:
+                if start[:7] == end[:7]:
+                    raise http500()
+                return page(9000, [])
+            return page(100, [])
+
+        rc, _ = self.run_main("0", retry)
+        self.assertEqual(rc, 0)
+        self.assertEqual(self.progress()["errored_cells"], {BAD_SPLIT: "HTTP 500"})
+        counts = json.loads((self.out / "counts.json").read_text())
+        self.assertNotIn("10-K:2011", counts[BAD["id"]].get("splits", {}))
+        self.assertEqual(len(counts[GOOD["id"]]["splits"]["10-K:2011"]), 4)
+
+    def test_c2_error_free_counts_run_keeps_the_standing_form(self):
+        counts = counts_fixture(
+            {(BAD["id"], "10-K", 2011): 9000, (GOOD["id"], "10-K", 2011): 9000}
+        )
+        self.write_state(counts)
+
+        def retry(q, form, start, end, frm=0, size=1, tries=4):
+            return page(100, [])
+
+        rc, _ = self.run_main("0", retry)
+        self.assertEqual(rc, 0)
+        progress = self.progress()
+        self.assertEqual(set(progress), {"harvested_cells", "counts_complete"})
+        counts = json.loads((self.out / "counts.json").read_text())
+        for leaf in (GOOD, BAD):
+            splits = counts[leaf["id"]]["splits"]["10-K:2011"]
+            self.assertEqual(len(splits), 4)
         log = self.log_text()
         self.assertNotIn("CELL ERROR", log)
         self.assertNotIn("errored cells", log)
