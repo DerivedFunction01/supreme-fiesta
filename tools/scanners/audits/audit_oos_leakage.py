@@ -26,31 +26,10 @@ except ImportError:  # bare script: the git toplevel is the root
         ).stdout.strip()
     )
 
-ALLOWLIST_RELPATHS = frozenset(
-    {
-        "verify_efts_pure_v116.py",
-        "production/efts_pure_scorer.py",
-        "production/chainspec_ir.py",
-        "production/chainspec_fx_cp_cr.py",
-        "production/chainspec_eq.py",
-        "production/audit_bundle_completeness.py",
-        "production/audit_chainspec_efts_parity.py",
-        "production/audit_delta_gaps.py",
-        "production/audit_efts_compliance.py",
-        "production/audit_extended_hygiene.py",
-        "production/audit_m3_and_exhaustion.py",
-        "production/audit_oos_leakage.py",
-        "production/audit_plan_checklist.py",
-        "production/audit_python_regex_vs_efts.py",
-        "production/validate_release.py",
-        "production/infer_panel.py",
-        "production/train_era_models.py",
-        "production/feature_matrix.py",
-        "production/check_min_effort_gate.py",
-        "scripts/v216_phase3_stage_b_verify.py",
-        "scripts/run_gates.sh",
-    }
-)
+# Scope, stated in the check itself (CHECKLIST 11.R10): the split's
+# own implementation (production/efts_pure_scorer.py) is out of scope
+# by construction; every other scanned file is checked unconditionally.
+OUT_OF_SCOPE_RELPATHS = frozenset({"production/efts_pure_scorer.py"})
 
 BANNED_IDENTIFIERS = (
     "oos_fn",
@@ -66,7 +45,7 @@ OOS_MOD_RE = re.compile(r"""cik\s*%\s*2\s*(?:!=\s*0|==\s*1)|["']OOS["']""")
 
 
 def scan_file(path: Path, relpath: str) -> list[str]:
-    if relpath in ALLOWLIST_RELPATHS:
+    if relpath in OUT_OF_SCOPE_RELPATHS:
         return []
     text = path.read_text(encoding="utf-8", errors="ignore")
     hits: list[str] = []

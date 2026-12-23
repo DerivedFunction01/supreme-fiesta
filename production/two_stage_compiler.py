@@ -2,7 +2,7 @@
 """Two-Stage Query Compiler & Optimizer.
 Stage A lowers templates into deduplicated, Gate-valid flat EFTS
 candidate leaves; Stage B matches locally across section, paragraph
-or table row, sentence, and token spans.
+or table row, and token spans (doc-level units only, CHECKLIST 11.R10).
 """
 from __future__ import annotations
 
@@ -20,7 +20,6 @@ _WS_RE = re.compile(r"\s+")
 _NEAR_STRIP_RE = re.compile(r"\bNEAR\(\d+\)")
 _TAG_RE = re.compile(r"<[^>]+>")
 _SEP_CELL_RE = re.compile(r"[-:\s]+")
-_PARA_SPLIT_RE = re.compile(r"(?<!\d)\.(?!\d)\s+|;\s+|\n+")
 
 
 # ---------------------------------------------------------------------------
@@ -219,7 +218,7 @@ class EFTSLeafIR:
 class LocalSpanIR:
     template_id: str
     risk_class: str
-    boundary: str = "sentence"  # sentence | table_row | section_cross_para
+    boundary: str = "paragraph"  # paragraph | table_row | section_cross_para
     slots: list[SlotSpec] = field(default_factory=list)
     max_total_span: int = 14
     intent: str = "ACTIVE"  # ACTIVE | HYPOTHETICAL_POLICY | EXPRESS_NON_USE | EXITED
@@ -335,7 +334,7 @@ def compile_old2_template(
     risk_class: str,
     slot_values: Sequence[str],
     intent: str = "ACTIVE",
-    boundary: str = "sentence",
+    boundary: str = "paragraph",
     require_year_bind: bool = False,
     registry: LeafRegistry | None = None,
 ) -> tuple[list[EFTSLeafIR], LocalSpanIR]:
@@ -872,12 +871,6 @@ def split_sections_and_blocks(text: str) -> list[dict[str, object]]:
     return blocks
 
 
-def split_sentences(para_text: str) -> list[str]:
-    # Protect decimals like 1,450.50 or 0.45 from sentence splitting
-    parts = _PARA_SPLIT_RE.split(para_text)
-    return [p.strip() for p in parts if p.strip()]
-
-
 def _find_subseq_positions(
     tokens: list[str], phrase_toks: list[str], start_pos: int = 0
 ) -> list[int]:
@@ -1078,11 +1071,7 @@ def evaluate_document_stage_b(
             for blk in blocks:
                 if ir.boundary == "table_row" and blk["kind"] != "table_row":
                     continue
-                units = (
-                    [str(blk["text"])]
-                    if blk["kind"] == "table_row"
-                    else split_sentences(str(blk["text"]))
-                )
+                units = [str(blk["text"])]
                 for u in units:
                     toks, _ = tokenize_with_offsets(u)
                     m = match_span_in_tokens(toks, ir)
@@ -1117,9 +1106,9 @@ def parse_comparative_year_chain(
 ) -> dict[str, list[tuple[str, dict[str, float]]]]:
     """
     Bind comparative numeric/zero amounts to (row_entity, {year: scaled_amount})
-    across HTML/Markdown tables and comparative sentences.
+    across HTML/Markdown tables and comparative paragraph blocks.
     """
-    out: dict[str, list[tuple[str, dict[str, float]]]] = {"tables": [], "sentences": []}
+    out: dict[str, list[tuple[str, dict[str, float]]]] = {"tables": [], "paragraphs": []}
     for blk in split_sections_and_blocks(text):
         scale = float(blk.get("scale", 1.0))
         if blk["kind"] == "table_row":
@@ -1137,18 +1126,18 @@ def parse_comparative_year_chain(
                 if ymap:
                     out["tables"].append((entity, ymap))
         else:
-            for sent in split_sentences(str(blk["text"])):
-                yrs = YEAR_RE.findall(sent)
-                toks, _ = tokenize_with_offsets(sent)
-                amts = [
-                    a for t in toks if (a := parse_amount_token(t, scale)) is not None
-                ]
-                # Filter out raw year numbers from amount list
-                yr_floats = {float(y) * scale for y in yrs} | {float(y) for y in yrs}
-                clean_amts = [a for a in amts if a not in yr_floats]
-                if len(yrs) >= 2 and len(clean_amts) >= 2:
-                    ymap = {yr: val for yr, val in zip(yrs, clean_amts)}
-                    out["sentences"].append((sent[:60], ymap))
+            blk_text = str(blk["text"])
+            yrs = YEAR_RE.findall(blk_text)
+            toks, _ = tokenize_with_offsets(blk_text)
+            amts = [
+                a for t in toks if (a := parse_amount_token(t, scale)) is not None
+            ]
+            # Filter out raw year numbers from amount list
+            yr_floats = {float(y) * scale for y in yrs} | {float(y) for y in yrs}
+            clean_amts = [a for a in amts if a not in yr_floats]
+            if len(yrs) >= 2 and len(clean_amts) >= 2:
+                ymap = {yr: val for yr, val in zip(yrs, clean_amts)}
+                out["paragraphs"].append((blk_text[:60], ymap))
     return out
 
 
@@ -1164,46 +1153,38 @@ def disambiguate_class_text(rc: str, text: str) -> dict[str, bool]:
     """
     blocks = split_sections_and_blocks(text)
     flags: dict[str, bool] = {}
-    sents = [
-        s
-        for blk in blocks
-        for s in (
-            [str(blk["text"])]
-            if blk["kind"] == "table_row"
-            else split_sentences(str(blk["text"]))
-        )
-    ]
+    units = [str(blk["text"]) for blk in blocks]
 
-    def has_local(sent: str, *words: str) -> bool:
-        sl = sent.lower()
+    def has_local(unit: str, *words: str) -> bool:
+        sl = unit.lower()
         return all(w in sl for w in words)
 
     if rc == "ir":
         flags["ir_active_leg"] = any(
             (
-                has_local(s, "interest rate", "swap")
-                or has_local(s, "rate lock", "commitment")
-                or has_local(s, "interest rate", "collar")
+                has_local(u, "interest rate", "swap")
+                or has_local(u, "rate lock", "commitment")
+                or has_local(u, "interest rate", "collar")
             )
             and not any(
-                neg in s.lower()
+                neg in u.lower()
                 for neg in ("did not", "no ", "settled", "amortiz", "may enter")
             )
-            for s in sents
+            for u in units
         )
         flags["ir_rd2_settled_aoci"] = any(
-            has_local(s, "settled", "swap")
-            and (has_local(s, "accumulated") or has_local(s, "amortiz"))
-            for s in sents
+            has_local(u, "settled", "swap")
+            and (has_local(u, "accumulated") or has_local(u, "amortiz"))
+            for u in units
         )
     elif rc == "fx":
         flags["fx_active_deriv"] = any(
             (
-                has_local(s, "foreign currency", "forward")
-                or has_local(s, "foreign currency", "derivative")
+                has_local(u, "foreign currency", "forward")
+                or has_local(u, "foreign currency", "derivative")
             )
             and not any(
-                neg in s.lower()
+                neg in u.lower()
                 for neg in (
                     "did not",
                     "no ",
@@ -1212,22 +1193,22 @@ def disambiguate_class_text(rc: str, text: str) -> dict[str, bool]:
                     "translation adjustment",
                 )
             )
-            for s in sents
+            for u in units
         )
         flags["fx_cta_only"] = any(
-            has_local(s, "translation adjustment") and not has_local(s, "derivative")
-            for s in sents
+            has_local(u, "translation adjustment") and not has_local(u, "derivative")
+            for u in units
         )
     elif rc == "cp":
         flags["cp_active_fin"] = any(
             (
-                has_local(s, "commodity", "swap")
-                or has_local(s, "crude", "collar")
-                or has_local(s, "natural gas", "swap")
-                or has_local(s, "contracts for differences")
+                has_local(u, "commodity", "swap")
+                or has_local(u, "crude", "collar")
+                or has_local(u, "natural gas", "swap")
+                or has_local(u, "contracts for differences")
             )
             and not any(
-                neg in s.lower()
+                neg in u.lower()
                 for neg in (
                     "did not",
                     "no commodity",
@@ -1235,24 +1216,24 @@ def disambiguate_class_text(rc: str, text: str) -> dict[str, bool]:
                     "fuel adjustment",
                 )
             )
-            for s in sents
+            for u in units
         )
         flags["cp_npns_or_tariff"] = any(
-            has_local(s, "normal purchases and normal sales")
-            or has_local(s, "fuel adjustment")
-            or has_local(s, "fuel surcharge")
-            for s in sents
+            has_local(u, "normal purchases and normal sales")
+            or has_local(u, "fuel adjustment")
+            or has_local(u, "fuel surcharge")
+            for u in units
         )
     elif rc == "eq":
         flags["eq_active_deriv"] = any(
             (
-                has_local(s, "warrant", "liability")
-                or has_local(s, "warrant", "affiliate")
-                or has_local(s, "total return swap", "common stock")
-                or has_local(s, "embedded derivative", "annuity")
+                has_local(u, "warrant", "liability")
+                or has_local(u, "warrant", "affiliate")
+                or has_local(u, "total return swap", "common stock")
+                or has_local(u, "embedded derivative", "annuity")
             )
             and not any(
-                neg in s.lower()
+                neg in u.lower()
                 for neg in (
                     "stockholders' equity",
                     "stockholders equity",
@@ -1262,13 +1243,13 @@ def disambiguate_class_text(rc: str, text: str) -> dict[str, bool]:
                     "not bifurcated",
                 )
             )
-            for s in sents
+            for u in units
         )
         flags["eq_scopeout_equity_or_718"] = any(
-            has_local(s, "warrant", "stockholders")
-            or has_local(s, "asc 815-40")
-            or has_local(s, "asc 718")
-            for s in sents
+            has_local(u, "warrant", "stockholders")
+            or has_local(u, "asc 815-40")
+            or has_local(u, "asc 718")
+            for u in units
         )
     return flags
 
@@ -1290,7 +1271,7 @@ class ChecklistTemplate:
     required_clauses: list[
         str
     ]  # Explicit Stage A compound phrases/tokens (AND-joined, Gate 2/7 safe)
-    boundary: str = "sentence"
+    boundary: str = "paragraph"
     require_year_bind: bool = False
 
 

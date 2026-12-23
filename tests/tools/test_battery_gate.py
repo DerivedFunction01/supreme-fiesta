@@ -45,7 +45,7 @@ def scanners(findings, fid="T-F1"):
 
 class BatteryGatePortTest(unittest.TestCase):
     def run_check(self, records, registries=None):
-        return check(records, {}, set() if registries is None else registries)
+        return check(records, set() if registries is None else registries)
 
     def test_clean_record_passes(self) -> None:
         findings, flags = self.run_check([record()])
@@ -80,6 +80,7 @@ class BatteryGatePortTest(unittest.TestCase):
     def test_b_review_cleared_form(self) -> None:
         r = record(
             form_id="D2-F11",
+            flags="review-cleared-b",
             expression="(inst.ir NEAR(2) tok.rate) AND (verb.use NEAR(2) tok.hedge)",
             leaf_patterns={
                 "inst.ir": r"(?i)\binterest\s+rate\s+swaps?\b",
@@ -102,9 +103,20 @@ class BatteryGatePortTest(unittest.TestCase):
     def test_c_context_office_and_review_clears(self) -> None:
         expr = CLEAN_EXPR + " AND verb.designate"
         pats = {**PATS, "verb.designate": r"(?i)\bdesignates?\b"}
-        for fid in ("D3-F20", "D1-F17", "D4-F14"):
+        for fid, flag in (
+            ("D3-F20", "context-office"),
+            ("D1-F17", "review-cleared-c"),
+            ("D4-F14", "review-cleared-c"),
+        ):
             findings, _ = self.run_check(
-                [record(form_id=fid, expression=expr, leaf_patterns=pats)]
+                [
+                    record(
+                        form_id=fid,
+                        flags=flag,
+                        expression=expr,
+                        leaf_patterns=pats,
+                    )
+                ]
             )
             self.assertNotIn("C", scanners(findings, fid), fid)
 
@@ -121,7 +133,7 @@ class BatteryGatePortTest(unittest.TestCase):
 
     def test_e_bag_of_words_and_r_no_positional_root(self) -> None:
         r = record(
-            kind="sentence-path",
+            kind="proximal-pair",
             expression="tok.swap AND tok.rate AND amt.notional",
             leaf_patterns={
                 "tok.swap": PATS["tok.swap"],

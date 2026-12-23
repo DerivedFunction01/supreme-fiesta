@@ -1,7 +1,8 @@
-"""Flags sentence-level evaluation machinery in production/.
+"""Flags sentence-level machinery and override registries.
 
-Doc-level only (CHECKLIST 11.R10): the convictions target the
-enabling code, not rule data alone.
+Doc-level only (CHECKLIST 11.R10): sentence-unit types in the
+production tree and the compiler surface, and per-rule override
+registries in production/, the audits, and the battery gate.
 """
 
 from __future__ import annotations
@@ -42,22 +43,105 @@ _PATTERNS = [
     ),
 ]
 
+# The compiler population: the sentence-unit forms of the
+# chainspec/compiler surface (CHECKLIST 11.R10, second part).
+_COMPILER_PATTERNS = [
+    (
+        re.compile(
+            r"SlotRef\(\s*\"(?:sentences|pm2_yr|prior_year_only|sent_modal_fence)\"\s*\)"
+        ),
+        "sentence-level/sentence-scope",
+    ),
+    (
+        re.compile(r"\bLevel\.SENTENCE\b"),
+        "sentence-level/sentence-slot",
+    ),
+    (
+        re.compile(r"\bsent_slot\s*\("),
+        "sentence-level/sentence-slot",
+    ),
+    (
+        re.compile(r"(?:word|phrase|para)_slot\(\s*\"sentences\"\s*\)"),
+        "sentence-level/sentence-slot",
+    ),
+    (
+        re.compile(r"\bboundary\b[^=\n]*=\s*\"sentence\""),
+        "sentence-level/sentence-boundary",
+    ),
+    (
+        re.compile(r"\bsplit_sentences\b|\bsent_starts\b"),
+        "sentence-level/sentence-machinery",
+    ),
+    (
+        re.compile(
+            r"\bbuild_fenced_sentence_root\b|\b_same_sent_near\b|\bmatch_sent_tokens\b"
+        ),
+        "sentence-level/sentence-machinery",
+    ),
+    (
+        re.compile(r"\"sentence-path\""),
+        "sentence-level/sentence-kind",
+    ),
+]
+
+# The registry-override form of the same defect class.
+_REGISTRY_PATTERNS = [
+    (
+        re.compile(
+            r"^\s*[A-Z][A-Z0-9_]*?(?:_EXCEPTIONS|_ALLOWLIST|_EXEMPTIONS|_OVERRIDES)\s*="
+        ),
+        "registry-override/override-registry",
+    ),
+    (
+        re.compile(
+            r"getattr\([^)]*\"[A-Z0-9_]*(?:EXCEPTIONS|ALLOWLIST|EXEMPTIONS|OVERRIDES)[A-Z0-9_]*\""
+        ),
+        "registry-override/tolerance-read",
+    ),
+    (
+        re.compile(r"\blong_exc\b"),
+        "registry-override/tolerance-read",
+    ),
+]
+
+_PRODUCTION_PATTERNS = _PATTERNS + _COMPILER_PATTERNS + _REGISTRY_PATTERNS
+_BATTERY_PATTERNS = [
+    (pattern, rule)
+    for pattern, rule in _COMPILER_PATTERNS + _REGISTRY_PATTERNS
+    if rule
+    in (
+        "sentence-level/sentence-kind",
+        "registry-override/override-registry",
+        "registry-override/tolerance-read",
+    )
+]
+
+
+def _scan_path(root: Path, path: Path, patterns, hits: list) -> None:
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return
+    rel = path.relative_to(root).as_posix()
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        for pattern, rule in patterns:
+            if pattern.search(line):
+                hits.append((rel, lineno, rule))
+
 
 def scan(root: Path) -> list[tuple[str, int, str]]:
-    base = root / "production"
     hits: list[tuple[str, int, str]] = []
-    if not base.is_dir():
-        return hits
-    for path in sorted(base.rglob("*.py")):
-        try:
-            text = path.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError):
-            continue
-        rel = path.relative_to(root).as_posix()
-        for lineno, line in enumerate(text.splitlines(), start=1):
-            for pattern, rule in _PATTERNS:
-                if pattern.search(line):
-                    hits.append((rel, lineno, rule))
+    base = root / "production"
+    if base.is_dir():
+        for path in sorted(base.rglob("*.py")):
+            _scan_path(root, path, _PRODUCTION_PATTERNS, hits)
+    audits = root / "tools" / "scanners" / "audits"
+    if audits.is_dir():
+        for path in sorted(audits.rglob("*.py")):
+            _scan_path(root, path, _REGISTRY_PATTERNS, hits)
+    battery = root / "tools" / "battery_gate.py"
+    if battery.is_file():
+        _scan_path(root, battery, _BATTERY_PATTERNS, hits)
     return hits
 
 

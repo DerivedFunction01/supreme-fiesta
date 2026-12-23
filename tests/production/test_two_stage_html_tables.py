@@ -15,7 +15,7 @@ from production.chainspec_ast_utils import (
     RE_COMMON_NEG,
     RE_MATURE_EXIT,
     TOKEN_RE,
-    build_fenced_sentence_root,
+    build_fenced_root,
     dedup_slot_sets,
     match_tok_spans,
     phrase_slot,
@@ -93,7 +93,7 @@ class TestHTMLTableAndChainSpecAST(unittest.TestCase):
             NearJoin(SlotRef("ap_interest_rate_swap"), SlotRef("core_swap"), 15),
             NearJoin(SlotRef("ap_interest_rate_swap"), SlotRef("verb_use"), 16),
         )
-        root, fence_sets = build_fenced_sentence_root(base)
+        root, fence_sets = build_fenced_root(base)
         spec = ChainSpec(
             target_state=TargetState.ACTIVE_YE,
             slot_sets=dedup_slot_sets(
@@ -109,9 +109,7 @@ class TestHTMLTableAndChainSpecAST(unittest.TestCase):
 
         def eval_sent(s: str) -> bool:
             tb = [(m.start(), m.end()) for m in TOKEN_RE.finditer(s)]
-            sp = ("d1", 0, len(tb))
             sets = {
-                "sentences": frozenset([sp]),
                 "ap_interest_rate_swap": match_tok_spans(
                     __import__("re").compile(
                         r"\binterest\s+rate\s+swaps?\b", __import__("re").I
@@ -142,7 +140,6 @@ class TestHTMLTableAndChainSpecAST(unittest.TestCase):
                 "fut_yr": match_tok_spans(
                     __import__("re").compile(r"\b2025\b"), s, tb, "d1"
                 ),
-                "prior_year_only": frozenset(),
             }
             return bool(evaluate_chain(spec, sets).value)
 

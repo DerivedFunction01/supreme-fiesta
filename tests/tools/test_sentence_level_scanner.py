@@ -118,6 +118,105 @@ class TestSentenceLevelScanner(unittest.TestCase):
         )
         self.assertEqual(sentence_level.scan(root), [])
 
+    def test_compiler_sentence_slotref_convicts(self):
+        root = _tree(
+            {
+                "production/compiler.py": (
+                    'root = Within(joined, SlotRef("sentences"))\n'
+                )
+            }
+        )
+        self.assertIn("sentence-level/sentence-scope", _rules(root))
+
+    def test_compiler_sentence_level_slot_convicts(self):
+        root = _tree(
+            {
+                "production/compiler.py": (
+                    'S = SlotSet("sentences", SetKind.SPANS, Level.SENTENCE)\n'
+                )
+            }
+        )
+        self.assertIn("sentence-level/sentence-slot", _rules(root))
+
+    def test_compiler_sentence_boundary_convicts(self):
+        root = _tree(
+            {
+                "production/compiler.py": (
+                    'class SpanIR:\n    boundary: str = "sentence"\n'
+                )
+            }
+        )
+        self.assertIn("sentence-level/sentence-boundary", _rules(root))
+
+    def test_compiler_sentence_machinery_convicts(self):
+        root = _tree(
+            {
+                "production/compiler.py": (
+                    "def split_sentences(text):\n    return text.split('. ')\n"
+                )
+            }
+        )
+        self.assertIn("sentence-level/sentence-machinery", _rules(root))
+
+    def test_battery_sentence_path_kind_convicts(self):
+        root = _tree(
+            {
+                "production/scorer.py": "def eval_rule(rule):\n    return set()\n",
+                "tools/battery_gate.py": (
+                    'KINDS = ("sentence-path", "proximal-pair")\n'
+                ),
+            }
+        )
+        self.assertIn("sentence-level/sentence-kind", _rules(root))
+
+    def test_override_registry_in_production_convicts(self):
+        root = _tree(
+            {"production/rules/core.py": ('SOME_EXCEPTIONS = {"rule_x": "reason"}\n')}
+        )
+        self.assertIn("registry-override/override-registry", _rules(root))
+
+    def test_override_registry_in_audits_convicts(self):
+        root = _tree(
+            {
+                "production/scorer.py": "def eval_rule(rule):\n    return set()\n",
+                "tools/scanners/audits/audit_fixture.py": (
+                    "LEGACY_ALLOWLIST = frozenset({'rule_x'})\n"
+                ),
+            }
+        )
+        self.assertIn("registry-override/override-registry", _rules(root))
+
+    def test_tolerance_read_convicts(self):
+        root = _tree(
+            {
+                "tools/scanners/audits/audit_fixture.py": (
+                    "def rule_violations(rule, *, long_exc=None):\n"
+                    '    exc = getattr(mod, "LONG_PHRASE_EXCEPTIONS", None)\n'
+                    "    return []\n"
+                ),
+            }
+        )
+        rules = _rules(root)
+        self.assertIn("registry-override/tolerance-read", rules)
+
+    def test_resolved_compiler_tree_passes(self):
+        root = _tree(
+            {
+                "production/compiler.py": (
+                    "def local_near_fence(left, right, width):\n"
+                    "    return NearJoin(left, right, width)\n\n\n"
+                    'root = Within(joined, SlotRef("para_yr"))\n'
+                    "class SpanIR:\n"
+                    '    boundary: str = "paragraph"\n'
+                ),
+                "tools/scanners/audits/audit_fixture.py": (
+                    "def mh1_exception(key):\n    return None\n"
+                ),
+                "tools/battery_gate.py": 'KINDS = ("proximal-pair",)\n',
+            }
+        )
+        self.assertEqual(sentence_level.scan(root), [])
+
 
 if __name__ == "__main__":
     unittest.main()

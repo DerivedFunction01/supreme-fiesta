@@ -35,7 +35,7 @@ from production.efts_pure_scorer import (
     enforce_full_cohort,
     load_knowns,
 )
-from tools.scanners.audits.audit_domain_semantics import APPROVED_MH1_EXCEPTIONS
+from tools.scanners.audits.audit_domain_semantics import mh1_exception
 
 
 def load_rules_from_ref(ref: str):
@@ -196,10 +196,7 @@ def main():
                     errors.append(
                         f"[TIER1_5_BANNED] {rc.upper()} {r.rule_id}: tier1_5 leaves banned (0 DEV FP workaround)"
                     )
-                if (
-                    r.min_hits < 2
-                    and f"MH1:{rc}:{r.rule_id}" not in APPROVED_MH1_EXCEPTIONS
-                ):
+                if r.min_hits < 2 and mh1_exception(f"MH1:{rc}:{r.rule_id}") is None:
                     errors.append(
                         f"[MH1_BANNED] {rc.upper()} {r.rule_id}: min_hits={r.min_hits} < 2 banned (require min_hits >= 2)"
                     )
@@ -220,7 +217,7 @@ def main():
                 )
                 if (
                     not (has_or and has_ep and has_fy)
-                    and f"MH1:{rc}:{r.rule_id}" not in APPROVED_MH1_EXCEPTIONS
+                    and mh1_exception(f"MH1:{rc}:{r.rule_id}") is None
                 ):
                     errors.append(
                         f"[UNCOMPOSED_RULE] {rc.upper()} {r.rule_id}: require or_series + <=3-word EPhrase + {{fy}}"

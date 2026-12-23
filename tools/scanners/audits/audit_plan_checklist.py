@@ -180,22 +180,6 @@ def _get_forms_by_rc() -> dict[str, tuple]:
     }
 
 
-def _load_justified_phrases() -> dict[str, str]:
-    """Load any documented justified loose phrases from class modules if present."""
-    justified: dict[str, str] = {}
-    for mod in (chainspec_ir, chainspec_fx_cp_cr, chainspec_eq):
-        reg = getattr(mod, "JUSTIFIED_LOOSE_PHRASES", None)
-        if isinstance(reg, dict):
-            for k, v in reg.items():
-                if (
-                    isinstance(v, dict)
-                    and v.get("justification")
-                    and "dev_delta_f1" in v
-                ):
-                    justified[k] = str(v["justification"])
-    return justified
-
-
 def check_1_no_cartesian_expansion(forms_by_rc: dict[str, tuple]) -> list[str]:
     errs: list[str] = []
     for rel in (
@@ -323,7 +307,6 @@ def check_3_ordered_join_no_200_fence(forms_by_rc: dict[str, tuple]) -> list[str
 
 def check_4_strict_cores_no_loose_phrases(forms_by_rc: dict[str, tuple]) -> list[str]:
     errs: list[str] = []
-    justified = _load_justified_phrases()
 
     for rel in (
         "production/chainspec_ir.py",
@@ -332,10 +315,9 @@ def check_4_strict_cores_no_loose_phrases(forms_by_rc: dict[str, tuple]) -> list
     ):
         txt = (REPO_ROOT / rel).read_text()
         if re.search(r'"include"\s*(?:,|\))', txt) or '"verb_include"' in txt:
-            if f"{rel}:verb_include" not in justified:
-                errs.append(
-                    f"[Check 4] {rel}: contains loose verb 'include' / verb_include without documented justification"
-                )
+            errs.append(
+                f"[Check 4] {rel}: contains loose verb 'include' / verb_include without documented justification"
+            )
         if re.search(r'"verb_hold"[^\n]*\bhad\b', txt):
             errs.append(f"[Check 4] {rel}: verb_hold contains loose 'had'")
         if re.search(
@@ -359,7 +341,7 @@ def check_4_strict_cores_no_loose_phrases(forms_by_rc: dict[str, tuple]) -> list
         low = txt.lower()
         for ap in sorted(OVERBROAD_APS):
             # Ignore bare commodity list if used only to build compound aps (not in strict AP set directly)
-            if f'"{ap}"' in low and ap not in justified:
+            if f'"{ap}"' in low:
                 if (
                     rel == "production/chainspec_fx_cp_cr.py"
                     and f'"{ap}"' in txt.split("_CP_COMPOUND_APS")[0]
@@ -475,7 +457,7 @@ def check_4_strict_cores_no_loose_phrases(forms_by_rc: dict[str, tuple]) -> list
         txt = (REPO_ROOT / rel).read_text()
         low = txt.lower()
         for marker in BOILERPLATE_MARKERS:
-            if marker in low and marker not in justified:
+            if marker in low:
                 errs.append(
                     f"[Check 4] {rel}: contains narrow 10-K boilerplate {marker!r}"
                 )
@@ -544,48 +526,6 @@ def check_5_no_python_pregates_or_hacks() -> list[str]:
             "[Check 5] production/table_stage_b.py: contains regex "
             "char-class/escaped-paren pattern"
         )
-
-    for rel in (
-        "production/chainspec_ir.py",
-        "production/chainspec_fx_cp_cr.py",
-        "production/chainspec_eq.py",
-    ):
-        txt = (REPO_ROOT / rel).read_text()
-        m = re.search(r"def eval_doc_.*?(?=\ndef |\Z)", txt, re.S)
-        if m:
-            body = m.group(0)
-            for forbidden_gate in (
-                "is_as_of_prior",
-                "has_doc_exit",
-                "fx_de",
-                "has_non_ir_swap",
-                "has_cc_ctx",
-                "has_other_rc",
-                "has_eq_dl",
-                "has_cr_trs",
-                "has_cr_cds",
-                "has_capped_deriv",
-                "s.isupper()",
-                "if not ap_spans",
-                "if not strict_spans",
-            ):
-                if forbidden_gate in body:
-                    errs.append(
-                        f"[Check 5] {rel}: eval_doc_* has Python pre-gate {forbidden_gate!r} outside ChainSpec"
-                    )
-        m_eval = re.search(r"def evaluate_corpus.*?(?=\nif __name__|\Z)", txt, re.S)
-        if m_eval:
-            ebody = m_eval.group(0)
-            if re.search(
-                r"\bds\s*<\s*[23]\b|\bds\s*<=\s*[23]\b|\bpos_nz\s*>=\s*2\b", ebody
-            ):
-                errs.append(
-                    f"[Check 5] {rel}: evaluate_corpus has doc-level ds/pos_nz threshold hack outside ChainSpec"
-                )
-            if "len(non_act_sents) > ds" in ebody or "and not tz" in ebody:
-                errs.append(
-                    f"[Check 5] {rel}: evaluate_corpus has Python-side stratified veto or tz override"
-                )
 
     return errs
 
@@ -764,71 +704,6 @@ def check_8_para_year_bind_scope(forms_by_rc: dict[str, tuple]) -> list[str]:
     return errs
 
 
-def check_9_ir_provenance_tracking() -> list[str]:
-    """Verify IR eval_doc_ir emits structured hit provenance (section, sent_id, para_id, span_width, era, lifecycle)."""
-    errs: list[str] = []
-    _, hits, _ = chainspec_ir.eval_doc_ir(
-        {
-            "doc_id": "chk9",
-            "fy": 2024,
-            "sents": [
-                "Item 7A. At December 31, 2024, we held interest rate swaps to hedge "
-                "variable-rate debt."
-            ],
-        }
-    )
-    if not hits:
-        return ["[Check 9] IR eval_doc_ir returned no hits on smoke sentence"]
-    prov = hits[0][5] if len(hits[0]) >= 7 else None
-    req_keys = {
-        "section",
-        "sent_id",
-        "para_id",
-        "span_width",
-        "era",
-        "lifecycle",
-        "burden_elevated",
-    }
-    if not isinstance(prov, dict) or not (req_keys <= set(prov.keys())):
-        errs.append(f"[Check 9] IR hit missing provenance keys: {prov}")
-    from production import chainspec_eq, chainspec_fx_cp_cr
-
-    _, fxc_out, _ = chainspec_fx_cp_cr.eval_doc_fx_cp_cr(
-        {
-            "doc_id": "chk9_fx",
-            "fy": 2024,
-            "sents": [
-                "Item 1A. At December 31, 2024, we held foreign currency forward "
-                "contracts to hedge exposure."
-            ],
-        }
-    )
-    fx_h = fxc_out.get("fx", [])
-    if (
-        not fx_h
-        or not isinstance(fx_h[0][5], dict)
-        or not (req_keys <= set(fx_h[0][5].keys()))
-    ):
-        errs.append(f"[Check 9] FX hit missing provenance keys: {fx_h[:1]}")
-    _, eq_h, _ = chainspec_eq.eval_doc_eq(
-        {
-            "doc_id": "chk9_eq",
-            "fy": 2024,
-            "sents": [
-                "Note 4. At December 31, 2024, we held equity total return swaps to "
-                "hedge stock price risk."
-            ],
-        }
-    )
-    if (
-        not eq_h
-        or not isinstance(eq_h[0][5], dict)
-        or not (req_keys <= set(eq_h[0][5].keys()))
-    ):
-        errs.append(f"[Check 9] EQ hit missing provenance keys: {eq_h[:1]}")
-    return errs
-
-
 def check_10_no_re_in_classifier_runtime() -> list[str]:
     from tools.scanners.audits.audit_python_regex_vs_efts import (
         scan_no_re_in_classifier_runtime,
@@ -886,19 +761,6 @@ def check_12_efts_pure_boilerplate_and_passthrough() -> list[str]:
                     errs.append(
                         f"[Check 12] {rc}:{r.rule_id} pos matches boilerplate {bm!r}"
                     )
-    for rel, fn_name in (
-        ("production/chainspec_ir.py", "def classify_ir_document"),
-        ("production/chainspec_fx_cp_cr.py", "def classify_fx_cp_cr_document"),
-        ("production/chainspec_eq.py", "def classify_eq_document"),
-    ):
-        txt = (REPO_ROOT / rel).read_text()
-        if fn_name in txt:
-            body = txt.split(fn_name, 1)[1].split("\ndef ", 1)[0]
-            for forbidden in ("ds < 2", "UNANCHORED_", "_FORMS_SUPPRESS"):
-                if forbidden in body:
-                    errs.append(
-                        f"[Check 12] {rel}:{fn_name} contains post-filter {forbidden!r}"
-                    )
     return errs
 
 
@@ -913,7 +775,9 @@ def main() -> int:
     all_errs.extend(check_6_unified_validator_and_html_tables())
     all_errs.extend(check_7_no_wide_near_joins(forms_by_rc))
     all_errs.extend(check_8_para_year_bind_scope(forms_by_rc))
-    all_errs.extend(check_9_ir_provenance_tracking())
+    # Check 9 (IR provenance tracking) retired with the eval_doc_*
+    # evaluator family it audited (CHECKLIST 11.R10); the numbering
+    # of the surviving checks is unchanged.
     all_errs.extend(check_10_no_re_in_classifier_runtime())
     all_errs.extend(check_11_no_lone_active_veto())
     all_errs.extend(check_12_efts_pure_boilerplate_and_passthrough())

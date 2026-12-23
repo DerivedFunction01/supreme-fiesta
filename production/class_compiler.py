@@ -22,7 +22,10 @@ from derivative_user.engine.families.chainspec import (
 )
 
 
-def _same_sent_near(left, right, width: int):
+def local_near_fence(left, right, width: int):
+    """The one local fence form: `left` joined to `right` by a
+    zero-width NearJoin over the pair's own ordered joins at
+    `width`, in both orders (doc-level only, CHECKLIST 11.R10)."""
     joined = Union(
         NearJoin(left, right, 0),
         Union(
@@ -30,7 +33,7 @@ def _same_sent_near(left, right, width: int):
             OrderedJoin((left, right), (width,)),
         ),
     )
-    return NearJoin(left, Within(joined, SlotRef("sentences")), 0)
+    return NearJoin(left, joined, 0)
 
 
 from derivative_user.engine.families.eftsleaf import (
@@ -69,10 +72,6 @@ class DerivedClassForm:
     chain: ChainSpec
 
 
-def _sent(name: str) -> SlotSet:
-    return SlotSet(name, SetKind.SPANS, Level.SENTENCE)
-
-
 def _phrase(name: str) -> SlotSet:
     return SlotSet(name, SetKind.SPANS, Level.PHRASE)
 
@@ -101,14 +100,10 @@ def build_list_bridge_form(spec: ClassSpec) -> DerivedClassForm:
                 _phrase("class_anchor"),
                 _word("core_head"),
                 _word("notional"),
-                _sent("sentences"),
             ),
-            root=Within(
-                Union(
-                    OrderedJoin((c_core, SlotRef("notional")), (25,)),
-                    OrderedJoin((SlotRef("notional"), c_core), (25,)),
-                ),
-                SlotRef("sentences"),
+            root=Union(
+                OrderedJoin((c_core, SlotRef("notional")), (25,)),
+                OrderedJoin((SlotRef("notional"), c_core), (25,)),
             ),
         ),
     )
@@ -143,9 +138,8 @@ def build_year_three_way_form(spec: ClassSpec) -> DerivedClassForm:
                 _phrase("class_anchor"),
                 _word("verb"),
                 _word("core_head"),
-                _sent("sentences"),
             ),
-            root=Within(all6, SlotRef("sentences")),
+            root=all6,
         ),
     )
 
@@ -169,19 +163,15 @@ def build_verb_negation_form(spec: ClassSpec, op_mode: str) -> DerivedClassForm:
                     _word("neg_op"),
                     _word("use_verb"),
                     _phrase("class_instrument"),
-                    _sent("sentences"),
                 ),
-                root=Within(
-                    OrderedJoin(
-                        (
-                            SlotRef("subject"),
-                            SlotRef("neg_op"),
-                            SlotRef("use_verb"),
-                            SlotRef("class_instrument"),
-                        ),
-                        (2, 2, 4),
+                root=OrderedJoin(
+                    (
+                        SlotRef("subject"),
+                        SlotRef("neg_op"),
+                        SlotRef("use_verb"),
+                        SlotRef("class_instrument"),
                     ),
-                    SlotRef("sentences"),
+                    (2, 2, 4),
                 ),
             ),
         )
@@ -198,18 +188,14 @@ def build_verb_negation_form(spec: ClassSpec, op_mode: str) -> DerivedClassForm:
                     _word("not_op"),
                     _word("designate_verb"),
                     _phrase("class_instrument"),
-                    _sent("sentences"),
                 ),
-                root=Within(
-                    OrderedJoin(
-                        (
-                            SlotRef("not_op"),
-                            SlotRef("designate_verb"),
-                            SlotRef("class_instrument"),
-                        ),
-                        (2, 14),
+                root=OrderedJoin(
+                    (
+                        SlotRef("not_op"),
+                        SlotRef("designate_verb"),
+                        SlotRef("class_instrument"),
                     ),
-                    SlotRef("sentences"),
+                    (2, 14),
                 ),
             ),
         )
@@ -228,18 +214,14 @@ def build_verb_negation_form(spec: ClassSpec, op_mode: str) -> DerivedClassForm:
                     _word("may_op"),
                     _word("action_verb"),
                     _phrase("class_instrument"),
-                    _sent("sentences"),
                 ),
-                root=Within(
-                    OrderedJoin(
-                        (
-                            SlotRef("may_op"),
-                            SlotRef("action_verb"),
-                            SlotRef("class_instrument"),
-                        ),
-                        (2, 4),
+                root=OrderedJoin(
+                    (
+                        SlotRef("may_op"),
+                        SlotRef("action_verb"),
+                        SlotRef("class_instrument"),
                     ),
-                    SlotRef("sentences"),
+                    (2, 4),
                 ),
             ),
         )
@@ -259,30 +241,23 @@ def build_verb_negation_form(spec: ClassSpec, op_mode: str) -> DerivedClassForm:
                     _phrase("class_instrument"),
                     _word("anchor_state"),
                     _phrase("carveout_phrase"),
-                    _sent("sentences"),
                 ),
                 root=Difference(
-                    Within(
-                        OrderedJoin(
-                            (
-                                SlotRef("neg_quant"),
-                                SlotRef("class_instrument"),
-                                SlotRef("anchor_state"),
-                            ),
-                            (10, 12),
+                    OrderedJoin(
+                        (
+                            SlotRef("neg_quant"),
+                            SlotRef("class_instrument"),
+                            SlotRef("anchor_state"),
                         ),
-                        SlotRef("sentences"),
+                        (10, 12),
                     ),
-                    Within(
-                        OrderedJoin(
-                            (
-                                SlotRef("neg_quant"),
-                                SlotRef("class_instrument"),
-                                SlotRef("carveout_phrase"),
-                            ),
-                            (10, 16),
+                    OrderedJoin(
+                        (
+                            SlotRef("neg_quant"),
+                            SlotRef("class_instrument"),
+                            SlotRef("carveout_phrase"),
                         ),
-                        SlotRef("sentences"),
+                        (10, 16),
                     ),
                 ),
             ),
@@ -307,19 +282,10 @@ def build_bzero_fence_form(spec: ClassSpec) -> DerivedClassForm:
                 _phrase("class_instrument"),
                 _word("zero_cell"),
                 _word("bzero_nonzero_cell"),
-                _sent("sentences"),
             ),
             root=Difference(
-                Within(
-                    NearJoin(SlotRef("class_instrument"), SlotRef("zero_cell"), 8),
-                    SlotRef("sentences"),
-                ),
-                Within(
-                    NearJoin(
-                        SlotRef("class_instrument"), SlotRef("bzero_nonzero_cell"), 8
-                    ),
-                    SlotRef("sentences"),
-                ),
+                NearJoin(SlotRef("class_instrument"), SlotRef("zero_cell"), 8),
+                NearJoin(SlotRef("class_instrument"), SlotRef("bzero_nonzero_cell"), 8),
             ),
         ),
     )
@@ -340,25 +306,18 @@ def build_exited_termination_form(spec: ClassSpec) -> DerivedClassForm:
                 _phrase("class_instrument"),
                 _word("exit_verb"),
                 _word("fut_yr"),
-                _sent("sentences"),
             ),
-            root=Within(
-                NearJoin(
-                    SlotRef("class_instrument"),
-                    Difference(
+            root=NearJoin(
+                SlotRef("class_instrument"),
+                Difference(
+                    SlotRef("exit_verb"),
+                    NearJoin(
                         SlotRef("exit_verb"),
-                        NearJoin(
-                            SlotRef("exit_verb"),
-                            Within(
-                                NearJoin(SlotRef("exit_verb"), SlotRef("fut_yr"), 8),
-                                SlotRef("sentences"),
-                            ),
-                            0,
-                        ),
+                        NearJoin(SlotRef("exit_verb"), SlotRef("fut_yr"), 8),
+                        0,
                     ),
-                    8,
                 ),
-                SlotRef("sentences"),
+                8,
             ),
         ),
     )
@@ -366,7 +325,8 @@ def build_exited_termination_form(spec: ClassSpec) -> DerivedClassForm:
 
 def build_para_year_bind_form(spec: ClassSpec) -> DerivedClassForm:
     """Strict paragraph-level year inheritance: concrete_verb + (class_anchor <-<=8-> core_head)
-    within the same sentence inside a 2-sentence Level.PARAGRAPH_TABLE year-only window (para_yr_strict)."""
+    inside a Level.PARAGRAPH_TABLE year-only window (the para_yr slot set),
+    fenced by token-width local near joins against neg/modal/exit fences."""
     rc, ap, core, py_slot = (
         spec.risk_class,
         spec.anchor_phrase,
@@ -390,45 +350,25 @@ def build_para_year_bind_form(spec: ClassSpec) -> DerivedClassForm:
                 _phrase("class_anchor"),
                 _word("core_head"),
                 _word("concrete_verb"),
-                _sent("sentences"),
                 _para(py_slot),
-                _sent("sent_modal_fence"),
                 _word("neg_fence"),
                 _word("modal_fence"),
                 _word("exit_fence"),
             ),
             root=Difference(
-                Difference(
-                    Within(
-                        Within(
-                            Union(
-                                OrderedJoin((cv, c_core), (12,)),
-                                OrderedJoin((c_core, cv), (12,)),
-                            ),
-                            SlotRef("sentences"),
-                        ),
-                        SlotRef(py_slot),
-                    ),
-                    Within(
-                        Within(
-                            Union(
-                                OrderedJoin((cv, c_core), (12,)),
-                                OrderedJoin((c_core, cv), (12,)),
-                            ),
-                            SlotRef("sentences"),
-                        ),
-                        SlotRef("sent_modal_fence"),
-                    ),
-                ),
                 Within(
                     Union(
-                        _same_sent_near(c_core, SlotRef("neg_fence"), 8),
-                        Union(
-                            _same_sent_near(c_core, SlotRef("modal_fence"), 8),
-                            _same_sent_near(c_core, SlotRef("exit_fence"), 8),
-                        ),
+                        OrderedJoin((cv, c_core), (12,)),
+                        OrderedJoin((c_core, cv), (12,)),
                     ),
-                    SlotRef("sentences"),
+                    SlotRef(py_slot),
+                ),
+                Union(
+                    local_near_fence(c_core, SlotRef("neg_fence"), 8),
+                    Union(
+                        local_near_fence(c_core, SlotRef("modal_fence"), 8),
+                        local_near_fence(c_core, SlotRef("exit_fence"), 8),
+                    ),
                 ),
             ),
         ),

@@ -547,14 +547,6 @@ class TokenPhraseMatcher:
                 i += 1
         return frozenset(out)
 
-    def match_sent_tokens(
-        self, tokens_lower: Sequence[str], doc_id: str, base_tok: int = 0
-    ) -> frozenset:
-        raw = self.match_token_spans(tokens_lower, doc_id)
-        if base_tok == 0 or not raw:
-            return raw
-        return frozenset((d, base_tok + s, base_tok + e) for d, s, e in raw)
-
     def finditer(self, text: str) -> list[TokenMatch]:
         spans = tokenize_with_spans(text)
         if not spans:

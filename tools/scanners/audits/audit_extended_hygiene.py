@@ -23,38 +23,16 @@ except ImportError:  # bare script: the git toplevel is the root
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-import production.efts_pure_rules as rules_mod
 from production.efts_pure_rules import RULES_BY_CLASS
-from production.efts_pure_scorer import ENear, EPhrase, EToken
+from production.efts_pure_scorer import (
+    ENear,
+    EPhrase,
+    EToken,
+)
 
 FY_TOKENS = frozenset({"{fy}", "{fy_m1}", "{fy_p1}"})
 
 # Frozen v179 21-rule doc baseline (loose_query_n10k_exhaustion_gate)
-FROZEN_V179_DOC_RULES = frozenset(
-    {
-        "ir_ir_swaps_maturities_n8",
-        "ir_c_irss_mil_fy8",
-        "ir_c_irs_fix_n8",
-        "ir_e_ir_swps_hed_fy8",
-        "ir_v142_ir_movements_fwd",
-        "fx_currency_option_hedges_n8",
-        "fx_c_ffc_dec_n8",
-        "fx_v123_caps_notional",
-        "fx_v126_fx_fwd_mat_fy",
-        "fx_v129_fe_fwds_fy8",
-        "cp_o_commodity_fair_n8",
-        "cp_c_cp_swaps_n8",
-        "cp_v123_comm_swap_fair_fy8",
-        "cr_p_cp_notamt_fy",
-        "eq_index_futures_derivative_n8",
-        "eq_g_equity_der_millio",
-        "eq_c_eqc_hed_n8",
-        "eq_v123_warr_deriv_fy8",
-        "eq_v125_warr_liab_meas_fy",
-        "eq_v125_lvl_warr_fv_fy",
-        "eq_v133_emb_warr_3_fy",
-    }
-)
 
 STRICT_CORE_TOKENS = frozenset(
     {
@@ -109,9 +87,6 @@ STRICT_CORE_TOKENS = frozenset(
     }
 )
 
-TEMPLATE_PROOF_PREFIX_WORDS = frozenset(
-    {"not", "no", "did", "have", "has", "nor", "never", "neither"}
-)
 
 # Standing rule: a firm's brand name must NEVER appear in any rule or query.
 FIRM_BRAND_DENYLIST = frozenset(
@@ -349,14 +324,10 @@ def has_ep_before_en(rule) -> bool:
     return False
 
 
-def rule_violations(rule, *, long_exc=None) -> list[tuple[str, str]]:
+def rule_violations(rule) -> list[tuple[str, str]]:
     """Per-rule hygiene convictions for one rule, as (class, reason)
     pairs: the callable form of main()'s per-rule checks; the face
-    compiler consumes this. Registry/face-level checks stay in main()."""
-    if long_exc is None:
-        import production.efts_pure_rules as _rules_mod
-
-        long_exc = getattr(_rules_mod, "LONG_PHRASE_EXCEPTIONS", None) or {}
+    compiler consumes this. Convictions are unconditional (11.R10)."""
     rc = rule.risk_class
     rid = rule.rule_id
     out: list[tuple[str, str]] = []
@@ -406,7 +377,6 @@ def rule_violations(rule, *, long_exc=None) -> list[tuple[str, str]]:
                 )
             for leg in q.legs:
                 if isinstance(leg, EPhrase) and len(leg.text.split()) > 3:
-                    key = (rid, leg.text)
                     if slot_name == "pos":
                         out.append(
                             (
@@ -414,27 +384,13 @@ def rule_violations(rule, *, long_exc=None) -> list[tuple[str, str]]:
                                 f"{rid} has >3-word pos EPhrase: {leg.text!r}",
                             )
                         )
-                    elif key not in long_exc:
+                    else:
                         out.append(
                             (
                                 "LONG_PHRASE",
-                                f"({rid}, {leg.text!r}) missing in "
-                                "LONG_PHRASE_EXCEPTIONS",
+                                f"{rid} has >3-word {slot_name} EPhrase: {leg.text!r}",
                             )
                         )
-                    else:
-                        e = long_exc[key]
-                        if (
-                            not e.get("firm_overfit_check")
-                            or not e.get("non_cartesian_proof")
-                            or not e.get("explicit_reason")
-                        ):
-                            out.append(
-                                (
-                                    "LONG_PHRASE",
-                                    f"({rid}, {leg.text!r}) incomplete metadata",
-                                )
-                            )
             for item in q.or_series:
                 if len(item.split()) > 3:
                     out.append(
@@ -448,23 +404,6 @@ def rule_violations(rule, *, long_exc=None) -> list[tuple[str, str]]:
 
 def main() -> None:
     errors: list[str] = []
-    long_exc = getattr(rules_mod, "LONG_PHRASE_EXCEPTIONS", None)
-    just_loose = getattr(rules_mod, "JUSTIFIED_LOOSE_PHRASES", None)
-    if long_exc is not None and len(long_exc) == 0:
-        errors.append(
-            "[VACUOUS_REGISTRY] LONG_PHRASE_EXCEPTIONS is empty (remove per §10.10)"
-        )
-    if just_loose is not None and len(just_loose) == 0:
-        errors.append(
-            "[VACUOUS_REGISTRY] JUSTIFIED_LOOSE_PHRASES is empty (remove per §10.10)"
-        )
-    long_exc = long_exc or {}
-    just_loose = just_loose or {}
-
-    rules_by_id = {}
-    for rc, rules in RULES_BY_CLASS.items():
-        for r in rules:
-            rules_by_id[r.rule_id] = r
 
     doc_count = 0
     unpinned_count = 0
@@ -478,7 +417,7 @@ def main() -> None:
     for rules in RULES_BY_CLASS.values():
         for r in rules:
             doc_count += 1
-            for cls, reason in rule_violations(r, long_exc=long_exc):
+            for cls, reason in rule_violations(r):
                 errors.append(f"[{cls}] {reason}")
                 if cls == "UNPINNED_FY":
                     unpinned_count += 1
@@ -495,54 +434,8 @@ def main() -> None:
                 elif cls in ("POS_GT3", "LONG_PHRASE", "OR_SERIES_GT3"):
                     uncertified_gt3 += 1
 
-    # Full-registry JUSTIFIED_LOOSE_PHRASES validation
-    for key, entry in just_loose.items():
-        if not isinstance(key, str):
-            errors.append(
-                f"[JLP_TUPLE_KEY] JUSTIFIED_LOOSE_PHRASES contains non-str key {key!r}"
-            )
-            continue
-        if not isinstance(entry, dict):
-            errors.append(f"[JLP_SCHEMA] {key} entry is not a dict")
-            continue
-        for req in (
-            "rule_id",
-            "loose_phrase",
-            "non_cartesian_proof",
-            "explicit_reason",
-            "dev_delta_f1",
-            "oos_delta_f1",
-        ):
-            if req not in entry:
-                errors.append(f"[JLP_MISSING_FIELD] {key} missing {req}")
-        if key not in rules_by_id:
-            errors.append(f"[JLP_STALE_RULE] {key} absent from RULES_BY_CLASS")
-
-    # Full-registry LONG_PHRASE_EXCEPTIONS staleness & proof validation
-    for key, entry in long_exc.items():
-        if not isinstance(key, tuple) or len(key) != 2:
-            errors.append(f"[LPE_BAD_KEY] {key!r}")
-            continue
-        rid, phrase = key
-        if rid not in rules_by_id:
-            errors.append(f"[LPE_STALE_RULE] {rid} absent from RULES_BY_CLASS")
-        proof = str(entry.get("non_cartesian_proof", ""))
-        words = set(phrase.lower().split())
-        if (
-            (words & TEMPLATE_PROOF_PREFIX_WORDS)
-            and (words & STRICT_CORE_TOKENS)
-            and "template" in proof.lower()
-        ):
-            errors.append(
-                f"[LPE_TEMPLATE_PROOF] ({rid}, {phrase!r}) uses template-copied proof"
-            )
-
     if doc_count > 25:
         errors.append(f"[DOC_CAP] Surviving doc-scoped rules = {doc_count} > 25")
-    if len(just_loose) > 25:
-        errors.append(
-            f"[JLP_CAP] len(JUSTIFIED_LOOSE_PHRASES) = {len(just_loose)} > 25"
-        )
 
     print("=== Extended Static Hygiene Gate ===")
     print(f"  doc_rules_count       : {doc_count} (cap <= 25)")
@@ -553,9 +446,6 @@ def main() -> None:
     print(f"  ep_before_en_rules    : {ep_before_en_count}")
     print(f"  firm_brand_rules      : {firm_brand_count}")
     print(f"  uncertified_gt3_words : {uncertified_gt3}")
-    print(
-        f"  vacuous_registries    : {sum(1 for e in errors if e.startswith('[VACUOUS_REGISTRY]'))}"
-    )
     if errors:
         print(f"\nFAIL ({len(errors)} violations):")
         for err in errors[:30]:

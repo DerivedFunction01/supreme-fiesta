@@ -2785,13 +2785,35 @@ does not stand until re-priced under it.
   sentence-form rule and emits an explicit doc-level NEAR
   query, and nowhere else; pseudo-sentence queries exist
   only as inputs to that wrapper, and the wrapper emits
-  doc-level NEAR only. The check is
+  doc-level NEAR only. The same rule binds the compiler
+  population: no sentence-unit type stands anywhere in
+  the chainspec/compiler surface (no Within over a
+  sentence slot, no SENTENCE-level slot set, no sentence
+  boundary value, no sentence-window span construction,
+  no sentence-path record kind in the battery gate);
+  chain roots are the doc-level join trees themselves,
+  convergent with their leaves, so a caller who cannot
+  present a sentence scope to the scorer cannot reach
+  the same semantics through the compiler. The same rule
+  binds registry form: no per-rule override registry
+  stands in the production tree, the compilers, or the
+  audits' callable checks (no exception table, allowlist,
+  exemption list, or tolerance read that alters or exempts
+  a rule's behavior from outside the rule's own
+  definition); where an override carried a real
+  distinction, the distinction lives in the rule's own
+  definition or in the owning check itself, in one home.
+  The check is
   tools/scanners/mechanics/sentence_level.py, registered
   in the scanner run under the same form as the other
   mechanics scanners: it convicts a sentence-scoped rule,
   a scope dispatch, a sentence-ends consumer, a sentence
   guard, a sentence dispatch, and a sentence toggle
-  anywhere in the production tree, and it is proven on
+  anywhere in the production tree; a sentence-unit type,
+  a sentence boundary parameter, and a sentence-path kind
+  in the compiler population; and a per-rule override
+  registry or tolerance read in the production tree, the
+  audits, and the battery gate; and it is proven on
   fictional fixtures in
   tests/tools/test_sentence_level_scanner.py (every
   conviction class fires; the doc-level tree passes).

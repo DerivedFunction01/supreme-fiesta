@@ -56,23 +56,9 @@ INSTR_TOKS = {
     "tok.future",
     "tok.contract",
 }
-# Context-office forms: their state leaves are frame elements of
-# the table/context kind, exempt from C by office.
-CONTEXT_OFFICE = {
-    "D3-F20",
-    "D3-F21",
-    "D3-F22",
-    "D4-F15",
-    "D4-F16",
-    "D4-F17",
-    "D4-F19",
-    "D3-F8",
-}
-# Binding-audit review clears: table-kind frame elements, not
-# presence legs (C); event forms whose OR alternatives are each
-# internally bound (B).
-REVIEW_CLEARED_C = {"D1-F17", "D4-F14"}
-REVIEW_CLEARED_B = {"D2-F11"}
+# Per-form exemptions live on the records themselves, never in a
+# gate-side table (CHECKLIST 11.R10): flags "context-office",
+# "review-cleared-c" and "review-cleared-b" clear C, C and B.
 REGISTRY_REF = re.compile(r"\b([A-Z][A-Z0-9_]*(?:_SET|_PHRASES|_REGISTRY))\b")
 REGISTRY_STANDS_IN = re.compile(r"stands? in ([A-Z][A-Z0-9_]{4,})")
 
@@ -170,6 +156,10 @@ def leaf_patterns_of(record):
     return lp or {}
 
 
+def _flagged(record, flag):
+    return flag in str(record.get("flags", ""))
+
+
 def validation_findings(record, pats, registries):
     """The nine ported scanners over one record: (convictions,
     flags), each a formatted finding line."""
@@ -204,7 +194,7 @@ def validation_findings(record, pats, registries):
         return any(x in comp and y in comp.get(x, set()) for x in instr for y in sz)
 
     has_slot = bool({"tok.chain_head", "tok.chain_tail"} & near_operands)
-    if instr and sz and not has_slot and fid not in REVIEW_CLEARED_B:
+    if instr and sz and not has_slot and not _flagged(record, "review-cleared-b"):
         if not co_bound(set()):
             convictions.append(f"{fid}: B disjoint claim elements")
         elif not co_bound(banned):
@@ -212,7 +202,9 @@ def validation_findings(record, pats, registries):
                 f"{fid}: B intersect only over banned leaf {sorted(banned)}"
             )
     # C presence-carried state
-    if fid not in CONTEXT_OFFICE and fid not in REVIEW_CLEARED_C:
+    if not _flagged(record, "context-office") and not _flagged(
+        record, "review-cleared-c"
+    ):
         c_hits = sorted(leaf for leaf in bare if state_assert(leaf))
         if c_hits:
             convictions.append(f"{fid}: C presence-carried state {c_hits}")
@@ -226,7 +218,6 @@ def validation_findings(record, pats, registries):
         flags.append(f"{fid}: D single-instrument scope {sorted(near_tok)}")
     # E bag of words
     if "NEAR(" not in expr and kind in (
-        "sentence-path",
         "proximal-pair",
         "governed-product",
     ):
@@ -244,7 +235,7 @@ def validation_findings(record, pats, registries):
     if l_bad:
         convictions.append(f"{fid}: L leaf validity {l_bad}")
     # R positional root
-    if "NEAR(" not in expr and kind in ("sentence-path", "proximal-pair"):
+    if "NEAR(" not in expr and kind in ("proximal-pair",):
         convictions.append(f"{fid}: R no positional root")
     # S strict core: product emissions only, certified head swap
     if kind == "governed-product":
@@ -261,7 +252,7 @@ def validation_findings(record, pats, registries):
     return convictions, flags
 
 
-def check(records, exceptions, registries=None):
+def check(records, registries=None):
     """(convictions, flags) over the battery records. When registries
     is None the defined set is derived from the records' own JSON
     text; main() passes the set from the named files' raw text."""
@@ -277,9 +268,8 @@ def check(records, exceptions, registries=None):
             findings.append(f"{fid}: FORM no expression on the record")
             continue
         for n in NEAR.findall(expr):
-            allowed = max(CEILING, exceptions.get(fid, 0))
-            if int(n) > allowed:
-                findings.append(f"{fid}: WIDTH NEAR({n}) > allowed {allowed}")
+            if int(n) > CEILING:
+                findings.append(f"{fid}: WIDTH NEAR({n}) > allowed {CEILING}")
         negs = expr.count("NOT")
         if negs > NEGS_BUDGET:
             findings.append(f"{fid}: NEGS_TOT {negs} > budget {NEGS_BUDGET}")
@@ -302,23 +292,13 @@ def check(records, exceptions, registries=None):
 
 
 def main():
-    exceptions, paths = {}, []
-    args = sys.argv[1:]
-    i = 0
-    while i < len(args):
-        if args[i] == "--exceptions":
-            exc = json.load(open(args[i + 1]))
-            exceptions = exc.get("exceptions", exc)
-            i += 2
-        else:
-            paths.append(args[i])
-            i += 1
+    paths = sys.argv[1:]
     if not paths:
         print("battery gate: no battery named; the leg does not pass vacuously")
         return 2
     records = [r for p in paths for r in load_records(p)]
     registries = defined_registries([open(p).read() for p in paths])
-    findings, flags = check(records, exceptions, registries)
+    findings, flags = check(records, registries)
     print(f"battery gate: {len(records)} records, {len(findings)} convictions")
     for f in findings:
         print(" -", f)

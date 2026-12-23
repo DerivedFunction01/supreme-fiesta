@@ -1,7 +1,7 @@
 """Full-pipeline EFTS & Pure ChainSpec compliance audit.
 Audits Stage A leaves (validate_leaf, bare tokens/phrases only) and
-Stage B ChainSpec ASTs (sentence-anchored, positional operators), and
-convicts bypasses: EXTRA_SLOTS, .npz table matrices, sys.path hacks.
+Stage B ChainSpec ASTs (doc-level positional operators, 11.R10),
+and convicts bypasses: EXTRA_SLOTS, .npz matrices, sys.path hacks.
 """
 
 from __future__ import annotations
@@ -36,7 +36,6 @@ from derivative_user.engine.families.chainspec import (
     Difference,
     NearJoin,
     OrderedJoin,
-    SlotRef,
     Within,
 )
 from derivative_user.engine.families.eftsleaf import (
@@ -46,7 +45,12 @@ from derivative_user.engine.families.eftsleaf import (
     TokenLeg,
     validate_leaf,
 )
-from production import chainspec_eq, chainspec_fx_cp_cr, chainspec_ir, table_stage_b
+from production import (
+    chainspec_eq,
+    chainspec_fx_cp_cr,
+    chainspec_ir,
+    table_stage_b,
+)
 
 BARE_RE = re.compile(r"^[A-Za-z0-9]+$")
 PHRASE_RE = re.compile(r"^[A-Za-z0-9 ]+$")
@@ -84,21 +88,6 @@ def _ast_contains(node, cls) -> bool:
     if operands:
         return any(_ast_contains(op, cls) for op in operands)
     return False
-
-
-def _collect_slot_refs(node) -> set:
-    out = set()
-    if isinstance(node, SlotRef):
-        out.add(node.name)
-    for attr in ("left", "right", "inner", "outer", "expr"):
-        child = getattr(node, attr, None)
-        if child is not None:
-            out |= _collect_slot_refs(child)
-    operands = getattr(node, "operands", None)
-    if operands:
-        for op in operands:
-            out |= _collect_slot_refs(op)
-    return out
 
 
 def render_efts_query(leaf: EFTSLeafIR) -> str:
@@ -139,10 +128,6 @@ def audit_forms(name: str, forms: Sequence) -> int:
         if re.search(r"\b(?:W/\d+|WITHIN|ORDERED|SENTENCE|PARAGRAPH)\b", q):
             bad.append((f.form_id, f"unsupported operator in query: {q}"))
 
-        if not _ast_contains(f.chain.root, Within):
-            bad.append(
-                (f.form_id, "ChainSpec root must contain Within(..., sentences)")
-            )
         if not (
             _ast_contains(f.chain.root, NearJoin)
             or _ast_contains(f.chain.root, OrderedJoin)
@@ -150,9 +135,6 @@ def audit_forms(name: str, forms: Sequence) -> int:
             bad.append(
                 (f.form_id, "ChainSpec AST missing NearJoin or OrderedJoin node")
             )
-        refs = _collect_slot_refs(f.chain.root)
-        if "sentences" not in refs:
-            bad.append((f.form_id, "ChainSpec AST missing sentences SlotRef"))
 
     print(f"[{name}] total_forms={len(forms)}, errors={len(bad)}")
     for fid, err in bad[:10]:
