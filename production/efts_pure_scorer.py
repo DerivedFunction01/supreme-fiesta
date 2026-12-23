@@ -31,7 +31,6 @@ KNOWNS_CSV = Path(
 )
 
 
-
 @dataclass(frozen=True)
 class EToken:
     token: str  # may be "{fy}", "{fy_m1}", "{fy_p1}"
