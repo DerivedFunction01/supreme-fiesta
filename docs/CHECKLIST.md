@@ -2761,4 +2761,12 @@ does not stand until re-priced under it.
   legs on the live surface); accession_form.py is the one
   accession-form home, and its audit flags a consumer that
   builds an SEC route from an accession without passing
-  through it.
+  through it. The bundle-born audit and gate family stands
+  under the same rule at tools/scanners/audits/ (the
+  audit_* scripts and the minimum-effort gate, genericized:
+  inputs by argv or config, roots behind the paths spine),
+  over the landed production layer at production/ (the
+  pure-EFTS scorer, the chainspec family, the compilers,
+  and the rule face): a workspace absolute path, a foreign
+  config key, or a cache-layout default in that layer is a
+  defect of the same class as a side-local scanner.

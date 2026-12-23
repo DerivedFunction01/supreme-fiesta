@@ -13,12 +13,16 @@ from tools.scanners._common import iter_text_files
 
 RULE = "csv-loader"
 # Sanctioned CSV surfaces, with scope: the conversion tool reads the CSVs
-# it retires; the classifier CLI touches CSV as interchange only; irscore's
-# CSV face is its input (the register's frame export, claims interchange).
+# it retires; the classifier CLI and irscore touch CSV as interchange and
+# input; the production layer's CSV face is its input (register knowns).
 _SANCTIONED = {
     "tools/convert_oracle.py",
     "derivative_user/engine/families/classifier.py",
     "derivative_user/engine/irscore.py",
+    "production/efts_pure_scorer.py",
+    "production/chainspec_ir.py",
+    "production/chainspec_fx_cp_cr.py",
+    "production/chainspec_eq.py",
 }
 _PATTERNS = [
     re.compile(r"\bread_csv\s*\("),
