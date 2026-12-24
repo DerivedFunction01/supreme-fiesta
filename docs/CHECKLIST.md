@@ -2782,11 +2782,25 @@ does not stand until re-priced under it.
   re-enters the core only by removing this rule and its
   check together. A sentence form may be presented at
   exactly one surface: PseudoSentenceTranslator, the
-  wrapper class specified by Lane AY, which accepts a
-  sentence-form rule and emits an explicit doc-level NEAR
-  query, and nowhere else; pseudo-sentence queries exist
-  only as inputs to that wrapper, and the wrapper emits
-  doc-level NEAR only. The same rule binds the compiler
+  wrapper class specified by Lane AY, and nowhere else;
+  pseudo-sentence queries exist only as inputs to that
+  wrapper. The wrapper carries two named paths: its NEAR
+  emission, which emits an explicit doc-level NEAR query,
+  and its index backend, which compiles a presented form
+  to the scorer's exact sentence-scope leaf evaluation
+  over an index that holds the texts. The wrapper's reads
+  of a presented form's scope and guard keys, standing in
+  the input handling both paths share and in the input
+  vocabulary that handling consults, are parsing of its
+  input, not evaluation; the check recognizes the
+  surface by that defining act (the module defines the
+  class carrying both paths entire, and the admitted
+  reads stand in the shared input handling and its
+  consulted vocabulary), never by a name list. A
+  sentence-scope evaluation anywhere else, in any other
+  module or in the wrapper's own module outside its two
+  paths and their shared input handling, convicts in
+  full. The same rule binds the compiler
   population: no sentence-unit type stands anywhere in
   the chainspec/compiler surface (no Within over a
   sentence slot, no SENTENCE-level slot set, no sentence
@@ -2810,14 +2824,20 @@ does not stand until re-priced under it.
   mechanics scanners: it convicts a sentence-scoped rule,
   a scope dispatch, a sentence-ends consumer, a sentence
   guard, a sentence dispatch, and a sentence toggle
-  anywhere in the production tree; a sentence-unit type,
+  anywhere in the production tree, the presentation
+  surface's input reads excepted in the form stated
+  above; a sentence-unit type,
   a sentence boundary parameter, and a sentence-path kind
   in the compiler population; and a per-rule override
   registry or tolerance read in the production tree, the
   audits, and the battery gate; and it is proven on
   fictional fixtures in
   tests/tools/test_sentence_level_scanner.py (every
-  conviction class fires; the doc-level tree passes).
+  conviction class fires; the doc-level tree passes; the
+  presentation surface's input reads pass, and a module
+  naming the contract without carrying it entire, and a
+  sentence-scope evaluation inside the surface's module
+  outside its paths, convict).
 - **11.R11 Compilation carries validity modes**: the rule
   face compiles through production/face_compiler.py under
   an explicit validity mode. FAIL is the default, and the

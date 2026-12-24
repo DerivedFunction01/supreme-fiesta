@@ -26,6 +26,48 @@ def _rules(root: Path) -> set[str]:
     return {rule for _rel, _line, rule in sentence_level.scan(root)}
 
 
+_TRANSLATOR_MODULE = '''\
+"""The presentation contract for sentence forms, fictional."""
+
+_SCOPE_WINDOWS: dict[str, int | None] = {
+    "sent_fy2": 2,
+    "sent_fy5": 5,
+    "sent_pos": None,
+}
+
+_REFUSAL = (
+    "sent_neg sentence-exhaustion guard: the doc dies only if "
+    "every anchor sentence is also a sent_neg-bearing sentence."
+)
+
+
+class PseudoSentenceTranslator:
+    """The sole contract for sentence forms."""
+
+    def _prepare(self, rule):
+        if rule.get("sent_neg"):
+            raise ValueError(_REFUSAL)
+        scope = rule["scope"]
+        if scope not in _SCOPE_WINDOWS:
+            raise ValueError(scope)
+        return _SCOPE_WINDOWS[scope], rule["pos"]["legs"]
+
+    def translate(self, rule):
+        window, legs = self._prepare(rule)
+        return {"window": window, "legs": legs}
+
+    def translate_to_rule(self, rule):
+        return self.translate(rule)
+
+    def compile_index_backend(self, rule):
+        window, legs = self._prepare(rule)
+        return ("index", window, legs)
+
+    def evaluate_index(self, index, form):
+        return set()
+'''
+
+
 class TestSentenceLevelScanner(unittest.TestCase):
     def test_clean_doc_level_tree_passes(self):
         root = _tree(
@@ -243,6 +285,76 @@ class TestSentenceLevelScanner(unittest.TestCase):
             }
         )
         self.assertEqual(sentence_level.scan(root), [])
+
+    def test_translator_input_reads_pass(self):
+        root = _tree({"production/translator.py": _TRANSLATOR_MODULE})
+        self.assertEqual(sentence_level.scan(root), [])
+
+    def test_like_named_module_without_contract_convicts(self):
+        root = _tree(
+            {
+                "production/translator.py": (
+                    '"""A like-named module, fictional."""\n\n'
+                    '_WINDOWS = {"sent_pos": None}\n\n\n'
+                    "class PseudoSentenceTranslator:\n"
+                    "    def translate(self, rule):\n"
+                    '        if rule.get("sent_neg"):\n'
+                    '            raise ValueError("refused")\n'
+                    '        return _WINDOWS[rule["scope"]]\n'
+                )
+            }
+        )
+        rules = _rules(root)
+        self.assertIn("sentence-level/sentence-scope", rules)
+        self.assertIn("sentence-level/sentence-guard", rules)
+
+    def test_differently_named_class_with_paths_convicts(self):
+        module = _TRANSLATOR_MODULE.replace(
+            "class PseudoSentenceTranslator:", "class SentenceFormWrapper:"
+        )
+        root = _tree({"production/translator.py": module})
+        rules = _rules(root)
+        self.assertIn("sentence-level/sentence-scope", rules)
+        self.assertIn("sentence-level/sentence-guard", rules)
+
+    def test_translator_evaluation_outside_paths_convicts(self):
+        module = _TRANSLATOR_MODULE + (
+            "    def _evaluate_extra(self, rule):\n"
+            '        return rule.get("sent_neg") and rule["scope"] == "sent_pos"\n'
+        )
+        lines = module.splitlines()
+        lineno = (
+            next(
+                i for i, line in enumerate(lines, start=1) if "_evaluate_extra" in line
+            )
+            + 1
+        )
+        root = _tree({"production/translator.py": module})
+        self.assertEqual(
+            sentence_level.scan(root),
+            [
+                ("production/translator.py", lineno, "sentence-level/sentence-scope"),
+                ("production/translator.py", lineno, "sentence-level/sentence-guard"),
+            ],
+        )
+
+    def test_translator_module_other_classes_still_convict(self):
+        module = _TRANSLATOR_MODULE + '\nSENT_ENDS_PATH = "fictional-cache.pkl"\n'
+        lines = module.splitlines()
+        lineno = next(
+            i for i, line in enumerate(lines, start=1) if "SENT_ENDS_PATH" in line
+        )
+        root = _tree({"production/translator.py": module})
+        self.assertEqual(
+            sentence_level.scan(root),
+            [
+                (
+                    "production/translator.py",
+                    lineno,
+                    "sentence-level/sentence-ends-consumer",
+                )
+            ],
+        )
 
     def test_resolved_compiler_tree_passes(self):
         root = _tree(

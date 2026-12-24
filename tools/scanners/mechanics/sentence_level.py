@@ -6,6 +6,7 @@ validate its entries' pricing content is not an override (11.R11)."""
 from __future__ import annotations
 
 import argparse
+import ast
 import re
 import sys
 from pathlib import Path
@@ -121,16 +122,100 @@ _BATTERY_PATTERNS = [
 ]
 
 
-def _scan_path(root: Path, path: Path, patterns, hits: list) -> None:
+# The presentation surface (11.R10): a module defining the
+# translator class entire admits its shared input handling's
+# scope and guard reads as parsing (see the function below).
+_TRANSLATOR_CLASS = "PseudoSentenceTranslator"
+_EMISSION_PATHS = frozenset({"translate", "translate_to_rule"})
+_BACKEND_PATHS = frozenset({"compile_index_backend", "evaluate_index"})
+_INPUT_READ_RULES = frozenset(
+    {"sentence-level/sentence-scope", "sentence-level/sentence-guard"}
+)
+
+
+def _self_calls(fn: ast.FunctionDef | ast.AsyncFunctionDef) -> set[str]:
+    return {
+        node.func.attr
+        for node in ast.walk(fn)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "self"
+    }
+
+
+def _presentation_input_lines(text: str) -> frozenset[int]:
+    """The presentation surface's admitted input-read lines: its
+    shared input handling's spans and its consulted vocabulary's.
+    Empty for any module not defining the contract entire."""
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return frozenset()
+    cls = next(
+        (
+            node
+            for node in tree.body
+            if isinstance(node, ast.ClassDef) and node.name == _TRANSLATOR_CLASS
+        ),
+        None,
+    )
+    if cls is None:
+        return frozenset()
+    methods = {
+        node.name: node
+        for node in cls.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+    if not (_EMISSION_PATHS | _BACKEND_PATHS) <= methods.keys():
+        return frozenset()
+    emission_calls = set().union(
+        *(_self_calls(methods[name]) for name in _EMISSION_PATHS)
+    )
+    backend_calls = set().union(
+        *(_self_calls(methods[name]) for name in _BACKEND_PATHS)
+    )
+    handlers = (emission_calls & backend_calls) - _EMISSION_PATHS - _BACKEND_PATHS
+    lines: set[int] = set()
+    consulted: set[str] = set()
+    for name in handlers:
+        fn = methods.get(name)
+        if fn is None:
+            continue
+        lines.update(range(fn.lineno, (fn.end_lineno or fn.lineno) + 1))
+        consulted.update(node.id for node in ast.walk(fn) if isinstance(node, ast.Name))
+    for node in tree.body:
+        targets: list[str] = []
+        if isinstance(node, ast.Assign):
+            targets = [t.id for t in node.targets if isinstance(t, ast.Name)]
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            targets = [node.target.id]
+        if any(target in consulted for target in targets):
+            lines.update(range(node.lineno, (node.end_lineno or node.lineno) + 1))
+    return frozenset(lines)
+
+
+def _scan_path(
+    root: Path,
+    path: Path,
+    patterns,
+    hits: list,
+    *,
+    presentation: bool = False,
+) -> None:
     try:
         text = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError):
         return
+    admitted = _presentation_input_lines(text) if presentation else frozenset()
     rel = path.relative_to(root).as_posix()
     for lineno, line in enumerate(text.splitlines(), start=1):
         for pattern, rule in patterns:
-            if pattern.search(line):
-                hits.append((rel, lineno, rule))
+            if not pattern.search(line):
+                continue
+            if rule in _INPUT_READ_RULES and lineno in admitted:
+                continue
+            hits.append((rel, lineno, rule))
 
 
 def scan(root: Path) -> list[tuple[str, int, str]]:
@@ -138,7 +223,7 @@ def scan(root: Path) -> list[tuple[str, int, str]]:
     base = root / "production"
     if base.is_dir():
         for path in sorted(base.rglob("*.py")):
-            _scan_path(root, path, _PRODUCTION_PATTERNS, hits)
+            _scan_path(root, path, _PRODUCTION_PATTERNS, hits, presentation=True)
     audits = root / "tools" / "scanners" / "audits"
     if audits.is_dir():
         for path in sorted(audits.rglob("*.py")):
