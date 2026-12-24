@@ -1,6 +1,7 @@
-"""Build the positional inverted index EFTSIndex consumes, in-repo
-from the scored frame's own filing texts (see build_index for the
-schema). Document-level only: no sentence store is built."""
+"""Build the positional inverted index EFTSIndex consumes from the scored frame's
+own filing texts (build_index carries the schema). The build also emits the
+index-side sentence-ends store (doc_sentence_ends): per document, the token
+position at which each sentence ends; index data for the translator's backend."""
 
 from __future__ import annotations
 
@@ -14,6 +15,37 @@ from pathlib import Path
 from production.efts_pure_scorer import DUCK_DB
 from production.efts_token_matcher import tokenize_alnum
 
+_TERMINATORS = ".!?"
+
+
+def _is_token_char(ch: str) -> bool:
+    return ("a" <= ch <= "z") or ("A" <= ch <= "Z") or ("0" <= ch <= "9")
+
+
+def sentence_ends(text: str) -> array:
+    """Sentence end positions in token space: entry i is the token count at which
+    sentence i ends. A sentence ends at a terminator ('.', '!', '?') followed by
+    whitespace or the text's end; the last entry equals len(tokenize_alnum(text))."""
+    ends = array("I")
+    count = 0
+    in_token = False
+    last = len(text) - 1
+    for i, ch in enumerate(text):
+        if _is_token_char(ch):
+            in_token = True
+            continue
+        if in_token:
+            count += 1
+            in_token = False
+        if ch in _TERMINATORS and (i == last or text[i + 1].isspace()):
+            if count and (not ends or ends[-1] != count):
+                ends.append(count)
+    if in_token:
+        count += 1
+    if count and (not ends or ends[-1] != count):
+        ends.append(count)
+    return ends
+
 
 def build_index(
     rows: list[dict],
@@ -21,9 +53,9 @@ def build_index(
     frame_name: str,
     expected_docs: int,
 ) -> dict:
-    """Write one frame's DuckDB hit cache (doc_meta, efts_vocab,
-    index_frame). expected_docs is the frame's declared full size;
-    a short build is refused by the cohort guard at load."""
+    """Write one frame's DuckDB hit cache (doc_meta, efts_vocab, index_frame,
+    doc_sentence_ends). expected_docs is the frame's declared full size; a
+    short build is refused by the cohort guard at load."""
     import duckdb
 
     if expected_docs < len(rows):
@@ -33,8 +65,10 @@ def build_index(
         )
     vocab: dict[str, list[tuple[int, array]]] = {}
     meta: list[tuple] = []
+    sent_rows: list[tuple[int, bytes]] = []
     for doc_idx, row in enumerate(rows):
         tokens = tokenize_alnum(str(row["text"]))
+        sent_rows.append((doc_idx, sentence_ends(str(row["text"])).tobytes()))
         meta.append(
             (
                 doc_idx,
@@ -57,6 +91,7 @@ def build_index(
         con.execute("DROP TABLE IF EXISTS doc_meta")
         con.execute("DROP TABLE IF EXISTS efts_vocab")
         con.execute("DROP TABLE IF EXISTS index_frame")
+        con.execute("DROP TABLE IF EXISTS doc_sentence_ends")
         con.execute(
             "CREATE TABLE doc_meta (doc_idx INTEGER, doc_id VARCHAR, "
             "cik BIGINT, fy INTEGER, era VARCHAR, accession VARCHAR)"
@@ -67,7 +102,9 @@ def build_index(
         con.execute(
             "CREATE TABLE index_frame (frame_name VARCHAR, expected_docs INTEGER)"
         )
+        con.execute("CREATE TABLE doc_sentence_ends (doc_idx INTEGER, ends BLOB)")
         con.executemany("INSERT INTO doc_meta VALUES (?, ?, ?, ?, ?, ?)", meta)
+        con.executemany("INSERT INTO doc_sentence_ends VALUES (?, ?)", sent_rows)
         vocab_rows = []
         for tok in sorted(vocab):
             entries = vocab[tok]
@@ -86,6 +123,7 @@ def build_index(
         "expected_docs": expected_docs,
         "n_docs": len(rows),
         "vocab_tokens": len(vocab),
+        "sentence_docs": len(sent_rows),
         "duckdb_path": str(duckdb_path),
     }
 
@@ -106,7 +144,8 @@ def _load_manifest(path: Path) -> list[dict]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        description="Build an EFTS positional index (document-level)."
+        description="Build an EFTS positional index with its "
+        "index-side sentence-ends store."
     )
     ap.add_argument("--manifest", type=Path, required=True)
     ap.add_argument("--frame-name", required=True)

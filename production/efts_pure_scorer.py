@@ -7,10 +7,10 @@ import os
 import pickle
 import time
 from array import array
+from bisect import bisect_right
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Union
 
 from derivative_user.foundation.paths import RootPaths
 
@@ -49,7 +49,30 @@ class ENear:
     ordered: bool = False
 
 
-ELeg = Union[EToken, EPhrase, ENear]
+@dataclass(frozen=True)
+class ENearPhrase:
+    """NEAR over the index's positions with token-or-phrase operands: a phrase
+    operand's positions are its contiguous occurrences' start positions.
+    Index-side only: the EFTS endpoint takes bare-token NEAR operands."""
+
+    left: str  # token or space-separated phrase
+    right: str  # token or space-separated phrase
+    width: int
+    ordered: bool = False
+
+
+ELeg = EToken | EPhrase | ENear | ENearPhrase
+
+
+@dataclass(frozen=True)
+class ESentenceQuery:
+    """Sentence-scope leaf over the sentence-ends store: the legs must co-occur
+    in one sentence. fy_window set: fiscal-year token legs require an occurrence
+    within that many sentences of a co-occurrence sentence; None: doc level."""
+
+    legs: tuple[ELeg, ...]
+    or_series: tuple[str, ...] = ()
+    fy_window: int | None = None
 
 
 @dataclass(frozen=True)
@@ -116,6 +139,47 @@ def _two_pointer_near(p1, p2, w: int, ordered: bool = False) -> bool:
         else:
             j += 1
     return False
+
+
+def _near_anchor_positions(p1, p2, w: int, ordered: bool = False) -> list[int]:
+    """Left positions that have a right position within width
+    (strictly after the left position when ordered)."""
+    out: list[int] = []
+    j = 0
+    n2 = len(p2)
+    for a in p1:
+        while j < n2 and p2[j] < a - w:
+            j += 1
+        k = j
+        while k < n2 and p2[k] <= a + w:
+            if ordered:
+                if a < p2[k] <= a + w:
+                    out.append(a)
+                    break
+            elif p2[k] != a:
+                out.append(a)
+                break
+            k += 1
+    return out
+
+
+def _count_near_pairs(pl, pr, width: int, ordered: bool = False) -> int:
+    """Count left positions with a right position within width,
+    consuming matched right positions in order."""
+    cnt, j = 0, 0
+    for a in pl:
+        if ordered:
+            while j < len(pr) and pr[j] <= a:
+                j += 1
+            if j < len(pr) and (pr[j] - a) <= width:
+                cnt += 1
+                j += 1
+        else:
+            while j < len(pr) and pr[j] < a - width:
+                j += 1
+            if j < len(pr) and abs(pr[j] - a) <= width:
+                cnt += 1
+    return cnt
 
 
 def _has_phrase_in_doc(pos_lists: Sequence, doc_pos_map: dict) -> bool:
@@ -263,6 +327,7 @@ class EFTSIndex:
             )
             self.inv_docs = _LazyInvDocs(self)  # type: ignore[assignment]
             self.inv_pos = _LazyInvPos(self)  # type: ignore[assignment]
+            self.sentence_ends = self._load_sentence_ends()
         else:
             if not resolved_pkl.exists():
                 raise FileNotFoundError(f"Missing EFTS index cache: {resolved_pkl}")
@@ -281,12 +346,35 @@ class EFTSIndex:
             )
             self.inv_docs = data["inv_docs"]
             self.inv_pos = data["inv_pos"]
+            raw_ends = data.get("sentence_ends")
+            self.sentence_ends = (
+                None
+                if raw_ends is None
+                else {int(k): array("I", v) for k, v in raw_ends.items()}
+            )
 
         # Precompute fy strings per doc
         self.fy_strs = [str(m["fy"]) for m in self.meta]
         self.fy_m1_strs = [str(m["fy"] - 1) for m in self.meta]
         self.fy_p1_strs = [str(m["fy"] + 1) for m in self.meta]
         self.load_secs = time.time() - t0
+
+    def _load_sentence_ends(self) -> dict[int, array] | None:
+        """The build-time sentence-ends store (doc_sentence_ends),
+        or None when the cache predates it. Sentence-scope
+        evaluation refuses on None rather than degrading."""
+        try:
+            rows = self._duck_con.execute(
+                "SELECT doc_idx, ends FROM doc_sentence_ends"
+            ).fetchall()
+        except Exception:
+            return None
+        out: dict[int, array] = {}
+        for doc_idx, blob in rows:
+            a = array("I")
+            a.frombytes(blob)
+            out[int(doc_idx)] = a
+        return out
 
     def _declared_frame(self) -> tuple[int | None, str | None]:
         """The build-time frame declaration recorded in the cache itself
@@ -504,6 +592,72 @@ class EFTSIndex:
                     out.add(d)
         return out
 
+    def _phrase_anchor_positions(self, words: list[str], d: int) -> list[int]:
+        """Start positions of the contiguous phrase (words already
+        resolved for doc d) in doc d."""
+        pls = [self._get_doc_map(w).get(d) for w in words]
+        if any(not pl for pl in pls):
+            return []
+        if len(words) == 1:
+            return list(pls[0])
+        s_sets = [set(pls[k]) for k in range(1, len(words))]
+        return [
+            p
+            for p in pls[0]
+            if all((p + k) in s_sets[k - 1] for k in range(1, len(words)))
+        ]
+
+    def _operand_positions(self, operand: str, d: int) -> list[int]:
+        """Positions of a token-or-phrase operand in doc d: token
+        positions for one word, phrase start positions for several."""
+        words = [self._resolve_dyn_tok(w, d) for w in operand.lower().split()]
+        if not words or any(not w for w in words):
+            return []
+        if len(words) == 1:
+            pl = self._get_doc_map(words[0]).get(d)
+            return list(pl) if pl else []
+        return self._phrase_anchor_positions(words, d)
+
+    def _operand_doc_set(self, operand: str) -> set[int] | None:
+        """Docs carrying every static word of the operand, or None
+        when the operand has no static word to prefilter by."""
+        common: set[int] | None = None
+        for w in operand.lower().split():
+            if w.startswith("{fy"):
+                continue
+            ds = self._get_doc_set(w)
+            common = ds if common is None else (common & ds)
+            if not common:
+                return set()
+        return common
+
+    def _match_near_phrase_docs(
+        self, leg: ENearPhrase, candidate_docs: set[int] | None = None
+    ) -> set[int]:
+        left_docs = self._operand_doc_set(leg.left)
+        right_docs = self._operand_doc_set(leg.right)
+        if left_docs is None and right_docs is None:
+            cand = (
+                set(candidate_docs)
+                if candidate_docs is not None
+                else set(range(self.n_docs))
+            )
+        elif left_docs is None:
+            cand = set(right_docs)  # type: ignore[arg-type]
+        elif right_docs is None:
+            cand = set(left_docs)
+        else:
+            cand = left_docs & right_docs
+        if candidate_docs is not None:
+            cand &= candidate_docs
+        out: set[int] = set()
+        for d in cand:
+            pl = self._operand_positions(leg.left, d)
+            pr = self._operand_positions(leg.right, d)
+            if pl and pr and _two_pointer_near(pl, pr, leg.width, leg.ordered):
+                out.add(d)
+        return out
+
     def eval_query(
         self, q: EFTSQuery, candidate_docs: set[int] | None = None
     ) -> set[int]:
@@ -566,7 +720,87 @@ class EFTSIndex:
                 )
                 if not cur:
                     return set()
+        # 6. Phrase-operand NEARs (index-side form)
+        for leg in q.legs:
+            if isinstance(leg, ENearPhrase):
+                cur = self._match_near_phrase_docs(leg, cur)
+                if not cur:
+                    return set()
         return cur if cur is not None else set()
+
+    def _require_sentence_ends(self) -> dict[int, array]:
+        if self.sentence_ends is None:
+            raise RuntimeError(
+                "[SENTENCE_ENDS_REQUIRED] Refusing sentence-scope "
+                "evaluation: the loaded index carries no sentence-ends "
+                "store. Build the frame's index with the current "
+                "builder, which emits the store from the frame's texts."
+            )
+        return self.sentence_ends
+
+    def sentence_index(self, doc_idx: int, pos: int) -> int:
+        """The sentence a token position falls in, per the store."""
+        ends = self._require_sentence_ends()[doc_idx]
+        return bisect_right(ends, pos)
+
+    def _leg_sentence_set(self, leg: ELeg, d: int, ends: array) -> set[int]:
+        return {bisect_right(ends, p) for p in self._leg_anchor_positions(leg, d)}
+
+    def _operand_sentence_set(self, item: str, d: int, ends: array) -> set[int]:
+        return {bisect_right(ends, p) for p in self._operand_positions(item, d)}
+
+    def eval_sentence_query(
+        self, q: ESentenceQuery, candidate_docs: set[int] | None = None
+    ) -> set[int]:
+        """Evaluate a sentence-scope leaf over the store: docs where one sentence
+        carries every leg (a phrase counts at its first token, a NEAR at its left
+        token where the pair fires) and the or_series group, window applied."""
+        store = self._require_sentence_ends()
+        if not q.legs and not q.or_series:
+            raise ValueError("a sentence-scope leaf carries no legs")
+        window_legs: list[ELeg] = []
+        cooc_legs: list[ELeg] = []
+        for leg in q.legs:
+            if isinstance(leg, EToken) and leg.token.startswith("{fy"):
+                if q.fy_window is not None:
+                    window_legs.append(leg)
+                # With no window the fiscal-year legs bind at
+                # document level only and take no part here.
+            else:
+                cooc_legs.append(leg)
+        cand = (
+            set(candidate_docs)
+            if candidate_docs is not None
+            else set(range(self.n_docs))
+        )
+        out: set[int] = set()
+        for d in cand:
+            ends = store.get(d)
+            if ends is None:
+                continue
+            leg_sets = [self._leg_sentence_set(leg, d, ends) for leg in cooc_legs]
+            if q.or_series:
+                or_sents: set[int] = set()
+                for item in q.or_series:
+                    or_sents |= self._operand_sentence_set(item, d, ends)
+                leg_sets.append(or_sents)
+            if any(not s for s in leg_sets):
+                continue
+            common = set.intersection(*leg_sets) if leg_sets else set()
+            if not common:
+                continue
+            if window_legs:
+                fy_sents: set[int] = set()
+                for leg in window_legs:
+                    fy_sents |= self._leg_sentence_set(leg, d, ends)
+                if not any(
+                    abs(f - s) <= q.fy_window  # type: ignore[operator]
+                    for s in common
+                    for f in fy_sents
+                ):
+                    continue
+            out.add(d)
+        return out
 
     def count_primary_leg(self, q: EFTSQuery, cand: set[int]) -> dict[int, int]:
         """Count minimum occurrences across all non-{fy} ENear and EPhrase legs (fixes [EP<EN!])."""
@@ -584,22 +818,21 @@ class EFTSIndex:
                     pl, pr = ml.get(d), mr.get(d)
                     if not pl or not pr:
                         continue
-                    cnt, j = 0, 0
-                    for a in pl:
-                        if l.ordered:
-                            while j < len(pr) and pr[j] <= a:
-                                j += 1
-                            if j < len(pr) and (pr[j] - a) <= l.width:
-                                cnt += 1
-                                j += 1
-                        else:
-                            while j < len(pr) and pr[j] < a - l.width:
-                                j += 1
-                            if j < len(pr) and abs(pr[j] - a) <= l.width:
-                                cnt += 1
+                    cnt = _count_near_pairs(pl, pr, l.width, l.ordered)
                     if cnt:
                         out[d] = cnt
                 leg_counts.append(out)
+            elif isinstance(l, ENearPhrase):
+                out_np: dict[int, int] = {}
+                for d in cand:
+                    pl = self._operand_positions(l.left, d)
+                    pr = self._operand_positions(l.right, d)
+                    if not pl or not pr:
+                        continue
+                    cnt = _count_near_pairs(pl, pr, l.width, l.ordered)
+                    if cnt:
+                        out_np[d] = cnt
+                leg_counts.append(out_np)
             elif isinstance(l, EPhrase):
                 words = l.text.lower().split()
                 maps = [self._get_doc_map(w) for w in words]
@@ -641,39 +874,18 @@ class EFTSIndex:
             p2 = self._get_doc_map(t2).get(d) if t2 else None
             if not p1 or not p2:
                 return []
-            out: list[int] = []
-            w = leg.width
-            j = 0
-            n2 = len(p2)
-            for a in p1:
-                while j < n2 and p2[j] < a - w:
-                    j += 1
-                k = j
-                while k < n2 and p2[k] <= a + w:
-                    if leg.ordered:
-                        if a < p2[k] <= a + w:
-                            out.append(a)
-                            break
-                    elif p2[k] != a:
-                        out.append(a)
-                        break
-                    k += 1
-            return out
+            return _near_anchor_positions(p1, p2, leg.width, leg.ordered)
+        if isinstance(leg, ENearPhrase):
+            p1 = self._operand_positions(leg.left, d)
+            p2 = self._operand_positions(leg.right, d)
+            if not p1 or not p2:
+                return []
+            return _near_anchor_positions(p1, p2, leg.width, leg.ordered)
         if isinstance(leg, EPhrase):
             words = [self._resolve_dyn_tok(w, d) for w in leg.text.lower().split()]
             if not words or any(not w for w in words):
                 return []
-            pls = [self._get_doc_map(w).get(d) for w in words]
-            if any(not pl for pl in pls):
-                return []
-            if len(words) == 1:
-                return list(pls[0])
-            s_sets = [set(pls[k]) for k in range(1, len(words))]
-            return [
-                p
-                for p in pls[0]
-                if all((p + k) in s_sets[k - 1] for k in range(1, len(words)))
-            ]
+            return self._phrase_anchor_positions(words, d)
         return []
 
     def _query_anchor_positions(self, q: EFTSQuery, d: int) -> list[int]:
