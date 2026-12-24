@@ -16,6 +16,71 @@ Per CIK × fiscal year, one state per risk class — IR / FX / CP (the panel-cov
 
 State evidence is typed against a candidate taxonomy of firm sentence shapes taken from the seed library (its `EvidenceReason`/`NoiseReason` taxonomy in `defs/prefiltered_lib.py`, verb classes in `defs/verb_core.py`). That taxonomy carries no inherited authority — but the reason is provenance, not origin (owner): most of the seed library was **seeded from filing prose**, its phrase lists and generators built out of real filings — the provenance was simply never recorded in it, so no shape in it can say which filing it came from, how often it occurs, or how it behaved. Its own design marks the consequence, in the **loose variant**: the tier where forms sit because they are unbacked *in the record*, unable to decide alone and admitted only with context or accumulation around them. Every seed-derived shape and term therefore enters this programme in loose form, whatever tier the seed library filed it under, and promotion is precisely the restoration of the missing provenance — stored EFTS hit counts per era, mined occurrence and width distributions over held fixtures, and adjudicated specimens (see §6 step 2). As candidate shapes: dated position and future-maturity sentences and the ASC 815 position table would prove ACTIVE_YE; dated explicit absence and strategic-non-use compounds would prove INACTIVE; in-period transaction evidence killed by a termination sentence, settlement residue, or a comparative-column disappearance would prove EXITED_YE. Policy mechanics, definitions, standard boilerplate, hypothetical/potential phrasing, NPNS physical contracts, equity-comp sentences, purpose denials ("not for trading"), and legal senses of "derivative" are candidate non-evidence, priced as such per era (see §3).
 
+### The INACTIVE split: NON_MENTION and EXPLICIT_NONE
+
+INACTIVE divides into two states, assigned per cell (filing key × risk class), never per filing:
+
+- **NON_MENTION**: the filing carries no mention of the class's derivative vocabulary at all. Certification is index-only: zero hits over the class's full mention lexicon in the filing's indexed text. No read, pattern, or cascade price certifies a non-mention.
+- **EXPLICIT_NONE**: the filing affirmatively states non-use, or none outstanding, for the class. The state requires an affirmative statement in the filing's text, taken by an adopted, gold-priced form or by a read. Silence, absence, and boilerplate never carry a cell to EXPLICIT_NONE. A cell whose filing mentions the class vocabulary without affirmatively establishing non-use stands unsplit INACTIVE: it is a mention, and the mention is the decided disposition.
+
+Explicit non-use is a sentence-scoped fact: the negation stands in the same sentence as the class term, or within a tight word window of it. The sentence scope is what separates an affirmative statement from boilerplate, where the vocabulary appears with no negation scoped to it.
+
+Beside the five class cells stands the **gen record**: the class-independent record of the general battery (`battery/gen.json`). A general non-use statement that names no risk class ("does not use derivative instruments", no scope named) is recorded as EXPLICIT_NONE on the gen record and credits none of the five classes; the filing's five class cells stand on their own evidence. The gen record surfaces as a per-key record in the split record and in the published provenance, standing beside the class cells; it is never written as a sixth class cell in the register. `battery/core.json` is the generation substrate the battery's patterns are generated from; it is not a statement class and takes no records.
+
+#### Boundary table
+
+The table's source is the acct-cik tagger's battery (`battery/{core,gen,ir,fx,cp,cr,eq}.json`), inventoried per class before any boundary is authored. The battery is a use spotter: it carries no non-use statement form in any class (a programmatic scan of all seven files finds zero), and its negation apparatus is match restriction only (the core generator's verb lookbehinds, carrying the modals and "not"/"neither"; the suffix lookbehinds, carrying compensation, award, pension, and kin terms). Every EXPLICIT_NONE boundary below is therefore authored residue, grounded in the state's definition; the mention-side and neighbouring-state boundaries are inherited where the battery carries the vocabulary, as marked.
+
+| Boundary | Treatment | Source |
+|---|---|---|
+| Accounting-policy and standards boilerplate reciting the class vocabulary, with no positions and no non-use statement | Mention; unsplit | Inherited: the standards cites of the gen battery (DERIVATIVE_STDS) and each class's context and risk-phrase vocabulary carry this prose as context, never as a state |
+| Permission language ("may use from time to time", "may enter into") | Mention; unsplit; not a statement of present non-use | Authored residue: the battery carries no potential-use state form in any class; the modals stand only in the core verb lookbehinds as match restriction. Ground: the EXPLICIT_NONE definition, which requires an affirmative statement of non-use |
+| An affirmative none-outstanding clause in the same filing as permission language | EXPLICIT_NONE, on the affirmative clause | Authored residue, on the definition |
+| Instruments named as not held ("does not invest in", "has not entered into") | EXPLICIT_NONE | Authored residue: no non-use form exists in the battery to inherit. Ground: the statement is affirmative non-use scoped to the class term in its sentence |
+| None outstanding, or no positions open, stated for the fiscal year | EXPLICIT_NONE, including where the filing describes use in a prior period; the earlier year's own cells are untouched | Authored residue, on the definition |
+| "Not designated as a hedge" and designation-negation language | Neighbouring state: a hedge-accounting statement about a position, not non-use; the cell stands on the position evidence | Inherited: the gen battery carries the one optionally negated form in the battery, "(?:not)? designated as a hedge", as hedging context |
+| Termination, settlement, maturity, and expiration vocabulary | Neighbouring state: the EXITED_YE side of the lifecycle; for an INACTIVE cell it is a mention, never NON_MENTION and never EXPLICIT_NONE | Inherited: the core shared-context termination verbs, termination nouns, and term terms |
+| Dealer, counterparty, exchange, and segment mentions | Mention; unsplit, unless an issuer-level affirmative statement covers the class | Inherited: the core entity lists and the ir bank-entity list carry this vocabulary as context |
+| A mention in another class's vocabulary | No effect on this class's NON_MENTION | Standing rule of the split: each class's certification scans its own lexicon |
+| ir: benchmark-rate and rate-risk context vocabulary (benchmark names, "interest rate" with risk nouns) with no instrument named | Mention; unsplit | Inherited: the ir context strict and soft lists |
+| fx: foreign-currency-denominated debt and translation-exposure vocabulary with no instrument named | Mention; unsplit | Inherited: the fx context strict list |
+| cp: normal purchases and normal sales (NPNS), own-use exemption, and physical forward or delivery contract language | Mention; unsplit. The election scopes named physical contracts out of derivative accounting; it does not affirmatively state non-use of the class | Inherited forms: the cp NON_DERIVATIVE_COMMERCIAL_KEYWORDS and NPNS_KEYWORDS lists. Band assignment authored, on the definition |
+| cr: general credit-risk and concentration prose with no credit instrument named | Mention; unsplit | Inherited: the shared risk-phrase generator's vocabulary, carried per class as the risk context pattern |
+| eq: compensation-plan and beneficial-ownership warrant mentions | No effect on eq NON_MENTION, under the register's standing semantics for that vocabulary | Inherited: the eq EQUITY_COMP_KEYWORDS list carries the compensation vocabulary as context, and the core suffix lookbehinds restrict compensation-adjacent matches |
+| eq: option-pricing model cites (Black-Scholes and kin) in compensation valuation | Mention; unsplit | Inherited: the eq context strict list carries the model cites as context |
+| General non-use statement naming no risk class and no scope | EXPLICIT_NONE on the gen record; no credit to any class cell | Standing ruling of the split (the gen row of this table) |
+| Non-use statement carrying a named scope (a purpose, an instrument list, a segment, an activity) | EXPLICIT_NONE for the classes its scope names only; the filing's remaining classes stand on their own evidence | Standing ruling of the split |
+
+Era clause for scoped and general statements: the pre-FAS 133 vocabulary names the activity in the terms of SFAS 105, 107, and 119 (off-balance-sheet risk; futures contracts and other financial instruments with off-balance-sheet risk), and a scope named in that vocabulary credits the classes the named activity denotes under the era's own terms. The post-FAS 161 vocabulary names the activity in the terms of ASC 815 (derivative instruments and hedging activities), and scope readings follow the ASC 815 activity names. A general statement lands on the gen record in either era. Where an era's convention convicts a credit the general form would give, the credit narrows on the era's priced evidence, never on preference.
+
+#### Prefix-less carriage table
+
+A prefix-less instrument term is a bare base with no class prefix: the battery's generation rule admits the unambiguous bases standalone, and admits the ambiguous bases (option, cap, floor, put, call, lock, hedge) only with prefix, suffix, or compound context. Carriage runs in both directions. Certification direction: a bare mention defeats NON_MENTION certification for every class the term can denote, unless the filing's surrounding evidence scopes the mention to one class. Credit direction: a non-use statement over a bare term is evidence for the classes the term can denote, apportioned as the table states. The apportionment is the adopted semantics; Step 5 prices it on gold per class, and a class whose price falls short is withheld from the term's credit on the form's record.
+
+| Prefix-less term | Classes it can denote | Credit |
+|---|---|---|
+| swaps | ir, fx, cp, cr, eq | Apportioned across all five classes, each priced on its own |
+| options | ir, fx, cp, eq | Apportioned across the four classes; withheld for cr (the cr battery carries no option form) |
+| forwards | ir, fx, cp, eq | Apportioned across the four classes; withheld for cr (no credit forward form in the battery). A cp forward mention can be a physical commercial forward; the certification defeat stands and the credit price decides |
+| futures | ir, fx, cp, eq | Apportioned across the four classes; withheld for cr (no credit futures form in the battery) |
+| caps, floors | ir; fx and cp in collar and cap compounds | Credit to ir; apportioned to fx and cp; withheld for cr and eq |
+| collars | ir, fx, cp, eq | Credit to ir; apportioned to fx, cp, and eq (the eq battery carries the capped-call collar form as context) |
+| calls, puts | eq; ir, fx, cp as option legs | Credit to eq; apportioned to ir, fx, and cp; withheld for cr |
+| swaptions | ir | Credit to ir only |
+| warrants | None, as derivative carriage | Withheld for every class: warrant vocabulary stands in the eq compensation and ownership context (see the boundary table), and a non-use statement over warrants credits no class |
+| hedges, hedging | None, as instrument carriage | Withheld for every class: the term names an activity, not an instrument, and a statement over it is decided under the named-scope rule for purposes |
+| derivatives, derivative instruments (bare) | The gen record | Recorded on the gen record under the general-statement rule; no class credit |
+
+#### Basis taxonomy
+
+Every split cell carries its basis, and a basis that cannot be named is not written:
+
+- **index-certified**: the state is NON_MENTION, certified by zero hits over the class's mention lexicon in the local index.
+- **pattern-priced**: the state is EXPLICIT_NONE, taken by an adopted form whose gold pricing artifact is named in the cell's record.
+- **read-decided**: the state rests on a whole-filing read, standing evidence re-adjudicated or a fresh read, with the resolver carried in the cell's record.
+
+Provenance decides eligibility, never the outcome: a read-decided INACTIVE cell is eligible for all three bands of the split, and a cascade-only cell (priced, never read) requires a read before any band (c) state write, because no read evidence stands behind it.
+
 ## 2. Harvest: EFTS first, fixtures second, normalisation last
 
 - **The harvest collects hits, and only hits.** This stage does not filter: non-use mentions, boilerplate, policy text, and every other hit that later classification will reject are all harvested and stored alike. Filtering is a later stage's job, over the stored store — a hit excluded at harvest is evidence destroyed, so no hit is excluded at harvest.
