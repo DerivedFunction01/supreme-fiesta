@@ -9,8 +9,10 @@ the lifecycle states and their semantics), `docs/INDEX.md`
 (the standing documents, each with its present role),
 `docs/SPEC.md` (the disposition and pricing rules), then
 `docs/CHECKLIST.md` (the measured entries and the binding query
-procedure). The classifier apparatus — `classifier/SCHEMA.md`
-and `classifier/RULES.md` — is the home an executor runs from.
+procedure). The classifier apparatus — `classifier/SCHEMA.md`,
+`classifier/RULES.md`, and `classifier/LOOP_GUARDS.md` (with the
+async job contract under `classifier/jobs/`) — is the home an
+executor runs from.
 The register's own documents state the register's form; the
 goal and plan records live outside the tree. The archived
 system stands in `archive/` as record, under
@@ -88,7 +90,9 @@ never live routing.
   act. A repo-own skill lives here only. The repo's execution
   flow is owned by its repo-own skills: rule-generation for
   generation, frame-pricing for analysis, audit-gates for
-  auditing.
+  auditing, and async-probe-loop for non-blocking probe
+  submission, polling, parallel staging, and single-pass trie
+  batch sweeps.
 - A skill states its present form: purpose, governing rules,
   procedure, verification. No dates, no changelogs, no trial
   narrative.

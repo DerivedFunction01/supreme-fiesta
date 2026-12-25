@@ -145,11 +145,16 @@ of record, named in `classifier/SCHEMA.md` §10.
     pricing, before any full run over it and before any build
     it might need. Each probe closes with its price and its
     disposition.
-22. Exhaustion is priced in combination, never asserted. An
-    exhaustion claim over a space stands only on the
+22. Exhaustion is priced in combination via single-pass trie
+    batches. An exhaustion claim over a space stands only on the
     combination price: the space's forms priced in combination
     against the incumbent set on the same face, never on
-    single-form prices. Nothing closes by assertion.
+    single-form prices. Because evaluation runs in a single pass
+    over the token stream, parallel explore/propose/author
+    workers pre-author wide candidate leaf batches into isolated
+    staging ahead of each sweep so hundreds of leaves compile and
+    price to exhaustion in one pass rather than serially.
+    Nothing closes by assertion.
 23. Rounds account in the ledger. Each round declares its frame
     at its start, prices per class × era, censuses its errors
     into the named buckets, and appends its accounting to the

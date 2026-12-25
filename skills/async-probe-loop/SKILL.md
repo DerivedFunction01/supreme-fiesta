@@ -34,6 +34,10 @@
   standing evidence. Waiting on a probe is not a state the loop
   carries; the poll cadence is the only attention a running
   probe is owed.
+- Wide candidate batches compile into a single-pass token trie
+  so hundreds of pre-authored leaves test to exhaustion in one
+  sweep with per-leaf marginal attribution, followed by
+  single-writer promotion of non-conflicting winners.
 
 ## Procedure
 

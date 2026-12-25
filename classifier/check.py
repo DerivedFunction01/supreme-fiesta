@@ -38,6 +38,7 @@ SCHEMA_SECTIONS = [
     "Fire-time reads",
     "The rounds ledger",
     "The async job contract",
+    "Hybrid live state store (SQLite) and canonical ledger (JSONL)",
 ]
 
 

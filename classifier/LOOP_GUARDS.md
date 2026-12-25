@@ -212,3 +212,14 @@ round's declared frame. The act: a mismatch refuses the fold by
 name and the refusal is recorded in the round's dispositions
 (§11); the result stands as evidence, is never folded on its
 prices alone, and never overwrites the newer set's numbers.
+
+**Transactional live state, diffable canonical ledger.** Concurrent
+parallel workers appending directly to a shared JSONL file cause
+torn writes, lock contention, and quadratic scans; committing a
+binary SQLite database breaks git diffs and bloats bundles. The
+measure: runtime job, proposal, heartbeat, and batch-leaf state
+lives in untracked SQLite WAL storage behind a single wrapper
+(`classifier/SCHEMA.md` §13), while committed round records remain
+canonical JSONL in `classifier/rounds/ledger.jsonl`. The act:
+workers write only through the wrapper or isolated per-proposal
+staging directories; binary `.db` files are never tracked.

@@ -352,6 +352,18 @@ the backend's machinery is the binding's own.
   the home unlisted by the manifest, or listed at a digest it no
   longer carries, does not verify. Index records carry no entry:
   they are already content-addressed (§2).
+- Scale and slice tags. A frame declaration and its job record
+  may carry optional `slice_tags` (e.g., locked regression
+  slices, fresh held-out slices, and the fixed blind-control
+  pool) and `control_denominators` so wide sweeps up to target
+  scale report prior slices and locked control denominators
+  separately for apples-to-apples regression visibility.
+- Batch trie mode. A job manifest may declare batch leaf
+  execution (`trie_batch_mode` and `candidate_batch_id`),
+  compiling baseline forms plus staged candidate leaves into a
+  single-pass token trie and writing per-leaf marginal
+  attribution (`trie-batch-attribution.json`) beside the shard
+  outputs.
 - Provenance. The round a job's results fold into carries the
   job's provenance block (§11), written by collect from the job
   record.
@@ -402,4 +414,30 @@ A second binding stands in the apparatus as the conformance
 example: a local subprocess binding satisfying the interface
 with no job machinery at all (`classifier/jobs/runner.py`). The
 pricing of record for the delta this section states stands at
-`~/workspace/ir99-research/async-probe-pricing-20261225.md`.
+the loop's own run record.
+
+## 13. Hybrid live state store (SQLite) and canonical ledger (JSONL)
+
+The apparatus separates live transactional orchestration state from
+git-tracked canonical records:
+
+- Canonical git record (`classifier/rounds/ledger.jsonl`). Remains
+  the tracked, append-only, line-diffable source of truth for
+  promoted rounds, validated by `classifier/rounds_ledger.py`.
+  Binary database files are never committed to the repository.
+- Live runtime store (untracked `var/state/state.db`, SQLite in
+  WAL mode). High-concurrency async loop state — `jobs`,
+  `heartbeats`, `explore_findings`, `proposals`,
+  `trie_batch_leaves`, `slice_metrics`, and a rebuildable
+  `rounds_index` — lives in an untracked SQLite database opened
+  with `PRAGMA journal_mode=WAL`, `PRAGMA busy_timeout=5000`,
+  foreign keys enabled, and indexed keys on `(job_id)`,
+  `(proposal_id, status)`, `(round_id)`, and
+  `(slice_tag, class_id, era_branch)`.
+- Single wrapper interface. All reads and writes to the live store
+  go through one CLI/library wrapper (never ad-hoc concurrent JSONL
+  appends across parallel workers). The wrapper supports ACID
+  transactions, deterministic `--export-ledger` rendering back to
+  sorted canonical JSONL at promotion time, and `--rebuild-index`
+  from `classifier/rounds/ledger.jsonl` so runtime state is
+  disposable and regenerable.

@@ -2,21 +2,27 @@
 
 ## Purpose and when to use
 
-- Use to generate or extend the detection rules that make up a
-  face: candidate forms drawn from fixture material, expressed
-  as compiler trees, and assembled into a face under the
-  compiler's validity modes. Scoring a built face on a frame is
-  frame-pricing; checking a built face is audit-gates.
+- Use to generate, refine, or batch-stage candidate classifier
+  forms under `classifier/forms/` and `classifier/formset.py`.
+  Scoring a built form set on a frame is `frame-pricing`;
+  non-blocking wide sweeps are `async-probe-loop`; checking a
+  built face is `audit-gates`.
 
 ## Governing rules
 
-- Generation is doc-level only. A sentence-unit form is never
-  generated as a rule; a sentence form enters only as input to
-  the PseudoSentenceTranslator contract, which emits explicit
-  doc-level NEAR forms (docs/CHECKLIST.md 11.R10).
-- Every candidate carries its anchor: the fixture material it
-  was drawn from and the disposition it answers to in
-  docs/SPEC.md. An unanchored candidate is not generated.
+- Per-filing, entire (`classifier/RULES.md` rule 1): rules match
+  against a single filing's indexed document set (`primary` +
+  `ex13` exhibit where present) with span-scoped or
+  sentence-scoped negations. No EFTS cascade or cross-filing
+  lookup stands in any generated rule.
+- Universal, entity-free phrasing: candidate leaves must express
+  reusable accounting, contract, or instrument language — zero
+  company names, firm-specific literals, or single-filing
+  overfitting.
+- Every candidate carries its anchor: the error bucket and
+  disposition it answers to (`classifier/SCHEMA.md` §11), the
+  fixture material it was drawn from where it was drawn from
+  fixtures, plus provenance metadata on the form JSON record.
 - A rule's definition carries its own behavior entire. No
   registry, allowlist, or side table alters or exempts a rule;
   the one admission record is the unpinned-{fy} exception
@@ -25,39 +31,48 @@
 - An unpinned {fy} form is admissible only with an exception
   registry entry carrying its leakage pricing. Unpinned without
   the pricing is a shortcut and is invalid at compile time.
-- Combination pricing governs growth: a candidate that only
-  separates in combination is priced as that combination, and
-  an exhaustion claim over a space of forms is earned only by
-  pricing the space, never by sampling its head.
+- Combination pricing via single-pass trie batches governs
+  growth (`classifier/RULES.md` rule 22): pre-authored candidate
+  leaves compile alongside the incumbent form set into one sweep
+  and price in combination with per-leaf marginal attribution.
+  Unpromoted or reverted leaves are recorded in `fold_ins` so
+  unchanged spaces are not re-tested.
 
 ## Procedure
 
-1. Draw candidates from the fixture material for the class and
-   era in scope; record each candidate's anchor.
-2. Express each candidate as a compiler tree over the doc-level
-   vocabulary (the chainspec and class-compiler forms under
-   production/).
-3. Assemble the face and compile it under the face compiler's
-   FAIL mode (docs/CHECKLIST.md 11.R11). Every invalid rule is
-   named with its class and reason; the face does not assemble
-   around an unnamed invalidity.
-4. Where an override compile is the commissioned act, use
-   WARN-OVERRIDE explicitly; the compiled artifact records the
-   mode and every exclusion on its face.
-5. Land the generation as a gated packet whose record states
-   the face's rule count per class before and after.
+1. Partition FP/FN clusters by `(class, era_branch)` from the
+   latest collected probe outputs and check ingestion before
+   attributing a vocabulary gap.
+2. Draft minimal, universal candidate phrases or scoped
+   negations as form records in the lane's own worktree, each
+   carrying its anchor and provenance.
+3. Freeze ready candidates into a batch manifest and price the
+   batch against the standing baseline through the batch
+   pricing mode (`classifier/jobs/`, kind `batch-price`),
+   submitted asynchronously through `async-probe-loop`.
+4. Read per-leaf marginal TP/FP/FN prices from the batch's
+   accounting; promote only non-conflicting winners that
+   satisfy the adoption gate (`classifier/RULES.md` rules
+   19–20), priced in combination at adoption.
+5. Land the generation as a gated packet: the round's entry is
+   appended to `classifier/rounds/ledger.jsonl` through the
+   ledger's appender by the landing seat, carrying the
+   deduplicated provenance and reconciled error censuses.
 
 ## Verification
 
-- The compiled face's canonical dump is the identity check:
-  two assemblies of the same generation produce byte-identical
-  dumps, and a landing that changes no rule changes no dump.
-- The sentence-level scanner returns zero over the generated
-  tree, and the gate's scanner leg shows no new finding in any
-  generated file.
+- `classifier/formset.py` computes a deterministic SHA-256
+  version hash covering compiled bindings, legs, negations, and
+  sections; identical sets produce identical hashes.
+- `python3 -m classifier.check` exits 0 with all checks PASS,
+  including `forms-census-parity` and `rounds-ledger-schema`.
 
 ## Anti-patterns
 
+- Hardcoding entity names or tailoring a rule to a single
+  filing's wording.
+- Testing one candidate leaf serially per round instead of
+  batching pre-authored leaves into a single-pass trie sweep.
 - A generated form whose only evidence is the frame it will be
   priced on.
 - A rule admitted through a side table instead of its own
