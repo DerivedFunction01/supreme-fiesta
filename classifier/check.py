@@ -37,6 +37,7 @@ SCHEMA_SECTIONS = [
     "The control set and its floors",
     "Fire-time reads",
     "The rounds ledger",
+    "The async job contract",
 ]
 
 
@@ -1158,6 +1159,248 @@ def check_forms_census_parity() -> list[str]:
     return problems
 
 
+def check_jobs_contract() -> list[str]:
+    """Step 6: the async job contract stands in SCHEMA §12's form —
+    a probe's identity derives from its snapshot and frame
+    (idempotent resolution, no collisions across any single input's
+    change); the contract module names no execution backend; the
+    local subprocess binding carries a fixture probe through
+    submit, poll, and collect entire, proving the contract
+    satisfiable with no job machinery; the output manifest binds
+    the collected outputs by digest (a tampered output and an
+    unlisted result file are each refused by name); the stale
+    checker refuses a result whose snapshot moved, by name, with
+    its disposition in form; this side's venue binding translates
+    the contract manifest into its own form against a fixture
+    executable; and the ledger's job provenance block validates
+    both ways — present in form, absent standing, malformed
+    refused by name."""
+    import tempfile
+    import time
+
+    root = str(HOME.parent)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    from classifier.jobs.contract import (
+        check_stale,
+        frame_hash,
+        job_id_for,
+        resolve_job,
+        snapshot_block,
+        validate_output_manifest,
+    )
+    from classifier.jobs.runner import (
+        LocalSubprocessBackend,
+        VenueRunnerBackend,
+        collect,
+        form_manifest,
+        poll,
+        submit,
+    )
+    from classifier.rounds_ledger import validate_entry
+
+    problems = []
+
+    contract_text = (HOME / "jobs" / "contract.py").read_text(encoding="utf-8")
+    if "venue" in contract_text.lower():
+        problems.append("the contract module names an execution backend")
+
+    snapshot = snapshot_block("fixtureparent0001", "fixture-set-v1", "index-builder/1")
+    declaration = {
+        "run_id": "author-chosen-name",
+        "source": "the fictional fixture roster standing in this check",
+        "selection": {"kind": "keys", "keys": ["1000001_1998"]},
+        "counts": {"frame_filings": {"value": 1, "read": "the fixture roster"}},
+        "form_set": "fixture-set-v1",
+    }
+    job_id = job_id_for("probe", snapshot, declaration)
+    if job_id != job_id_for("probe", snapshot, dict(declaration, run_id="other")):
+        problems.append("the frame hash binds the author-chosen run_id")
+    variants = [
+        snapshot_block("fixtureparent0002", "fixture-set-v1", "index-builder/1"),
+        snapshot_block("fixtureparent0001", "fixture-set-v2", "index-builder/1"),
+        snapshot_block("fixtureparent0001", "fixture-set-v1", "index-builder/2"),
+    ]
+    for variant in variants:
+        if job_id_for("probe", variant, declaration) == job_id:
+            problems.append("a snapshot change does not move the job identity")
+    moved_frame = dict(declaration, selection={"kind": "keys", "keys": ["1000002_2005"]})
+    if job_id_for("probe", snapshot, moved_frame) == job_id:
+        problems.append("a frame change does not move the job identity")
+    if frame_hash(declaration) == frame_hash(moved_frame):
+        problems.append("the frame hash does not bind the frame's content")
+
+    entry_script = (
+        "import json\n"
+        "frame = {'run_id': 'fixture', 'form_set': 'fixture-set-v1'}\n"
+        "open('frame.json', 'w').write(json.dumps(frame))\n"
+        "decisions = [\n"
+        "    {'key': '1000001_1998', 'class': 'ir', 'state': 'ACTIVE_YE'},\n"
+        "    {'key': '1000001_1998', 'class': 'fx', 'state': 'NON_MENTION'},\n"
+        "]\n"
+        "open('result-0.json', 'w').write(json.dumps(decisions))\n"
+        "ledger = {'run_id': 'fixture', 'entries': [], 'totals': {}}\n"
+        "open('build-ledger.json', 'w').write(json.dumps(ledger))\n"
+    )
+    fire = {
+        "entry": [sys.executable, "-c", entry_script],
+        "outputs": ["result-0.json"],
+        "bounds": {"timeout_s": {"value": 60, "read": "the fixture fire"}},
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        runs_root = Path(tmp) / "runs"
+        backend = LocalSubprocessBackend()
+        job = submit(
+            "probe", snapshot, declaration, fire, backend,
+            runs_root=runs_root, stamp="2026-01-01T00:00:00Z",
+        )
+        if job["job_id"] != job_id or not job["run_id"]:
+            problems.append("the local binding's submit misresolves the job")
+        again = submit(
+            "probe", snapshot, declaration, fire, backend,
+            runs_root=runs_root, stamp="2026-01-01T00:00:00Z",
+        )
+        if not again.get("standing") or again["run_id"] != job["run_id"]:
+            problems.append("a re-submission does not return the standing job")
+        state = None
+        for _ in range(100):
+            state = poll(job, backend, runs_root=runs_root)["state"]
+            if state == "completed":
+                break
+            time.sleep(0.1)
+        if state != "completed":
+            problems.append(f"the fixture probe does not complete: {state}")
+        home = runs_root / job_id
+        standing = {
+            "standing_form_set_version": "fixture-set-v1",
+            "active_tip": "fixtureparent0001",
+            "declared_frame_hash": frame_hash(declaration),
+        }
+        collected = collect(
+            job, backend, runs_root=runs_root, standing=standing,
+            stamp="2026-01-01T00:01:00Z",
+        )
+        if collected["accounting"]["totals"] != {"result_files": 1, "decisions": 2}:
+            problems.append(
+                f"the collected accounting does not reconcile: "
+                f"{collected['accounting']['totals']}"
+            )
+        if collected["stale_check"]["stale"]:
+            problems.append("a fresh result reads stale against its own snapshot")
+        if validate_output_manifest(home):
+            problems.append("the collected run home's manifest does not verify")
+        block = collected["job"]
+        if block["job_id"] != job_id or block["run_id"] != job["run_id"]:
+            problems.append("the collected job block misnames the run")
+
+        stale = check_stale(
+            collected["manifest"],
+            standing_form_set_version="fixture-set-v2",
+            active_tip="fixtureparent0001",
+            declared_frame_hash=frame_hash(declaration),
+        )
+        if (
+            not stale["stale"]
+            or not stale["mismatches"]
+            or stale["mismatches"][0]["field"] != "form_set_version"
+        ):
+            problems.append("a moved form set is not refused stale by name")
+        if (stale.get("disposition") or {}).get("kind") != "stale_result_refused":
+            problems.append("the stale refusal carries no disposition in form")
+
+        result_path = home / "result-0.json"
+        result_path.write_text("[]", encoding="utf-8")
+        if not any("result-0.json" in p for p in validate_output_manifest(home)):
+            problems.append("a tampered output is not refused by name")
+        (home / "result-9.json").write_text("[]", encoding="utf-8")
+        if not any("result-9.json" in p for p in validate_output_manifest(home)):
+            problems.append("an unlisted result file is not refused by name")
+
+        fake_bin = Path(tmp) / "venue-run"
+        fake_bin.write_text(
+            "#!/bin/sh\n"
+            "if [ \"$1\" = \"--daemonize\" ]; then echo fixture-run-1; exit 0; fi\n"
+            "if [ \"$1\" = \"--poll\" ]; then "
+            "echo '{\"state\": \"completed\"}'; exit 0; fi\n"
+            "exit 1\n",
+            encoding="utf-8",
+        )
+        fake_bin.chmod(0o755)
+        binding = {
+            "caller": "fixture", "venue": "fixture", "target": "fixture",
+            "shape": "fixture", "script": "run.sh", "uploads": [],
+            "footprint": {"workers": 1}, "timeout_s": 60,
+            "heartbeat": "heartbeat.json", "progress": {"mode": "outputs"},
+            "checkpoint_pull_seconds": 30,
+        }
+        venue_backend = VenueRunnerBackend(binding, venue_run_bin=str(fake_bin))
+        venue_job = submit(
+            "probe", snapshot, moved_frame,
+            {"entry": "run.sh", "outputs": ["result-0.json"], "bounds": {}},
+            venue_backend, runs_root=runs_root, stamp="2026-01-01T00:00:00Z",
+        )
+        if venue_job["run_id"] != "fixture-run-1":
+            problems.append("the venue binding's submit returns no run identity")
+        venue_manifest = json.loads(
+            (runs_root / venue_job["job_id"] / "venue-manifest.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        if venue_manifest["name"] != venue_job["job_id"]:
+            problems.append("the venue manifest does not carry the job identity")
+        if "output-manifest.json" not in venue_manifest["outputs"]:
+            problems.append("the venue manifest omits the output manifest")
+        if poll(venue_job, venue_backend, runs_root=runs_root)["state"] != "completed":
+            problems.append("the venue binding's poll does not map the record")
+        manifest = form_manifest(venue_job, {"entry": "run.sh", "outputs": [], "bounds": {}})
+        if manifest["job_id"] != venue_job["job_id"]:
+            problems.append("the contract manifest misnames the job")
+
+    entry = {
+        "round_id": "fixture-round",
+        "frame": {
+            "run_id": "fixture-round",
+            "source": "the fictional fixture roster standing in this check",
+            "selection": "every fixture filing",
+            "counts": {"filings": {"value": 5, "read": "the fixture roster"}},
+            "form_set": "fixture-form-set",
+        },
+        "prices": {},
+        "controls": {},
+        "errors": {},
+        "fold_ins": [],
+        "dispositions": [],
+    }
+    if validate_entry(entry):
+        problems.append("a fixture entry without a job block does not validate")
+    with_job = dict(entry, job={
+        "job_id": job_id,
+        "run_id": "fixture-run-1",
+        "parent_commit": "fixtureparent0001",
+        "form_set_version": "fixture-set-v1",
+        "submitted_at": "2026-01-01T00:00:00Z",
+        "completed_at": "2026-01-01T00:01:00Z",
+    })
+    if validate_entry(with_job):
+        problems.append(
+            f"a fixture entry with a job block in form does not validate: "
+            f"{validate_entry(with_job)}"
+        )
+    bad_job = dict(entry, job={
+        "job_id": job_id,
+        "run_id": 7,
+        "parent_commit": "fixtureparent0001",
+        "submitted_at": None,
+        "completed_at": None,
+    })
+    bad_problems = validate_entry(bad_job)
+    if not any("job.run_id" in p for p in bad_problems):
+        problems.append("a job block with a non-string run identity is not refused")
+    if not any("job missing key: form_set_version" in p for p in bad_problems):
+        problems.append("a job block missing its form-set version is not refused")
+    return problems
+
+
 # name, owning step, callable or None (None = registered, unbuilt)
 CHECKS = [
     ("apparatus-sections", 1, check_apparatus_sections),
@@ -1168,6 +1411,7 @@ CHECKS = [
     ("core-fixture-decisions", 5, check_core_fixture_decisions),
     ("forms-census-parity", 3, check_forms_census_parity),
     ("rounds-ledger-schema", 6, check_rounds_ledger_schema),
+    ("jobs-contract", 6, check_jobs_contract),
 ]
 
 

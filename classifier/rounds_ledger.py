@@ -87,6 +87,23 @@ _PRICE_CELL_KEYS = ("precision", "recall", "tp", "fp", "fn")
 
 _CONTROL_KEYS = ("agreed", "total", "certifying_disagreements", "agreement")
 
+# The optional job provenance block (§11): the run that produced
+# the round's numbers — its job identity and the backend's run
+# identity, the parent commit and form-set version it ran
+# against, and its submitted/completed stamps. Written by the
+# probe runner's collect (classifier/jobs/runner.py), never by
+# hand; validated for shape and vocabulary only when present.
+# Entries without the block stand as they are — the block is
+# additive, never required retroactively.
+JOB_KEYS = (
+    "job_id",
+    "run_id",
+    "parent_commit",
+    "form_set_version",
+    "submitted_at",
+    "completed_at",
+)
+
 
 def dev_oos_split(doc_id: str) -> str:
     """The standing split half for a doc id: 'dev' on the even half
@@ -444,6 +461,33 @@ def _validate_census_reconciliation(errors: object, prices: object) -> list[str]
     return problems
 
 
+def _validate_job(job: object) -> list[str]:
+    """Validate an entry's optional job provenance block: every
+    named key present, the identities and versions non-empty
+    strings, the run identity and the stamps strings or null (a
+    round may fold a job whose record carries no run identity
+    yet, and a stamp lands when its act lands). Shape and
+    vocabulary only — the census reconciliation owns the numbers,
+    and no check against prices stands here."""
+    problems: list[str] = []
+    if not isinstance(job, dict):
+        return ["job must be a JSON object"]
+    for key in JOB_KEYS:
+        if key not in job:
+            problems.append(f"job missing key: {key}")
+    for field in ("job_id", "parent_commit", "form_set_version"):
+        if field in job and not (
+            isinstance(job[field], str) and job[field]
+        ):
+            problems.append(f"job.{field} must be a non-empty string")
+    for field in ("run_id", "submitted_at", "completed_at"):
+        if field in job and job[field] is not None and not isinstance(
+            job[field], str
+        ):
+            problems.append(f"job.{field} must be a string or null")
+    return problems
+
+
 def validate_entry(entry: dict) -> list[str]:
     """Validate one round entry against SCHEMA.md §11; returns the
     problems by name, empty when the entry stands in the form."""
@@ -478,6 +522,8 @@ def validate_entry(entry: dict) -> list[str]:
     for list_key in ("fold_ins", "dispositions"):
         if list_key in entry and not isinstance(entry[list_key], list):
             problems.append(f"{list_key} must be a list")
+    if "job" in entry:
+        problems.extend(_validate_job(entry["job"]))
     return problems
 
 
