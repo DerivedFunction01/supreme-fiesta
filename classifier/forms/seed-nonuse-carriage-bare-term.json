@@ -1,0 +1,39 @@
+{
+ "id": "seed-nonuse-carriage-bare-term",
+ "class": "gen",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "EXPLICIT_NONE",
+ "pattern": {
+  "form": "non-use statement over a prefix-less instrument term (a bare base: swaps, options, forwards, futures, caps/floors, collars, calls/puts, swaptions), crediting the classes the carriage table apportions for that term",
+  "content": "Credit runs by the prefix-less carriage table of docs/STRATEGY-SPEC.md \u00a71 in the credit direction: swaps apportioned across all five classes; options, forwards, futures across ir/fx/cp/eq (withheld for cr); caps/floors credit ir, apportioned fx/cp; collars credit ir, apportioned fx/cp/eq; calls/puts credit eq, apportioned ir/fx/cp; swaptions credit ir only; warrants and hedges/hedging withheld for every class; bare derivatives recorded on the gen record"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "apportioned per the carriage table"
+  },
+  {
+   "kind": "state",
+   "value": "EXPLICIT_NONE"
+  },
+  {
+   "kind": "negation",
+   "value": "sentence"
+  }
+ ],
+ "dictionary": null,
+ "slots": null,
+ "specimens": [],
+ "source": "docs/STRATEGY-SPEC.md \u00a71 prefix-less carriage table (credit direction), grounded on the split's read evidence of non-use statements over bare terms",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "Each apportioned class is priced on its own at the loop; a class whose price falls short is withheld from the term's credit on this record. The certification direction is not this form's: a bare mention defeats NON_MENTION for every class the term can denote, and that defeat is index-side, carried by the class mention lexicons, not by a form."
+ ]
+}

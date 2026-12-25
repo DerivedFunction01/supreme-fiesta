@@ -1,0 +1,80 @@
+[
+ {
+  "item": "battery core bases and suffixes themselves (25 BASE, 7 SPEC_BASE listed in the core-generation-rule record content, 13 SUFFIX)",
+  "source": "battery/core.json bases/spec_bases/suffixes",
+  "count": 45,
+  "ground": "components of the recorded generation rule (core-generation-rule / core-spec-base-compounds), not forms in themselves"
+ },
+ {
+  "item": "battery core enumerated cross-products BASE x SUFFIX",
+  "source": "battery/core.json expanded_base_x_suffix",
+  "count": 273,
+  "ground": "closure of the recorded generation rule, compiled at form-set compile time"
+ },
+ {
+  "item": "battery core enumerated cross-products SPEC_BASE x SUFFIX",
+  "source": "battery/core.json expanded_spec_base_x_suffix",
+  "count": 91,
+  "ground": "closure of the recorded spec-base compound rule, compiled at form-set compile time; a formal expansion, not acct-cik text"
+ },
+ {
+  "item": "battery core shared_context_lists copies (22 lists, 327 entries)",
+  "source": "battery/core.json shared_context_lists",
+  "count": 327,
+  "ground": "same lists recorded once at their home in defs/shared_context (defs-shared-* records); core copies are extraction copies"
+ },
+ {
+  "item": "battery misc.json entire (context terms, instrument patterns, named lists incl. MISC_CORE_TERMS/PROPERTY/STRONG_MISC)",
+  "source": "battery/misc.json",
+  "count": null,
+  "ground": "no register class for misc; its instrument content is generated from the same derivatives_core substrate recorded under core-generation-rule"
+ },
+ {
+  "item": "battery trading.json entire (context terms, instrument patterns, TRADING_CORE_TERMS)",
+  "source": "battery/trading.json",
+  "count": null,
+  "ground": "no register class for trading; instrument content generated from the same derivatives_core substrate (core-generation-rule); trading-book forms stand in gen-fj-trading-book"
+ },
+ {
+  "item": "generator2 F26 composition space",
+  "source": "generator2 family F26 (census/generator2-coverage.md)",
+  "count": null,
+  "ground": "compound contexts carried as data with a combination rule but no sentence builder consumes them — zero compound keys in 400 generated specimens; the plain inventory stands in the battery/core records"
+ },
+ {
+  "item": "generator2 F27 subject forms",
+  "source": "generator2 family F27",
+  "count": null,
+  "ground": "subject/self-reference forms are slot content of the forms they head, not state-claiming forms; the slot inventory stands as dictionary content in defs-shared-subjects; the era-typed half is unrealized in the source"
+ },
+ {
+  "item": "generator2 6n atom registry",
+  "source": "generator2 6n (census/generator2-coverage.md S6)",
+  "count": null,
+  "ground": "decomposition records of other forms — frames, altstock, falsepos — not forms; the falsepos atoms ride the FP-family records (gen-6j-all, gen-fj-*)"
+ },
+ {
+  "item": "generator2 FP control family set and noise arms",
+  "source": "generator2 FP control families / noise arms",
+  "count": null,
+  "ground": "generator-side control offices, not classifier forms; their classifier-side content stands in the 6j records and the boundary forms"
+ },
+ {
+  "item": "defs verb_regex built verb sets (build_potential/routine/passive/active/vague-timing/potential-mitigation/immaterial/did-not-hold/absence/termination builders and compiled exports)",
+  "source": "defs/verb_regex.py",
+  "count": null,
+  "ground": "builders over the verb_core families and shared_context lists already recorded (defs-verb-*, defs-shared-*); no term content of its own beyond those records"
+ },
+ {
+  "item": "defs derivative_lib",
+  "source": "defs/derivative_lib.py",
+  "count": null,
+  "ground": "aggregator that re-exports the class regexes; contains no terms of its own (battery README scope line)"
+ },
+ {
+  "item": "defs table_definitions table processor (GenericTable, HTMLTableConverter)",
+  "source": "defs/table_definitions.py",
+  "count": null,
+  "ground": "text-table layout/formatting machinery (headers, widths, alignments, SEC tags) with no header/kind vocabulary or derivative term content of its own"
+ }
+]

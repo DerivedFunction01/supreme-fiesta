@@ -1,0 +1,49 @@
+{
+ "id": "defs-acct-std",
+ "class": "gen",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "context dictionary",
+  "content": "standards as registered data: DERIVATIVE_STDS (register_standard constructions, terms as in battery/gen.json named_lists.DERIVATIVE_STDS), ACCOUNTING_STANDARDS_STRICT/SOFT are fragment-built patterns in source (not literal lists), STANDARDS_TERMS, STANDARD_ID_PATTERN and the adoption/effect fragment apparatus (ISSUER_TERMS, ADOPTION_VERBS_*, EFFECT_NOUNS, IMPACT_PHRASES, STANDALONE_PHRASES, GUIDANCE_OBJECT_TYPES)"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "gen"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  }
+ ],
+ "dictionary": {
+  "source": "defs/acct_std.DERIVATIVE_STDS + ACCOUNTING_STANDARDS_KEYWORDS",
+  "terms": [
+   "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+815",
+   "(?:Statement|SFAS|FAS)(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+133",
+   "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+820",
+   "(?:Statement|SFAS|FAS)(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+157",
+   "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+480",
+   "(?:Statement|SFAS|FAS)(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+150",
+   "IFRS(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+9",
+   "IAS(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+39",
+   "IAS(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+32",
+   "EITF(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+00[-–—\\s\\.]?19",
+   "ASC(?:\\s+(?:Statement|Standard|Issue|No\\.?))*\\s+815[-–—\\s\\.]?40",
+   "S_TD"
+  ]
+ },
+ "slots": null,
+ "specimens": [],
+ "source": "defs/acct_std.py (standards as registered data)",
+ "price": {},
+ "status": "loose",
+ "caveats": []
+}

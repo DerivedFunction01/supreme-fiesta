@@ -1,0 +1,48 @@
+{
+ "id": "fx-battery-generated-dynamic-patterns",
+ "class": "fx",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "dynamic pattern set (generated): the 9 patterns built by defs.fx_regex.build_fx_dynamic_pattern(), recorded as one dictionary/dynamic-pattern record set",
+  "content": "(?:(?:currency|forward|foreign))[- ](?:(?:currency|forward|foreign))[- ](?:(?:(?:(?<!interest[- ])exchange|(?<!virtual[- ])(?<!digital[- ])(?<!crypto[- ])(?<!single[- ])currency)[- ]rate|(?:cross|multi)[- ]currency(?:\\s+interest[- ]rate)?))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)\n(?:(?:currency|forward|foreign))[- ](?:(?:currency|forward|foreign))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)\n(?:(?:currency|forward|foreign))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)\n(?:(?:(?:(?<!interest[- ])exchange|(?<!virtual[- ])(?<!digital[- ])(?<!crypto[- ])(?<!single[- ])currency)[- ]rate|(?:cross|multi)[- ]currency(?:\\s+interest[- ]rate)?))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)\n(?:(?<!interest[- ])exchange(?:[- ]rate)?)[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)\n(?:(?:(?:(?<!interest[- ])exchange|(?<!virtual[- ])(?<!digital[- ])(?<!crypto[- ])(?<!single[- ])currency)[- ]rate|(?:cross|multi)[- ]currency(?:\\s+interest[- ]rate)?))\nFX\nforex\nforward[- ]rates?(?![- ]agreements?)"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "fx"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  }
+ ],
+ "dictionary": {
+  "source": "defs.fx_regex.build_fx_dynamic_pattern()",
+  "terms": [
+   "(?:(?:currency|forward|foreign))[- ](?:(?:currency|forward|foreign))[- ](?:(?:(?:(?<!interest[- ])exchange|(?<!virtual[- ])(?<!digital[- ])(?<!crypto[- ])(?<!single[- ])currency)[- ]rate|(?:cross|multi)[- ]currency(?:\\s+interest[- ]rate)?))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)",
+   "(?:(?:currency|forward|foreign))[- ](?:(?:currency|forward|foreign))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)",
+   "(?:(?:currency|forward|foreign))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)",
+   "(?:(?:(?:(?<!interest[- ])exchange|(?<!virtual[- ])(?<!digital[- ])(?<!crypto[- ])(?<!single[- ])currency)[- ]rate|(?:cross|multi)[- ]currency(?:\\s+interest[- ]rate)?))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)",
+   "(?:(?<!interest[- ])exchange(?:[- ]rate)?)[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)",
+   "(?:(?:(?:(?<!interest[- ])exchange|(?<!virtual[- ])(?<!digital[- ])(?<!crypto[- ])(?<!single[- ])currency)[- ]rate|(?:cross|multi)[- ]currency(?:\\s+interest[- ]rate)?))",
+   "FX",
+   "forex",
+   "forward[- ]rates?(?![- ]agreements?)"
+  ]
+ },
+ "slots": null,
+ "specimens": [],
+ "source": "battery/fx.json generated.dynamic_patterns (defs.fx_regex.build_fx_dynamic_pattern())",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "Recorded as one record set for the 9 generated dynamic patterns, per lane brief. Battery records are era-blind in their source; era_branches = all five."
+ ]
+}

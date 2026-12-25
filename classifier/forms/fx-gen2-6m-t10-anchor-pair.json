@@ -1,0 +1,40 @@
+{
+ "id": "fx-gen2-6m-t10-anchor-pair",
+ "class": "fx",
+ "era_branches": [
+  "fas133"
+ ],
+ "state_claim": "EXITED_YE",
+ "pattern": {
+  "form": "mined FX construction (6m fxforms)",
+  "content": "T10 anchor_pair_specimen: in-year use of forwards against receivables stated, and no open contracts related to accounts receivable as of the anchor date - position at anchor EXITED; either half alone misreads (R-A1 anchor form)."
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "fx"
+  },
+  {
+   "kind": "state",
+   "value": "EXITED_YE"
+  }
+ ],
+ "dictionary": null,
+ "slots": [
+  {
+   "type": "number",
+   "binding": "amount/notional slot in the mined template"
+  },
+  {
+   "type": "year",
+   "binding": "year slot resolved relative to the filing's fiscal year"
+  }
+ ],
+ "specimens": [],
+ "source": "generator2 6m mined construction fxforms (census/generator2-coverage.md §6; census/mined-templates-fx.md)",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it."
+ ]
+}

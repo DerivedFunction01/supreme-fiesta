@@ -1,0 +1,68 @@
+{
+ "id": "core-generation-rule",
+ "class": "gen",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "BASE x SUFFIX generation rule (DerivativeGenerator over recorded base/suffix pools, with MULTI_BASE double/triple-base patterns and optional PREFIX wrap; LOOSE form returns one flat alternation)",
+  "content": "DerivativeGenerator(config: DERIVATIVES).generate() assembles, per class config: Part 1 = (ambiguous bases + strict bases + additional bases) [- ] (suffix pool); Part 2 = MULTI_BASE patterns (double/triple-base enumerations from MultiBaseGenerator); Part 3 = standalone strict bases + standalone suffixes. The whole is optionally wrapped in PREFIX[- ].... With LOOSE=True it returns early as one flat alternation of PREFIX[- ](all bases + all suffixes + misc suffixes). DERIVATIVES defaults: _BASES = Groups.CORE_UNAMBIGUOUS_BASES (12), _AMB_BASES = Groups.AMBIGUOUS_BASES (7), SUFFIXES = UNAMBIGUOUS_SUFFIXES + AMBIGUOUS_SUFFIXES (4), MULTI_BASE = [DOUBLE_BASE, TRIPLE_BASE]. Class modules instantiate DERIVATIVES configs as function-local variables inside build_<class>_regex() with class-specific PREFIX / STANDALONE_BASES / STANDALONE_SUFFIXES / ADDITIONAL_BASES and generate one pattern per tier (strict/soft/loose). Pools: {\"ALL_BASE_TYPES_count\": 21, \"BASE_TYPES_count\": 19, \"UNAMBIGUOUS_BASE_TYPES_count\": 14, \"ALL_SUFFIXES_count\": 11, \"SUFFIXES_count\": 4} Bases (name=term, groups): SWAP=swaps? [CORE_UNAMBIGUOUS_BASES,UNAMBIGUOUS_BASES]; FORWARD=forwards? [CORE_UNAMBIGUOUS_BASES,UNAMBIGUOUS_BASES]; COLLAR=collars? [CORE_UNAMBIGUOUS_BASES,UNAMBIGUOUS_BASES]; DERIVATIVE=derivatives? [CORE_UNAMBIGUOUS_BASES,UNAMBIGUOUS_BASES]; FUTURES=futures [CORE_UNAMBIGUOUS_BASES,UNAMBIGUOUS_BASES]; SWAPTION=swaptions? [CORE_UNAMBIGUOUS_BASES,UNAMBIGUOUS_BASES]; OPTION=options? [AMBIGUOUS_BASES]; LOCK=locks? [AMBIGUOUS_BASES]; CAP=caps? [AMBIGUOUS_BASES]; FLOOR=floors? [AMBIGUOUS_BASES]; PUT=puts? [AMBIGUOUS_BASES]; CALL=calls? [AMBIGUOUS_BASES]; HEDGE=hedg(?:es?|ing) [AMBIGUOUS_BASES]; WARRANT=warrants? [MISC_BASES]; STRADDLE=straddles? [CORE_UNAMBIGUOUS_BASES,TRADING_BASES,UNAMBIGUOUS_BASES]; STRANGLE=strangles? [CORE_UNAMBIGUOUS_BASES,TRADING_BASES,UNAMBIGUOUS_BASES]; SPREAD=spreads? [MISC_BASES,NON_BASES]; BASIS=basis [NON_BASES]; VOLATILITY=volatility [NON_BASES]; QUANTO=quanto(?:[- ]style)? [NON_BASES]; INDEX=index []; OTC=(?:over[- ]the[- ]counter|otc) []; EMBED=embedded []; PROTECTION=protections? [NON_BASES]; FORWARD_PRICE=forward(?:\\s+fixed)?[- ]price [] Suffixes: CONTRACT=contracts? [UNAMBIGUOUS_SUFFIXES]; INSTRUMENT=instruments? [UNAMBIGUOUS_SUFFIXES]; AGREEMENT=agreements? [AMBIGUOUS_SUFFIXES]; ARRANGEMENT=arrangements? [AMBIGUOUS_SUFFIXES]; COMMITMENT=commitments? [MISC_SUFFIXES]; TRANSACTION=transactions? [MISC_SUFFIXES]; POSITION=positions? [MISC_SUFFIXES]; OBLIGATION=obligations? []; ACTIVITY=activit(?:ies|y) [MISC_SUFFIXES]; ASSET=assets? [MISC_SUFFIXES]; LIABILITY=liabilit(?:ies|y) [MISC_SUFFIXES]; INVOLVEMENT=involvements? []; HOLDING=holdings? [MISC_SUFFIXES] Suffix lookbehinds: [\"equity\", \"stock\", \"shares?\", \"treasury\", \"credit\", \"loans?\", \"debts?\", \"bonds?\", \"notes?\", \"mortgages?\", \"sales?\", \"leases?\", \"licens(?:e|ing)\", \"employment\", \"service\", \"consulting\", \"insurance\", \"purchase\", \"acquisition\", \"merger\", \"settlement\", \"award\", \"incentive\", \"compensation\", \"bonus\", \"severance\", \"pension\", \"retirement\"] Verb lookbehind: [\"(?:t|d)o\", \"(?:can|may)\", \"(?:will|does)\", \"(?:w|c)ould\", \"no(?:t|r)\", \"neither\", \"shall\"] Verb lookahead: [\"the\", \"an\", \"a\", \"its\", \"rate\", \"interest\", \"forward\", \"their\", \"our\", \"in\"] Multi-base: MultiBaseGenerator.generate() returns (double_base, triple_base) pattern strings: starter (suffix-protected or base) + gap + base, optionally repeated with and/or/& separators; MULTI_BASE also builds UNAMB_START / END_UNAMB / MIXED_DOUBLE variants. These are pattern families over the base pool, recorded here as a rule, not enumerated as literal phrases (the enumeration is the pattern itself)."
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "gen"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  },
+  {
+   "kind": "carriage",
+   "value": "ir,fx,cp,cr,eq (swaps apportioned across all five)"
+  },
+  {
+   "kind": "carriage",
+   "value": "ir,fx,cp,eq (options/forwards/futures/collars apportioned across four; withheld for cr)"
+  },
+  {
+   "kind": "carriage",
+   "value": "ir (caps/floors credit to ir; apportioned to fx,cp; withheld for cr,eq)"
+  },
+  {
+   "kind": "carriage",
+   "value": "eq (calls/puts credit to eq; apportioned to ir,fx,cp; withheld for cr)"
+  },
+  {
+   "kind": "carriage",
+   "value": "ir (swaptions credit to ir only)"
+  },
+  {
+   "kind": "carriage",
+   "value": "withheld (warrants; hedges/hedging as instrument carriage)"
+  },
+  {
+   "kind": "carriage",
+   "value": "gen (bare derivatives/derivative instruments recorded on gen record, no class credit)"
+  },
+  {
+   "kind": "instrument",
+   "value": "ambiguous bases admitted only with prefix, suffix, or compound context: option, cap, floor, put, call, lock, hedge"
+  }
+ ],
+ "dictionary": null,
+ "slots": null,
+ "specimens": [],
+ "source": "battery/core.json generation_rule (defs/derivatives_core.py DerivativeGenerator)",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "Carriage for ambiguous bases per docs/STRATEGY-SPEC.md S1 prefix-less carriage table, carried in tags.",
+  "Per-class DERIVATIVES configs are function-local in build_<class>_regex(); class-specific prefixes are recoverable from class pattern sources, not broken out as separate lists (battery README)."
+ ]
+}

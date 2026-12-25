@@ -1,0 +1,48 @@
+{
+ "id": "defs-h1-plan-assets",
+ "class": "gen",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "H1 exclusion context: plan-assets — document context with state proving the absence",
+  "content": "PLAN_ASSETS_KEYWORDS exclusion context list"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "gen"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  }
+ ],
+ "dictionary": {
+  "source": "defs/exclusion_regex.py PLAN_ASSETS_KEYWORDS",
+  "terms": [
+   "\\bplan\\s+assets\\b",
+   "\\bpension\\s+(?:plans|funds?|trust|benefits?)",
+   "\\bpost(?:\\s|\\-)?retirement\\s+(?:benefits?|plans?)",
+   "\\bdefined\\s+benefit\\s+(?:plans?|pensions?)",
+   "\\bretirement\\s+(?:plans?|system|benefits?)",
+   "\\btrust\\s+assets\\b",
+   "\\b401\\(?k\\)?\\s+plan",
+   "\\bVEBA\\b",
+   "hedge funds?"
+  ]
+ },
+ "slots": null,
+ "specimens": [],
+ "source": "defs/exclusion_regex.py PLAN_ASSETS_KEYWORDS",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "H1 exclusion context (prose-type H1): document context, not derivative content."
+ ]
+}

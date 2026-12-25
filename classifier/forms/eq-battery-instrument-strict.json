@@ -1,0 +1,60 @@
+{
+ "id": "eq-battery-instrument-strict",
+ "class": "eq",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "instrument pattern, strict tier (defs.eq_regex.build_eq_regex source)",
+  "content": "\\b(?:(?:(?:(?<!silver[- ])(?<!gold[- ])(?<!credit[- ])(?<!debt[- ])(?<!bond[- ])(?<!power[- ])(?<!gas[- ])(?<!oil[- ])(?<!energy[- ])(?<!commodity[- ])market[- ]index|(?:Nikkei\\s+225|TOPIX|Hang\\s+Seng|HSI|DAX|Euro\\s+Stoxx\\s+50|CAC\\s+40|IBEX\\s+35|SMI|ASX\\s+200|TSX\\s+Composite)(?:\\s+index)?|MSCI\\s+(?:World|ACWI|EAFE|Europe|Emerging\\s+Markets|Asia[-\\s]?Pacific|Frontier\\s+Markets)(?:\\s+index)?|FTSE\\s+(?:100|250|350|All[-\\s]?Share|Developed|Emerging)(?:\\s+index)?|Russell\\s+(?:1000|2000|3000)(?:\\s+(?:Value|Growth))?(?:\\s+index)?|S\\&P\\s+(?:500|400|600|1500)(?:\\s+total\\s+return)?(?:\\s+index)?|Dow\\s+Jones(?:\\s+Industrial\\s+Average)?(?:\\s+index)?|Nasdaq(?:[-\\s]?100|(?:\\s+Composite)?)(?:\\s+index)?)(?:[- ](?:based|related|linked|index))?|equity(?:[- ](?:based|related|linked|index))?)[- ](?:(?:(?<!to\\s)(?:(?:(?:warrants?|options?|floors?|locks?|caps?)(?!(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:warrants?|options?|floors?|locks?|caps?)\\b(?!\\s+(?:arrangements?|instruments?|agreements?|contracts?)))(?!(?:(?:(?:bermudan?|european|american|lookback|compound|rainbow|barrier|digital|chooser|cliquet|basket|exotic|binary|capped|asian)(?:[- ]style)?|knock[- ](?:in|out)|forward[- ]start|range[- ]accrual|average[- ]rate|calendar|shout)[- ]options?|(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:(?:zero|no|low)[- ]cost|put[- ]call|participating|forwards?|costless|options?|covered|reverse|calls?|puts?)[- ]collars?|(?:horizontal|butterfly|calendar|vertical|diagonal|calls?|condor|puts?|ratio|bull|bear|box)[- ]spreads?|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|straddles?|strangles?|collars?|futures|swaps?)))|(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?<!equity[- ])(?:arrangements?|instruments?|agreements?|contracts?)|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|futures|swaps?|calls?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:\\s+(?:arrangements?|instruments?|agreements?|contracts?))?)*|(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|warrants?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|warrants?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|warrants?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?)))+)|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|(?<!equity[- ])options?|hedg(?:es?|ing)|derivatives?|swaptions?|strangles?|straddles?|forwards?|options?|collars?|floors?|futures|swaps?|locks?|calls?|caps?|puts?)[- ](?:arrangements?|instruments?|agreements?|contracts?)|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|strangles?|straddles?|forwards?|collars?|futures|swaps?))|(?:dividends?|stocks?|shares?)(?:[- ](?:based|related|linked|index))?[- ](?:(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|warrants?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|warrants?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|warrants?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?)))+|(?:(?<!share[- ])(?<!dividend[- ])(?<!stock[- ])(?<!shares[- ])(?<!dividends[- ])(?<!stocks[- ])(?:forwards?|swaps?)|(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|strangles?|straddles?|collars?|futures)[- ](?:arrangements?|instruments?|agreements?|contracts?)|(?:(?<!share[- ])(?<!dividend[- ])(?<!stock[- ])(?<!shares[- ])(?<!dividends[- ])(?<!stocks[- ])(?:forwards?|swaps?)|(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|strangles?|straddles?|collars?|futures))|(?:liabilit(?:y|ies)|derivatives?)(?:[- ]classified)?\\s+warrants?|call spreads?|capped calls?|warrants?(?:\\s+\\b(?!not\\b)\\w+\\b){0,3}\\s+(?:accounted|classified)(?:\\s+\\b(?!not\\b)\\w+\\b){0,3}\\s+(?:liabilit(?:y|ies)|derivatives?)|warrants?\\s+(?:and\\s+|or\\s+)?(?:liabilit(?:y|ies)|derivatives?)|embedded\\s+conversion\\s+(?:options?|features?|derivatives?)|(?:forward|prepaid)\\s+contracts?\\s+on\\s+(?:own\\s+)?shares?|conversion\\s+option\\s+liabilit(?:y|ies)|accelerated\\s+share\\s+repurchases?|bifurcated\\s+conversion\\s+options?|(?:call|put)\\s+warrants?|margin\\s+loans?)\\b"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "eq"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  },
+  {
+   "kind": "instrument",
+   "value": "warrant"
+  },
+  {
+   "kind": "instrument",
+   "value": "option"
+  },
+  {
+   "kind": "instrument",
+   "value": "collar"
+  },
+  {
+   "kind": "instrument",
+   "value": "forward"
+  },
+  {
+   "kind": "instrument",
+   "value": "swap"
+  },
+  {
+   "kind": "instrument",
+   "value": "future"
+  }
+ ],
+ "dictionary": null,
+ "slots": null,
+ "specimens": [],
+ "source": "battery/eq.json instrument_patterns.strict (defs.eq_regex.build_eq_regex)",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "Battery records are era-blind in their source; admitted to all five branches.",
+  "Bare instrument-mention form; composition decides use."
+ ]
+}

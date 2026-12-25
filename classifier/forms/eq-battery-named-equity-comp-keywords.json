@@ -1,0 +1,69 @@
+{
+ "id": "eq-battery-named-equity-comp-keywords",
+ "class": "eq",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "context dictionary",
+  "content": "stock (?:options?|awards?|splits?|dividends?|purchases?); restricted (?:stock|shares?|units?); RSUs?; PSUs?; DSUs?; ESPP; SARs?; stock appreciation rights?; (?:phantom|employee|common) stocks?; employees?; options? granted; fiduciary; chief (?:executives?|financial|accounting|officers?|operating|technology); (?:executive|financial|accounting|technology|operating) (?:officers?|directors?); board of directors?; compensations?; (?:benefit|incentive|treasury) plans?; share-based payments?; vest(?:ing|ed); exercis(?:able|ed)?; grant dates?; service period; weighted-average (?:strike|exercise) price; bonus(?:es)?; salar(?:y|ies)?; wages?; payroll; severance; (?:common|treasury|outstanding) shares?; asset swaps?"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "eq"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  }
+ ],
+ "dictionary": {
+  "source": "battery/eq.json named_lists.EQUITY_COMP_KEYWORDS (defs.eq_regex.EQUITY_COMP_KEYWORDS)",
+  "terms": [
+   "stock (?:options?|awards?|splits?|dividends?|purchases?)",
+   "restricted (?:stock|shares?|units?)",
+   "RSUs?",
+   "PSUs?",
+   "DSUs?",
+   "ESPP",
+   "SARs?",
+   "stock appreciation rights?",
+   "(?:phantom|employee|common) stocks?",
+   "employees?",
+   "options? granted",
+   "fiduciary",
+   "chief (?:executives?|financial|accounting|officers?|operating|technology)",
+   "(?:executive|financial|accounting|technology|operating) (?:officers?|directors?)",
+   "board of directors?",
+   "compensations?",
+   "(?:benefit|incentive|treasury) plans?",
+   "share-based payments?",
+   "vest(?:ing|ed)",
+   "exercis(?:able|ed)?",
+   "grant dates?",
+   "service period",
+   "weighted-average (?:strike|exercise) price",
+   "bonus(?:es)?",
+   "salar(?:y|ies)?",
+   "wages?",
+   "payroll",
+   "severance",
+   "(?:common|treasury|outstanding) shares?",
+   "asset swaps?"
+  ]
+ },
+ "slots": null,
+ "specimens": [],
+ "source": "battery/eq.json named_lists.EQUITY_COMP_KEYWORDS",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "Boundary table: EQUITY_COMP_KEYWORDS is compensation context; compensation-plan and beneficial-ownership warrant mentions have no effect on eq NON_MENTION under the register's standing semantics for that vocabulary."
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "defs-refer",
+ "class": "gen",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "definition/reference apparatus: simple reference regex (pointer verb + exhibit noun / noun + direction / noun + numbering), information-reference regex, definition regex ('shall mean', term/caption subjects, instrument-subject definitions, accounting-subject definitions)",
+  "content": "EXHIBIT_NOUNS=null builders: build_simple_reference_regex, build_information_reference_regex, build_definition_regex"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "gen"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  }
+ ],
+ "dictionary": {
+  "source": "defs/refer.EXHIBIT_NOUNS",
+  "terms": [
+   "exhibits?",
+   "references?",
+   "note",
+   "appendix",
+   "schedules?",
+   "articles?",
+   "sections?",
+   "subsections?",
+   "statements?",
+   "table",
+   "No.",
+   "pages?",
+   "pp.",
+   "p.",
+   "figures?",
+   "charts?",
+   "summary"
+  ]
+ },
+ "slots": null,
+ "specimens": [],
+ "source": "defs/refer.py EXHIBIT_NOUNS / MORE_INFO_REGEX / IS_REFERENCE_REGEX / DEFINITION_INDICATORS",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "Classifier-side boilerplate content stands in the gen-prose-h3 record; this record is the defs apparatus home."
+ ]
+}

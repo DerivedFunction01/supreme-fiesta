@@ -1,0 +1,63 @@
+{
+ "id": "ir-battery-instrument-soft",
+ "class": "ir",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "instrument pattern (soft tier)",
+  "content": "\\b(?:(?:(?:pay[- ](?:(?:fixed|variable|floating)(?:[- ]rate)?)(?:\\s*[,/;&]?\\s*|\\s+(?:and|or)\\s+|\\s*[- ]+)\\s*receive[- ](?:(?:fixed|variable|floating)(?:[- ]rate)?)(?:(?:(?<!foreign[- ])(?:forward(?:[- ]starting)?\\s)?interest|fed(?:eral)?[- ]funds|benchmark|treasury|variable|floating|prime|fixed)[- ]rate)?|(?<!foreign[- ])(?:forward(?:[- ]starting)?\\s)?interest[- ]rate|(?:(?:cross|multi)[- ])?currency\\s+interest(?:[- ]rate)?|interest(?:[ -]rate)?[- ]exchange|(?:(?:euro(?:\\s|\\-)?dollars?|MOSPRIME|EURIBOR|STIBOR|PRIBOR|SONIA|LIBOR|EONIA|TONAR|CIBOR|HIBOR|TIBOR|SOFR|ESTR|BBSW))(?:[- ](?:related|linked|based))?|single[- ]currency)[- ](?:(?<!to\\s)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|(?:arrangements?|instruments?|agreements?|contracts?)|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?!\\s+to)(?:\\W+(?:\\w+\\W+){0,2}?)(?<!\\sa)(?<!\\san)(?<!\\sthe)(?<!\\swho)(?<!\\sthat)(?<!\\swhich)(?!\\s+(?:to|in|on|for|of|with|by|as|at))(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:(?:\\s*,?\\s*(?:and|or|&)\\s+|[\\s,]+)(?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|swaptions?|straddles?|strangles?|forwards?|collars?|options?|futures|floors?|swaps?|locks?|calls?|caps?|puts?))(?:\\s+(?:arrangements?|instruments?|agreements?|contracts?))?)*|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|protections?|swaptions?|strangles?|straddles?|forwards?|options?|collars?|floors?|futures|swaps?|locks?|calls?|caps?|puts?)[- ](?:arrangements?|instruments?|agreements?|contracts?)|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|agreements?|contracts?|swaptions?|strangles?|straddles?|forwards?|options?|collars?|floors?|futures|swaps?|locks?|caps?))|(?:fed(?:eral)?[- ]funds|benchmark|treasury|variable|floating|prime|fixed)[- ]rate[- ](?:(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|hedg(?:es?|ing)|derivatives?|protections?|swaptions?|strangles?|straddles?|forwards?|options?|collars?|floors?|futures|swaps?|locks?|calls?|caps?|puts?)[- ](?:arrangements?|instruments?|agreements?|contracts?)|(?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|derivatives?|swaptions?|strangles?|straddles?|forwards?|options?|collars?|futures|swaps?)))|(?:(?:overnight[- ]index(?:ed)?|forward[- ]start(?:ing)?|constant[- ]maturity|zero[- ]coupon|amortizing)[- ](?:swaptions?|swaps?)|forward[- ]rate[- ]agreements?|treasury(?:[- ]rate)? locks?))\\b"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "ir"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  },
+  {
+   "kind": "instrument",
+   "value": "interest rate swap"
+  },
+  {
+   "kind": "instrument",
+   "value": "cap"
+  },
+  {
+   "kind": "instrument",
+   "value": "floor"
+  },
+  {
+   "kind": "instrument",
+   "value": "collar"
+  },
+  {
+   "kind": "instrument",
+   "value": "swaption"
+  },
+  {
+   "kind": "instrument",
+   "value": "treasury rate lock"
+  },
+  {
+   "kind": "instrument",
+   "value": "forward rate agreement"
+  }
+ ],
+ "dictionary": null,
+ "slots": null,
+ "specimens": [],
+ "source": "battery/ir.json instrument_patterns.soft (defs.ir_regex.build_ir_regex()[1])",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "acct-cik instruments are generated pattern families, not literal phrase lists: top_level_branches are the builder's alternation parts; expanded_branches unwrap one further level. Each branch is itself a regex fragment (prefix x base x suffix)."
+ ]
+}

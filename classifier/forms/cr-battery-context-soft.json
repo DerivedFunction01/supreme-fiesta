@@ -1,0 +1,45 @@
+{
+ "id": "cr-battery-context-soft",
+ "class": "cr",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "context dictionary",
+  "content": "credit[- ](?:protections?|linked|slope|curve|tranche); total[- ]return; credit\\s+indices; credit\\s+index; credit\\s+events?; recovery\\s+rates?"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "cr"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  }
+ ],
+ "dictionary": {
+  "source": "battery/cr.json context_terms.soft (defs.cr_regex.CR_SOFT_TERMS)",
+  "terms": [
+   "credit[- ](?:protections?|linked|slope|curve|tranche)",
+   "total[- ]return",
+   "credit\\s+indices",
+   "credit\\s+index",
+   "credit\\s+events?",
+   "recovery\\s+rates?"
+  ]
+ },
+ "slots": null,
+ "specimens": [],
+ "source": "battery/cr.json context_terms.soft (defs.cr_regex.CR_SOFT_TERMS)",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "CR carries no plain held core in the old2 stock and no named lists (battery/cr.json named_lists is empty); CR realization is built on the tagger's vocabulary (defs/cr_regex). Battery records are era-blind in their source."
+ ]
+}
