@@ -1,0 +1,44 @@
+{
+  "id": "ir_v504_ir_ft_c_synd_post",
+  "class": "ir",
+  "era_branches": [
+    "pre133",
+    "fas133",
+    "fas161",
+    "offsetting",
+    "asu2017"
+  ],
+  "state_claim": "ACTIVE_YE",
+  "pattern": {
+    "form": "doc-scoped conjunction (EFTSRule)",
+    "content": "doc-scoped conjunction in EFTSRule source form: positive legs \u2014 phrase 'futures contract'; token 'syndicated'; token 'posting'; year token {fy} \u2014 every leg present in the document, with at least one or_series term present (interest | swap | swaps | derivative | derivatives); min_hits 2; tier strong; era_max none (admitted in every era branch); no negation guards"
+  },
+  "tags": [
+    {
+      "kind": "carriage",
+      "value": "ir"
+    },
+    {
+      "kind": "state",
+      "value": "ACTIVE_YE"
+    },
+    {
+      "kind": "instrument",
+      "value": "futures contract"
+    }
+  ],
+  "dictionary": null,
+  "slots": [
+    {
+      "type": "year",
+      "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token"
+    }
+  ],
+  "specimens": [],
+  "source": "production face rule inventory: archive/production/rules/ir/swaps.py rule ir_v504_ir_ft_c_synd_post (EFTSRule, post-excision standing face)",
+  "price": {},
+  "status": "loose",
+  "caveats": [
+    "document-scoped EFTS source form, carried as a record of the rule's substance; binding into per-filing leaf form is the refinement loop's work, priced there"
+  ]
+}

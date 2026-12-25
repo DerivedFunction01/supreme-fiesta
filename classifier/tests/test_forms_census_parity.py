@@ -52,6 +52,12 @@ def test_source_buckets_resolve_and_classify():
         entry._census_source_bucket("generator2 family F1", roles)
         == roles["families"]
     )
+    assert (
+        entry._census_source_bucket(
+            "production face rule inventory: archive/production/rules/x", roles
+        )
+        == roles["production"]
+    )
     assert entry._census_source_bucket("an unheard-of source", roles) is None
 
 

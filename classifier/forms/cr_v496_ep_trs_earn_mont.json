@@ -1,0 +1,44 @@
+{
+  "id": "cr_v496_ep_trs_earn_mont",
+  "class": "cr",
+  "era_branches": [
+    "pre133",
+    "fas133",
+    "fas161",
+    "offsetting",
+    "asu2017"
+  ],
+  "state_claim": "ACTIVE_YE",
+  "pattern": {
+    "form": "doc-scoped conjunction (EFTSRule)",
+    "content": "doc-scoped conjunction in EFTSRule source form: positive legs \u2014 phrase 'total return swap'; token 'earnout'; token 'monte'; year token {fy} \u2014 every leg present in the document, with at least one or_series term present (credit | swap | swaps | derivative | derivatives | cds); min_hits 2; tier strong; era_max none (admitted in every era branch); no negation guards"
+  },
+  "tags": [
+    {
+      "kind": "carriage",
+      "value": "cr"
+    },
+    {
+      "kind": "state",
+      "value": "ACTIVE_YE"
+    },
+    {
+      "kind": "instrument",
+      "value": "total return swap"
+    }
+  ],
+  "dictionary": null,
+  "slots": [
+    {
+      "type": "year",
+      "binding": "resolves per filing from the filing's own fiscal year; the source form's {fy} token"
+    }
+  ],
+  "specimens": [],
+  "source": "production face rule inventory: archive/production/rules/cr/core.py rule cr_v496_ep_trs_earn_mont (EFTSRule, post-excision standing face)",
+  "price": {},
+  "status": "loose",
+  "caveats": [
+    "document-scoped EFTS source form, carried as a record of the rule's substance; binding into per-filing leaf form is the refinement loop's work, priced there"
+  ]
+}

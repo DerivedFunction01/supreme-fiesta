@@ -1,0 +1,40 @@
+{
+  "id": "fx_v615_rmbs_aud_curr_swap",
+  "class": "fx",
+  "era_branches": [
+    "pre133",
+    "fas133",
+    "fas161",
+    "offsetting",
+    "asu2017"
+  ],
+  "state_claim": "ACTIVE_YE",
+  "pattern": {
+    "form": "doc-scoped conjunction (EFTSRule)",
+    "content": "doc-scoped conjunction in EFTSRule source form: positive legs \u2014 phrase 'currency swap'; phrase 'australian dollars'; phrase 'discharged from such' \u2014 every leg present in the document, with at least one or_series term present (currency swap | australian dollars | discharged | trust | exchange | dollars); min_hits 1; tier strong; era_max none (admitted in every era branch); negation guard SHARED_NEG_01 (archive/production/rules/common.py), expanded: phrase 'no derivatives' anywhere in the document defeats the claim; the rule carries no year token \u2014 its fiscal-year pin is absent by construction"
+  },
+  "tags": [
+    {
+      "kind": "carriage",
+      "value": "fx"
+    },
+    {
+      "kind": "state",
+      "value": "ACTIVE_YE"
+    },
+    {
+      "kind": "instrument",
+      "value": "currency swap"
+    }
+  ],
+  "dictionary": null,
+  "slots": null,
+  "specimens": [],
+  "source": "production face rule inventory: archive/production/rules/fx/swaps_options.py rule fx_v615_rmbs_aud_curr_swap (EFTSRule, post-excision standing face)",
+  "price": {},
+  "status": "loose",
+  "caveats": [
+    "document-scoped EFTS source form, carried as a record of the rule's substance; binding into per-filing leaf form is the refinement loop's work, priced there",
+    "unpinned fy: the rule carries no {fy} leg; an unpinned form is admitted only on the exception registry's priced ground (archive/production/unpinned_fy_registry.py; the transfer census's item H2) \u2014 the rule stands recorded with that ground named and its price empty"
+  ]
+}
