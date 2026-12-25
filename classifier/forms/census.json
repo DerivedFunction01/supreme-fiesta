@@ -2,17 +2,17 @@
  "census": "Step 3 seed census \u2014 fan-in account (Lane CLS-3)",
  "plan": ".plans/2026-12-24-per-filing-classifier.md Step 3",
  "form_set": "every record stands loose (status loose, price {}), in the form of classifier/SCHEMA.md \u00a73; no record claims NON_MENTION",
- "records_total": 356,
+ "records_total": 380,
  "records_by_class": {
-  "ir": 57,
-  "fx": 55,
-  "cp": 61,
-  "cr": 40,
-  "eq": 55,
+  "ir": 62,
+  "fx": 62,
+  "cp": 63,
+  "cr": 42,
+  "eq": 63,
   "gen": 88
  },
  "records_by_claim": {
-  "ACTIVE_YE": 96,
+  "ACTIVE_YE": 120,
   "EXITED_YE": 26,
   "EXPLICIT_NONE": 28,
   "UNSPLIT_MENTION": 206
@@ -23,13 +23,15 @@
   "generator2 6m mined constructions": 40,
   "prose-type-only constructions (no family counterpart)": 57,
   "defs/ residue": 41,
-  "non-use seeds authored from the register's read evidence": 12
+  "non-use seeds authored from the register's read evidence": 12,
+  "production face rule inventory (archive/production/rules EFTSRule definitions)": 24
  },
  "reconciliation": {
   "battery": "Checked against battery/_counts.json at the granularity the plan's verify names (lists and pattern objects): every context-term list and named list in the battery stands recorded whole in exactly one form record as its dictionary content (term counts verified against source on samples across lanes: ir ALL_TERM_TERMS 57 of 57, fx all_currencies 39 of 39, ir context strict 19 and soft 73, fx context soft 339); every instrument-pattern tier object stands as one record carrying its pattern_source (byte-verified against source by the ir and cr lanes). The extractor's headline count of backing entries is its own counting rule over nested branch expansions and is not the census's unit; the census's units are the lists, pattern objects, and rule records _counts.json enumerates. The core enumerations stand excluded by count: 45 base/suffix components, 273 BASE x SUFFIX and 91 SPEC_BASE x SUFFIX cross-products (the recorded generation rule's closure, compiled at form-set compile time), and the 327 entries of core's shared_context_lists copies (recorded once at their defs/shared_context home). battery/misc.json and battery/trading.json stand excluded whole, with grounds.",
   "generator2": "Checked against census/generator2-coverage.md's family account (394 attested class x era family cells on the standing basis): every family attested for a class stands as a record for that class, or as a named exclusion where the family is unattested for that class, is class-restricted away from it, or is not a state-claiming form (F26, F27, the 6n registry, the FP control offices). The three partial families carry their unbuilt pieces on their records or exclusions (F20 host-book integration, on the cr record; F26's unconsumed compound contexts, excluded; F27's era gating, excluded). The 24-cell account-form re-derivation balance rides the F7 records' caveats. Prose types (census/generator2-prose-type-inventory.md) map onto the family records they name, or stand as their own records where they name a construction with no family counterpart (57 records).",
   "defs_residue": "The modules the battery extraction left out (battery README's named list) stand recorded by named unit: verb_core's families and negation/denial apparatus, verb_regex excluded as builders over recorded content, shared_context's lists as dictionary records, exclusion_regex's sets, prefiltered_lib's two taxonomies, hypo, acct_std, contract, regul, refer; derivative_lib and table_definitions excluded with grounds.",
-  "nonuse_seeds": "The non-use seeds stand per class with their evidence basis on their records: the published fourth-state split's EXPLICIT_NONE cells (band-a E:none-stated and E:stmt families) under docs/STRATEGY-SPEC.md \u00a71, the gen general-statement record, and the bare-term carriage credit record under the \u00a71 carriage table."
+  "nonuse_seeds": "The non-use seeds stand per class with their evidence basis on their records: the published fourth-state split's EXPLICIT_NONE cells (band-a E:none-stated and E:stmt families) under docs/STRATEGY-SPEC.md \u00a71, the gen general-statement record, and the bare-term carriage credit record under the \u00a71 carriage table.",
+  "production_face": "Extension under the archive transfer census's item T1: the 24 EFTSRule definitions of archive/production/rules/ stand recorded whole, one record per rule, read from their home modules (ir/swaps 5, fx/forwards 6, fx/swaps_options 1, cp/core 2, cr/core 2, eq/core 8); the class __init__ files aggregate only and define none. Every rule carries era_max none and stands admitted in all five era branches; 23 carry a year slot ({fy}; fx_v498's is {fy_p1}) and fx_v615_rmbs_aud_curr_swap carries none, standing recorded with its unpinned ground named on the record and priced at the transfer census's item H2. The chainspec supply (the production/chainspec_*.py builders, with derivative_user/engine/families/chainspec.py as their AST home) stands excluded per class: its forms exist only as compiler output and no per-rule form stands in source form to record. archive/harvest/leaves.json (452 leaves in firing form) rides as the inventory's evidence, not as records. Verified at the extension: no standing seed record cited a production or chainspec source, and no inventoried rule's conjunction duplicates a standing record (component words recur inside recorded constructions; the conjunctions do not)."
  },
  "exclusions": [
   {
@@ -499,6 +501,76 @@
    "count": null,
    "ground": "the conventions assign F20 a single record under class cr; no separate IR record stands",
    "lane": "ir"
+  },
+  {
+   "item": "chainspec IR form builder (build_ir_forms / IR_FORMS) and its anchor-phrase inventories (IR_STRICT_APS, IR_CORES)",
+   "source": "archive/production/chainspec_ir.py",
+   "count": null,
+   "ground": "its forms exist only as output of the compiler chain the transfer does not restore (production/class_compiler.py, derivative_user/engine/families/eftsleaf.py, production/efts_token_matcher.py); no per-rule identity, state claim, or priced form stands in source form to record, and its anchor-phrase inventories are generation components, not forms in themselves (the battery bases precedent in this census's core exclusions)",
+   "lane": "ir"
+  },
+  {
+   "item": "chainspec RC form builder, fx configuration (build_rc_forms over RC_STRICT_CONFIGS['fx']) and its inventories (_FX_COMPOUND_APS, _FX_DERIV_HEADS, _FX_PREFIXES)",
+   "source": "archive/production/chainspec_fx_cp_cr.py",
+   "count": null,
+   "ground": "its forms exist only as output of the compiler chain the transfer does not restore (production/class_compiler.py, derivative_user/engine/families/eftsleaf.py, production/efts_token_matcher.py); no per-rule identity, state claim, or priced form stands in source form to record, and its anchor-phrase inventories are generation components, not forms in themselves (the battery bases precedent in this census's core exclusions)",
+   "lane": "fx"
+  },
+  {
+   "item": "chainspec RC form builder, cp configuration (build_rc_forms over RC_STRICT_CONFIGS['cp']) and its inventories (_CP_COMPOUND_APS, _CP_DERIV_HEADS, _CP_COMMODITIES)",
+   "source": "archive/production/chainspec_fx_cp_cr.py",
+   "count": null,
+   "ground": "its forms exist only as output of the compiler chain the transfer does not restore (production/class_compiler.py, derivative_user/engine/families/eftsleaf.py, production/efts_token_matcher.py); no per-rule identity, state claim, or priced form stands in source form to record, and its anchor-phrase inventories are generation components, not forms in themselves (the battery bases precedent in this census's core exclusions)",
+   "lane": "cp"
+  },
+  {
+   "item": "chainspec RC form builder, cr configuration (build_rc_forms over RC_STRICT_CONFIGS['cr'])",
+   "source": "archive/production/chainspec_fx_cp_cr.py",
+   "count": null,
+   "ground": "its forms exist only as output of the compiler chain the transfer does not restore (production/class_compiler.py, derivative_user/engine/families/eftsleaf.py, production/efts_token_matcher.py); no per-rule identity, state claim, or priced form stands in source form to record, and its anchor-phrase inventories are generation components, not forms in themselves (the battery bases precedent in this census's core exclusions)",
+   "lane": "cr"
+  },
+  {
+   "item": "chainspec EQ form builder (build_eq_forms / EQ_FORMS) and its inventories (EQ_STRICT_APS, EQ_WARRANT_APS, EQ_CORES)",
+   "source": "archive/production/chainspec_eq.py",
+   "count": null,
+   "ground": "its forms exist only as output of the compiler chain the transfer does not restore (production/class_compiler.py, derivative_user/engine/families/eftsleaf.py, production/efts_token_matcher.py); no per-rule identity, state claim, or priced form stands in source form to record, and its anchor-phrase inventories are generation components, not forms in themselves (the battery bases precedent in this census's core exclusions)",
+   "lane": "eq"
+  },
+  {
+   "item": "chainspec AST home and construction utilities (the ChainSpec form classes and the slot/negation component builders)",
+   "source": "archive/derivative_user/engine/families/chainspec.py with archive/production/chainspec_ast_utils.py",
+   "count": null,
+   "ground": "construction machinery and shared phrase components for the chainspec builders, not forms in themselves; the machinery's disposition stands in the archive transfer census's machinery class, and no form record stands for a construction utility",
+   "lane": "core"
+  },
+  {
+   "item": "production/rules/common.py shared negation-guard tuples SHARED_NEG_02 through SHARED_NEG_12",
+   "source": "archive/production/rules/common.py",
+   "count": null,
+   "ground": "guard components of the pruned pre-modularization rule set; no rule in the standing inventory references them (SHARED_NEG_01, the one referenced tuple, is carried expanded on fx_v615_rmbs_aud_curr_swap's record)",
+   "lane": "core"
+  },
+  {
+   "item": "the rules package's canonical-order lists naming pre-modularization rule ids",
+   "source": "archive/production/rules/{ir,fx,cp,cr,eq}/__init__.py _CANONICAL_ORDER",
+   "count": null,
+   "ground": "ordering metadata over rules whose definitions were pruned from the pre-v342 monolith before the archive act (archive/production/efts_pure_rules.py states the pruning); no pattern substance stands in the tree to record",
+   "lane": "core"
+  },
+  {
+   "item": "production/efts_pure_rules.py re-export surface",
+   "source": "archive/production/efts_pure_rules.py",
+   "count": null,
+   "ground": "carries no rule definitions; it re-exports production/rules, whose definitions stand recorded from their home modules",
+   "lane": "core"
+  },
+  {
+   "item": "harvest/leaves.json leaf list in firing form",
+   "source": "archive/harvest/leaves.json",
+   "count": 452,
+   "ground": "the compiled face's leaf list, carried as evidence for the inventory's firing shape (the transfer census's term for it); its leaves are firing components of the face's rules, not rule definitions in themselves \u2014 the inventory's substance stands in the 24 EFTSRule records",
+   "lane": "core"
   }
  ],
  "named_gaps_and_granularity_limits": [

@@ -993,7 +993,8 @@ def _census_source_buckets(census) -> dict | None:
     own string, stated once here: a battery/ or defs/ path opens
     its bucket; the register's read evidence and the §1 carriage
     record are the non-use seeds; a 6m mined construction names
-    itself; a prose-type construction names itself; any other
+    itself; a prose-type construction names itself; a production
+    face rule inventory source names itself; any other
     generator2 source is a family, 6j, or 6k record. The bucket
     keys themselves are read from the census, never restated.
     """
@@ -1010,9 +1011,11 @@ def _census_source_buckets(census) -> dict | None:
             roles["defs"] = key
         elif "non-use" in key:
             roles["nonuse"] = key
+        elif key.startswith("production face"):
+            roles["production"] = key
         else:
             roles["families"] = key
-    if len(roles) != 6 or len(set(roles.values())) != 6:
+    if len(roles) != 7 or len(set(roles.values())) != 7:
         return None
     return roles
 
@@ -1031,6 +1034,8 @@ def _census_source_bucket(source, roles) -> str | None:
         return roles["mined"]
     if "prose-type" in text:
         return roles["prose"]
+    if text.startswith("production face rule inventory"):
+        return roles["production"]
     if text.startswith("generator2"):
         return roles["families"]
     return None
@@ -1088,7 +1093,7 @@ def check_forms_census_parity() -> list[str]:
     roles = _census_source_buckets(census)
     if roles is None:
         problems.append(
-            "census records_by_source does not resolve to its six buckets"
+            "census records_by_source does not resolve to its seven buckets"
         )
     else:
         by_source = Counter()
