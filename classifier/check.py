@@ -659,6 +659,157 @@ def check_core_fixture_decisions() -> list[str]:
     return problems
 
 
+def _census_source_buckets(census) -> dict | None:
+    """Resolve census.json's records_by_source keys to their roles.
+
+    The census's buckets are coarse provenance classes; a form
+    record's source field names the specific object it was drawn
+    from, so the by-source join is a classification of the record's
+    own string, stated once here: a battery/ or defs/ path opens
+    its bucket; the register's read evidence and the §1 carriage
+    record are the non-use seeds; a 6m mined construction names
+    itself; a prose-type construction names itself; any other
+    generator2 source is a family, 6j, or 6k record. The bucket
+    keys themselves are read from the census, never restated.
+    """
+    keys = list((census.get("records_by_source") or {}).keys())
+    roles = {}
+    for key in keys:
+        if key.startswith("battery"):
+            roles["battery"] = key
+        elif "6m mined" in key:
+            roles["mined"] = key
+        elif "prose-type-only" in key:
+            roles["prose"] = key
+        elif key.startswith("defs/"):
+            roles["defs"] = key
+        elif "non-use" in key:
+            roles["nonuse"] = key
+        else:
+            roles["families"] = key
+    if len(roles) != 6 or len(set(roles.values())) != 6:
+        return None
+    return roles
+
+
+def _census_source_bucket(source, roles) -> str | None:
+    text = str(source)
+    if text.startswith("battery/"):
+        return roles["battery"]
+    if text.startswith("defs/"):
+        return roles["defs"]
+    if text.startswith("the register's read evidence") or text.startswith(
+        "docs/STRATEGY-SPEC.md"
+    ):
+        return roles["nonuse"]
+    if "6m mined" in text:
+        return roles["mined"]
+    if "prose-type" in text:
+        return roles["prose"]
+    if text.startswith("generator2"):
+        return roles["families"]
+    return None
+
+
+def check_forms_census_parity() -> list[str]:
+    """Step 3: the standing form records reconcile against the
+    census record — every record accounted in census.json's counts
+    by class, by claim, and by source; every exclusion named in
+    both the census array and the per-class exclusion files, with
+    its ground; no record standing outside the census. A record's
+    id is its filename, the join the census was struck on."""
+    from collections import Counter
+
+    problems = []
+    forms_dir = HOME / "forms"
+    census_path = forms_dir / "census.json"
+    if not census_path.is_file():
+        return ["missing classifier/forms/census.json"]
+    census = json.loads(census_path.read_text(encoding="utf-8"))
+
+    records = []
+    for path in sorted(forms_dir.glob("*.json")):
+        if path.name == "census.json" or path.name.startswith(
+            "census-exclusions"
+        ):
+            continue
+        rec = json.loads(path.read_text(encoding="utf-8"))
+        records.append(rec)
+        if rec.get("id") != path.stem:
+            problems.append(
+                f"form record {path.name} carries id {rec.get('id')}"
+            )
+        if str(rec.get("state_claim")) == "NON_MENTION":
+            problems.append(f"form {rec.get('id')} claims NON_MENTION")
+
+    if census.get("records_total") != len(records):
+        problems.append(
+            f"census records_total={census.get('records_total')} "
+            f"!= live {len(records)}"
+        )
+    by_class = Counter(str(rec.get("class")) for rec in records)
+    if dict(census.get("records_by_class") or {}) != dict(by_class):
+        problems.append(
+            f"census records_by_class={census.get('records_by_class')} "
+            f"!= live {dict(by_class)}"
+        )
+    by_claim = Counter(str(rec.get("state_claim")) for rec in records)
+    if dict(census.get("records_by_claim") or {}) != dict(by_claim):
+        problems.append(
+            f"census records_by_claim={census.get('records_by_claim')} "
+            f"!= live {dict(by_claim)}"
+        )
+
+    roles = _census_source_buckets(census)
+    if roles is None:
+        problems.append(
+            "census records_by_source does not resolve to its six buckets"
+        )
+    else:
+        by_source = Counter()
+        for rec in records:
+            bucket = _census_source_bucket(rec.get("source"), roles)
+            if bucket is None:
+                problems.append(
+                    f"form {rec.get('id')} source "
+                    f"{rec.get('source')!r} classifies into no census bucket"
+                )
+            else:
+                by_source[bucket] += 1
+        if dict(census.get("records_by_source") or {}) != dict(by_source):
+            problems.append(
+                f"census records_by_source={census.get('records_by_source')} "
+                f"!= live {dict(by_source)}"
+            )
+
+    census_items = set()
+    for entry in census.get("exclusions") or []:
+        item = str(entry.get("item") or "").strip()
+        if not item or not str(entry.get("ground") or "").strip():
+            problems.append("a census exclusion carries no item or no ground")
+        census_items.add(item)
+    file_items = set()
+    for path in sorted(forms_dir.glob("census-exclusions-*.json")):
+        for entry in json.loads(path.read_text(encoding="utf-8")):
+            item = str(entry.get("item") or "").strip()
+            if not item or not str(entry.get("ground") or "").strip():
+                problems.append(
+                    f"an exclusion in {path.name} carries no item or no ground"
+                )
+            file_items.add(item)
+    for item in sorted(file_items - census_items):
+        problems.append(
+            f"exclusion {item} stands in the per-class files "
+            "but not in census.json"
+        )
+    for item in sorted(census_items - file_items):
+        problems.append(
+            f"exclusion {item} stands in census.json "
+            "but not in the per-class files"
+        )
+    return problems
+
+
 # name, owning step, callable or None (None = registered, unbuilt)
 CHECKS = [
     ("apparatus-sections", 1, check_apparatus_sections),
@@ -666,6 +817,7 @@ CHECKS = [
     ("fixture-index-build", 2, check_fixture_index_build),
     ("index-build-verify", 4, check_index_build_verify),
     ("core-fixture-decisions", 5, check_core_fixture_decisions),
+    ("forms-census-parity", 3, check_forms_census_parity),
 ]
 
 
