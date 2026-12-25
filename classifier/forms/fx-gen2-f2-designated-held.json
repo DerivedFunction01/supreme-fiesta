@@ -10,7 +10,46 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "generator2 family F2 construction (fx)",
-  "content": "Designated held FX position: the DESIGNATED position kind, fas133+ only."
+  "content": "Designated held FX position: the DESIGNATED position kind, fas133+ only.",
+  "leaf": {
+   "legs": [
+    {
+     "token": "{fy}"
+    },
+    {
+     "token": "designated"
+    }
+   ],
+   "or_series": [
+    "foreign currency forward",
+    "foreign currency forwards",
+    "foreign exchange contract",
+    "foreign exchange contracts",
+    "currency swap",
+    "currency swaps"
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": [
+    {
+     "legs": [
+      {
+       "phrase": "not designated"
+      }
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "do not designate"
+      }
+     ],
+     "scope": "sentence"
+    }
+   ]
+  }
  },
  "tags": [
   {
@@ -29,7 +68,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F2 (census/generator2-coverage.md §3)",
+ "source": "generator2 family F2 (census/generator2-coverage.md §3); leaf binding from fork round-001-pre133-probe (reconciled tree 2861f89)",
  "price": {},
  "status": "loose",
  "caveats": [

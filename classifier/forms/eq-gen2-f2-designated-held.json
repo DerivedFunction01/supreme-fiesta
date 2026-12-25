@@ -10,7 +10,46 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "designated held position",
-  "content": "DESIGNATED position kind; fas133+ only, pre2001 register carries designation false and refuses there."
+  "content": "DESIGNATED position kind; fas133+ only, pre2001 register carries designation false and refuses there.",
+  "leaf": {
+   "legs": [
+    {
+     "token": "{fy}"
+    },
+    {
+     "token": "designated"
+    }
+   ],
+   "or_series": [
+    "equity swap",
+    "equity swaps",
+    "equity collar",
+    "equity option",
+    "equity options",
+    "equity forward"
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": [
+    {
+     "legs": [
+      {
+       "phrase": "not designated"
+      }
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "do not designate"
+      }
+     ],
+     "scope": "sentence"
+    }
+   ]
+  }
  },
  "tags": [
   {
@@ -25,7 +64,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F2 (census/generator2-coverage.md \u00a73)",
+ "source": "generator2 family F2 (census/generator2-coverage.md \u00a73); leaf binding from fork round-001-pre133-probe (reconciled tree 2861f89)",
  "price": {},
  "status": "loose",
  "caveats": [

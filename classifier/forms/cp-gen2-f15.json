@@ -11,7 +11,34 @@
   "state_claim": "ACTIVE_YE",
   "pattern": {
     "form": "embedded derivative, classed",
-    "content": "bifurcated feature records under cp.embedded and grounds a classed held position (CP 2 census cells)"
+    "content": "bifurcated feature records under cp.embedded and grounds a classed held position (CP 2 census cells)",
+    "leaf": {
+      "legs": [
+        {
+          "token": "embedded"
+        }
+      ],
+      "or_series": [
+        "commodity derivative",
+        "commodity price",
+        "natural gas",
+        "crude oil",
+        "fuel price"
+      ],
+      "sentence": {
+        "fy_window": 2
+      },
+      "negations": [
+        {
+          "legs": [
+            {
+              "phrase": "no embedded"
+            }
+          ],
+          "scope": "sentence"
+        }
+      ]
+    }
   },
   "tags": [
     {
@@ -26,7 +53,7 @@
   "dictionary": null,
   "slots": null,
   "specimens": [],
-  "source": "generator2 family F15 (census/generator2-coverage.md §3)",
+  "source": "generator2 family F15 (census/generator2-coverage.md §3); leaf binding from fork round-002-two-era-probe (reconciled tree 2861f89)",
   "price": {},
   "status": "loose",
   "caveats": [
