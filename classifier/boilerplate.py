@@ -49,6 +49,10 @@ BOILERPLATE_CLASSES: dict[str, tuple[tuple[str, ...], ...]] = {
         ("incentive", "plan"),
         ("equity", "incentive", "plan"),
         ("stock", "option", "plan"),
+        ("equity", "awards"),
+        ("espp",),
+        ("rsu",),
+        ("rsus",),
     ),
     "filing_furniture": (
         ("table", "of", "contents"),
@@ -95,6 +99,36 @@ BOILERPLATE_CLASSES: dict[str, tuple[tuple[str, ...], ...]] = {
     ),
     "debt_discount_amort": (
         ("of", "debt", "discount", "and"),
+    ),
+    "equity_offering_program": (
+        ("at", "the", "market", "equity", "program"),
+        ("at", "the", "market", "offering", "program"),
+        ("equity", "distribution", "agreement"),
+    ),
+    "off_balance_sheet_disclaimer": (
+        ("availability", "of", "off", "balance", "sheet"),
+        ("aware", "of", "the", "availability", "of", "off", "balance", "sheet"),
+    ),
+    "risk_factor_non_derivative_policy": (
+        ("do", "not", "engage", "in", "commodity", "futures", "trading"),
+        ("not", "to", "engage", "in", "commodity", "futures", "trading"),
+        ("never", "engaged", "in", "commodity", "futures", "trading"),
+    ),
+    "cash_flow_statement_line": (
+        ("consolidated", "statements", "of", "cash", "flows"),
+        ("cash", "flows", "from", "operating", "activities"),
+        ("operating", "activities", "changes", "in"),
+    ),
+    "earnings_per_share_note": (
+        ("diluted", "earnings", "per", "share"),
+        ("weighted", "average", "shares", "outstanding"),
+        ("treasury", "stock", "method"),
+        ("anti", "dilutive", "securities"),
+    ),
+    "litigation_reference": (
+        ("the", "complaint", "relates", "to"),
+        ("in", "the", "litigation"),
+        ("class", "action", "lawsuit"),
     ),
 }
 

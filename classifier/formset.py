@@ -47,6 +47,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from classifier.boilerplate import BOILERPLATE_CLASSES
+from classifier.temporal import TEMPORAL_EXCLUSION_MODES
 from classifier.index_builder import tokenize_alnum
 from classifier.leaves import (
     ENear,
@@ -107,6 +108,7 @@ class BoundPattern:
     negations: tuple[NegationBinding, ...] = ()
     sections: tuple[str, ...] | None = None
     exclude_boilerplate: tuple[str, ...] = ()
+    exclude_temporal: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -219,6 +221,11 @@ def _bind_pattern(pattern: object) -> tuple[BoundPattern | None, str]:
     unknown_bp = [label for label in bound_bp if label not in BOILERPLATE_CLASSES]
     if unknown_bp:
         raise ValueError(f"unknown boilerplate class(es): {unknown_bp!r}")
+    raw_tp = leaf.get("exclude_temporal") or ()
+    bound_tp = tuple(str(mode) for mode in raw_tp)
+    unknown_tp = [mode for mode in bound_tp if mode not in TEMPORAL_EXCLUSION_MODES]
+    if unknown_tp:
+        raise ValueError(f"unknown temporal exclusion mode(s): {unknown_tp!r}")
     sentence = leaf.get("sentence")
     if sentence is not None:
         fy_window = sentence.get("fy_window") if isinstance(sentence, dict) else None
@@ -233,6 +240,7 @@ def _bind_pattern(pattern: object) -> tuple[BoundPattern | None, str]:
             negations=negations,
             sections=bound_sections,
             exclude_boilerplate=bound_bp,
+            exclude_temporal=bound_tp,
         ), "bound"
     return BoundPattern(
         query=_query(leaf),
@@ -240,6 +248,7 @@ def _bind_pattern(pattern: object) -> tuple[BoundPattern | None, str]:
         negations=negations,
         sections=bound_sections,
         exclude_boilerplate=bound_bp,
+        exclude_temporal=bound_tp,
     ), "bound"
 
 
@@ -305,6 +314,8 @@ def _binding_form(binding: BoundPattern | None) -> dict | None:
     }
     if binding.exclude_boilerplate:
         form["exclude_boilerplate"] = [str(label) for label in binding.exclude_boilerplate]
+    if binding.exclude_temporal:
+        form["exclude_temporal"] = [str(mode) for mode in binding.exclude_temporal]
     if binding.sentence_query is not None:
         sentence = binding.sentence_query
         form["sentence_query"] = {

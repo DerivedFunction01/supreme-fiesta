@@ -85,3 +85,55 @@ def classify_temporal_span(tokens: Sequence[str], fiscal_year: int | None = None
         "point_in_time": _find_phrase_hits(tokens, POINT_IN_TIME_CUES),
         "fy_relative": _classify_fy_relative(tokens, fiscal_year) if fiscal_year is not None else [],
     }
+
+
+TEMPORAL_EXCLUSION_MODES: frozenset[str] = frozenset({
+    "duration",
+    "maturity",
+    "duration_without_pit",
+    "maturity_without_pit",
+})
+
+
+def temporal_sentence_indices(
+    index_record: dict,
+    modes: Sequence[str],
+) -> set[int]:
+    """Return sentence ordinals excluded by any temporal mode in `modes`.
+
+    Uses postings-driven phrase lookup (same sentence index mapping as
+    `classifier.boilerplate`) so contract durations and forward-looking
+    maturity disclosures without reporting-period point-in-time cues can
+    be excluded cleanly without literal sentence negations.
+    """
+    from classifier.boilerplate import _phrase_positions, _sentence_index_for_pos
+
+    postings = index_record.get("postings") or {}
+    sentence_ends = index_record.get("sentence_ends") or []
+    if not postings or not sentence_ends or not modes:
+        return set()
+
+    def _sent_set(phrases: tuple[tuple[str, ...], ...]) -> set[int]:
+        out: set[int] = set()
+        for phrase in phrases:
+            for pos in _phrase_positions(postings, phrase):
+                s_idx = _sentence_index_for_pos(sentence_ends, pos)
+                if 0 <= s_idx < len(sentence_ends):
+                    out.add(s_idx)
+        return out
+
+    wanted = set(modes)
+    dur_s = _sent_set(DURATION_PHRASES) if (wanted & {"duration", "duration_without_pit"}) else set()
+    mat_s = _sent_set(MATURITY_CUES) if (wanted & {"maturity", "maturity_without_pit"}) else set()
+    pit_s = _sent_set(POINT_IN_TIME_CUES) if (wanted & {"duration_without_pit", "maturity_without_pit"}) else set()
+
+    excluded: set[int] = set()
+    if "duration" in wanted:
+        excluded |= dur_s
+    if "maturity" in wanted:
+        excluded |= mat_s
+    if "duration_without_pit" in wanted:
+        excluded |= dur_s - pit_s
+    if "maturity_without_pit" in wanted:
+        excluded |= mat_s - pit_s
+    return excluded

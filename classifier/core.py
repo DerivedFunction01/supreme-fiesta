@@ -51,6 +51,7 @@ from bisect import bisect_right
 from dataclasses import dataclass
 
 from classifier.boilerplate import boilerplate_sentence_indices
+from classifier.temporal import temporal_sentence_indices
 from classifier.formset import CELLS, CLASSES, FormSet, LexiconEntry
 from classifier.leaves import EToken, LeafEvaluator
 
@@ -343,6 +344,14 @@ def _evaluate_form(filing: _Filing, form) -> list[Match]:
         if bp_excluded:
             anchors = [
                 p for p in anchors if filing.sentence_index(p) not in bp_excluded
+            ]
+    if binding.exclude_temporal:
+        tp_excluded = temporal_sentence_indices(
+            filing.record, modes=binding.exclude_temporal
+        )
+        if tp_excluded:
+            anchors = [
+                p for p in anchors if filing.sentence_index(p) not in tp_excluded
             ]
     for negation in binding.negations:
         if not evaluator.eval_query(negation.query):

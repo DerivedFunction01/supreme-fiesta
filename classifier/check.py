@@ -1760,9 +1760,9 @@ def check_form_feature_usage() -> list[str]:
             rec_dump = json.dumps(rec)
             if "DEDESIGNATED" in rec_dump:
                 dedesignated_json += 1
-            if "boilerplate_class" in rec_dump or "BOILERPLATE_CLASSES" in rec_dump:
+            if "exclude_boilerplate" in rec_dump or "boilerplate_class" in rec_dump or "BOILERPLATE_CLASSES" in rec_dump:
                 boilerplate_json += 1
-            if "temporal_role" in rec_dump or "classify_temporal_span" in rec_dump:
+            if "exclude_temporal" in rec_dump or "temporal_role" in rec_dump or "classify_temporal_span" in rec_dump:
                 temporal_json += 1
             pat = rec.get("pattern") or {}
             leaf = pat.get("leaf") if isinstance(pat, dict) else None

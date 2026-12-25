@@ -1,9 +1,10 @@
 """Primary transactional state store (SQLite WAL mode) for Fiesta (SCHEMA.md §13).
 
 Uses SQLite in WAL mode (var/state/state.db) as the primary transactional store
-for concurrent live orchestration state and round ledger writes, with
-deterministic JSONL export/import round-trip parity for git-tracked snapshots
-(classifier/rounds/ledger.jsonl) and optional snapshot rotation.
+with DB-controlled monotonic integer IDs and UNIQUE constraints on round_id,
+frame.run_id, and disposition payload_sha256. The git-tracked JSONL ledger
+(classifier/rounds/ledger.jsonl) is strictly a deterministic export artifact
+generated from SQLite via ``--export-jsonl`` / ``export_snapshot()``.
 """
 
 from __future__ import annotations
@@ -88,10 +89,23 @@ CREATE TABLE IF NOT EXISTS slice_metrics (
 );
 
 CREATE TABLE IF NOT EXISTS rounds_index (
-    round_id TEXT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    round_id TEXT NOT NULL UNIQUE,
+    run_id TEXT UNIQUE,
     sort_order INTEGER NOT NULL DEFAULT 0,
     entry_json TEXT NOT NULL,
     updated_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+
+CREATE TABLE IF NOT EXISTS round_dispositions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    round_pk INTEGER NOT NULL,
+    round_id TEXT NOT NULL,
+    disp_index INTEGER NOT NULL,
+    payload_sha256 TEXT UNIQUE,
+    disposition_json TEXT NOT NULL,
+    UNIQUE(round_pk, disp_index),
+    FOREIGN KEY (round_pk) REFERENCES rounds_index(id) ON DELETE CASCADE
 );
 
 CREATE INDEX IF NOT EXISTS idx_heartbeats_job_id ON heartbeats(job_id);
@@ -100,6 +114,9 @@ CREATE INDEX IF NOT EXISTS idx_proposals_status ON proposals(proposal_id, status
 CREATE INDEX IF NOT EXISTS idx_slice_metrics_round ON slice_metrics(round_id);
 CREATE INDEX IF NOT EXISTS idx_slice_metrics_slice ON slice_metrics(slice_tag, class_id, era_branch);
 CREATE INDEX IF NOT EXISTS idx_rounds_index_round_id ON rounds_index(round_id);
+CREATE INDEX IF NOT EXISTS idx_rounds_index_run_id ON rounds_index(run_id);
+CREATE INDEX IF NOT EXISTS idx_round_dispositions_round_pk ON round_dispositions(round_pk);
+CREATE INDEX IF NOT EXISTS idx_round_dispositions_payload_sha ON round_dispositions(payload_sha256);
 """
 
 _KNOWN_TABLES = (
@@ -110,7 +127,160 @@ _KNOWN_TABLES = (
     "trie_batch_leaves",
     "slice_metrics",
     "rounds_index",
+    "round_dispositions",
 )
+
+
+def _extract_run_id(entry: Dict[str, Any]) -> Optional[str]:
+    frame = entry.get("frame")
+    if isinstance(frame, dict):
+        val = frame.get("run_id")
+        if val is not None and str(val).strip() != "":
+            return str(val)
+    return None
+
+
+def _extract_dispositions(entry: Dict[str, Any]) -> List[Tuple[int, Optional[str], str]]:
+    disps = entry.get("dispositions") or []
+    out: List[Tuple[int, Optional[str], str]] = []
+    for idx, disp in enumerate(disps):
+        sha: Optional[str] = None
+        if isinstance(disp, dict):
+            raw_sha = disp.get("payload_sha256")
+            if raw_sha is not None and str(raw_sha).strip() != "":
+                sha = str(raw_sha)
+        disp_json = json.dumps(disp, sort_keys=True, separators=(",", ":"))
+        out.append((idx, sha, disp_json))
+    return out
+
+
+def canonical_disposition_sha256(disp: Dict[str, Any]) -> str:
+    """Compute a deterministic SHA-256 over a disposition dict excluding hash fields."""
+    filtered = {
+        k: v
+        for k, v in disp.items()
+        if k not in ("payload_sha256", "source_payload_sha256")
+    }
+    raw = json.dumps(filtered, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def verify_ledger_export(
+    ledger_path: Path | str = DEFAULT_LEDGER_PATH,
+    db_path: Optional[Path | str] = None,
+) -> List[str]:
+    """Validate that a JSONL ledger export has unique IDs/hashes and canonical format.
+
+    When ``db_path`` points to an existing SQLite store with rows in ``rounds_index``,
+    also verifies exact deterministic export parity against the database.
+    """
+    problems: List[str] = []
+    path = Path(ledger_path)
+    if not path.is_file():
+        return [f"missing ledger export: {path}"]
+
+    raw_bytes = path.read_bytes()
+    raw_lines = raw_bytes.decode("utf-8").splitlines()
+    seen_round_ids: Dict[str, int] = {}
+    seen_run_ids: Dict[str, int] = {}
+    seen_payload_shas: Dict[str, Tuple[int, str]] = {}
+
+    row_num = 0
+    for line in raw_lines:
+        stripped = line.strip()
+        if not stripped:
+            continue
+        row_num += 1
+        try:
+            entry = json.loads(stripped)
+        except json.JSONDecodeError as exc:
+            problems.append(f"row {row_num}: invalid JSON ({exc})")
+            continue
+
+        canonical = json.dumps(entry, sort_keys=True, separators=(",", ":"))
+        if stripped != canonical:
+            problems.append(
+                f"row {row_num} ({entry.get('round_id')}): non-canonical JSONL line; "
+                "re-export via state_store.py --export-jsonl"
+            )
+
+        round_id = entry.get("round_id")
+        if round_id is None or str(round_id).strip() == "":
+            problems.append(f"row {row_num}: missing round_id")
+        else:
+            rid = str(round_id)
+            if rid in seen_round_ids:
+                problems.append(
+                    f"duplicate round_id {rid!r} at rows {seen_round_ids[rid]} and {row_num}"
+                )
+            else:
+                seen_round_ids[rid] = row_num
+
+        run_id = _extract_run_id(entry)
+        if run_id is not None:
+            if run_id in seen_run_ids:
+                problems.append(
+                    f"duplicate frame.run_id {run_id!r} at rows "
+                    f"{seen_run_ids[run_id]} and {row_num}"
+                )
+            else:
+                seen_run_ids[run_id] = row_num
+
+        for disp_idx, sha, _ in _extract_dispositions(entry):
+            if sha is not None:
+                if sha in seen_payload_shas:
+                    prev_row, prev_rid = seen_payload_shas[sha]
+                    problems.append(
+                        f"duplicate disposition payload_sha256 {sha!r} at "
+                        f"row {prev_row} ({prev_rid}) and row {row_num} "
+                        f"({round_id}, disp {disp_idx})"
+                    )
+                else:
+                    seen_payload_shas[sha] = (row_num, str(round_id))
+
+    if db_path is not None:
+        dbp = Path(db_path)
+        if dbp.is_file():
+            ro_conn = connect_readonly(dbp)
+            try:
+                tables = {
+                    str(r[0])
+                    for r in ro_conn.execute(
+                        "SELECT name FROM sqlite_master WHERE type='table'"
+                    ).fetchall()
+                }
+                if "rounds_index" in tables:
+                    cols = {
+                        str(r[1])
+                        for r in ro_conn.execute(
+                            "PRAGMA table_info(rounds_index)"
+                        ).fetchall()
+                    }
+                    order_col = "id" if "id" in cols else "sort_order"
+                    db_rows = ro_conn.execute(
+                        f"SELECT entry_json FROM rounds_index ORDER BY {order_col} ASC, round_id ASC"
+                    ).fetchall()
+                    if db_rows:
+                        expected_lines = [
+                            json.dumps(
+                                json.loads(r[0]), sort_keys=True, separators=(",", ":")
+                            )
+                            for r in db_rows
+                        ]
+                        expected_bytes = ("\n".join(expected_lines) + "\n").encode(
+                            "utf-8"
+                        )
+                        if raw_bytes != expected_bytes:
+                            got_sha = hashlib.sha256(raw_bytes).hexdigest()[:12]
+                            exp_sha = hashlib.sha256(expected_bytes).hexdigest()[:12]
+                            problems.append(
+                                f"ledger export drift from {dbp}: "
+                                f"file_sha={got_sha} != db_export_sha={exp_sha}"
+                            )
+            finally:
+                ro_conn.close()
+
+    return problems
 
 
 def connect(db_path: Path | str = DEFAULT_DB_PATH) -> sqlite3.Connection:
@@ -142,8 +312,79 @@ class StateStore:
         self.conn = connect(self.db_path)
         self.init_schema()
 
+    def _migrate_legacy_rounds_index(self) -> None:
+        tables = {
+            str(r[0])
+            for r in self.conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'"
+            ).fetchall()
+        }
+        if "rounds_index" not in tables:
+            return
+        cols = {
+            str(r[1])
+            for r in self.conn.execute("PRAGMA table_info(rounds_index)").fetchall()
+        }
+        if "id" in cols and "run_id" in cols:
+            return
+        rows = self.conn.execute(
+            "SELECT round_id, sort_order, entry_json, updated_at "
+            "FROM rounds_index ORDER BY sort_order ASC, round_id ASC"
+        ).fetchall()
+        self.conn.execute("DROP TABLE IF EXISTS round_dispositions")
+        self.conn.execute("ALTER TABLE rounds_index RENAME TO rounds_index_legacy")
+        self.conn.execute(
+            """
+            CREATE TABLE rounds_index (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                round_id TEXT NOT NULL UNIQUE,
+                run_id TEXT UNIQUE,
+                sort_order INTEGER NOT NULL DEFAULT 0,
+                entry_json TEXT NOT NULL,
+                updated_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+            )
+            """
+        )
+        self.conn.execute(
+            """
+            CREATE TABLE round_dispositions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                round_pk INTEGER NOT NULL,
+                round_id TEXT NOT NULL,
+                disp_index INTEGER NOT NULL,
+                payload_sha256 TEXT UNIQUE,
+                disposition_json TEXT NOT NULL,
+                UNIQUE(round_pk, disp_index),
+                FOREIGN KEY (round_pk) REFERENCES rounds_index(id) ON DELETE CASCADE
+            )
+            """
+        )
+        for r in rows:
+            entry = json.loads(r["entry_json"])
+            run_id = _extract_run_id(entry)
+            canonical = json.dumps(entry, sort_keys=True, separators=(",", ":"))
+            cur = self.conn.execute(
+                """
+                INSERT INTO rounds_index (round_id, run_id, sort_order, entry_json, updated_at)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (str(r["round_id"]), run_id, int(r["sort_order"]), canonical, r["updated_at"]),
+            )
+            round_pk = int(cur.lastrowid)
+            for disp_idx, sha, disp_json in _extract_dispositions(entry):
+                self.conn.execute(
+                    """
+                    INSERT INTO round_dispositions
+                        (round_pk, round_id, disp_index, payload_sha256, disposition_json)
+                    VALUES (?, ?, ?, ?, ?)
+                    """,
+                    (round_pk, str(r["round_id"]), disp_idx, sha, disp_json),
+                )
+        self.conn.execute("DROP TABLE rounds_index_legacy")
+
     def init_schema(self) -> None:
         with self.conn:
+            self._migrate_legacy_rounds_index()
             self.conn.executescript(SCHEMA_SQL)
 
     def close(self) -> None:
@@ -157,38 +398,97 @@ class StateStore:
 
     # -- Writes --
 
-    def upsert_round(self, entry: Dict[str, Any], sort_order: Optional[int] = None) -> str:
-        round_id = str(entry["round_id"])
-        canonical = json.dumps(entry, sort_keys=True, separators=(",", ":"))
-        with self.conn:
-            if sort_order is None:
-                row = self.conn.execute(
-                    "SELECT sort_order FROM rounds_index WHERE round_id = ?",
-                    (round_id,),
-                ).fetchone()
-                if row is not None:
-                    sort_order = int(row["sort_order"])
-                else:
-                    mx = self.conn.execute(
-                        "SELECT COALESCE(MAX(sort_order), -1) + 1 AS next_ord FROM rounds_index"
-                    ).fetchone()
-                    sort_order = int(mx["next_ord"])
+    def _replace_dispositions(
+        self, round_pk: int, round_id: str, entry: Dict[str, Any]
+    ) -> None:
+        self.conn.execute(
+            "DELETE FROM round_dispositions WHERE round_pk = ?",
+            (round_pk,),
+        )
+        for disp_idx, sha, disp_json in _extract_dispositions(entry):
             self.conn.execute(
                 """
-                INSERT INTO rounds_index (round_id, sort_order, entry_json, updated_at)
-                VALUES (?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
-                ON CONFLICT(round_id) DO UPDATE SET
-                    sort_order = excluded.sort_order,
-                    entry_json = excluded.entry_json,
-                    updated_at = excluded.updated_at
+                INSERT INTO round_dispositions
+                    (round_pk, round_id, disp_index, payload_sha256, disposition_json)
+                VALUES (?, ?, ?, ?, ?)
                 """,
-                (round_id, sort_order, canonical),
+                (round_pk, round_id, disp_idx, sha, disp_json),
             )
-        return round_id
 
-    def insert_round(self, entry: Dict[str, Any], sort_order: Optional[int] = None) -> str:
-        """Primary transactional write entry for a round record."""
-        return self.upsert_round(entry, sort_order=sort_order)
+    def insert_round(self, entry: Dict[str, Any], sort_order: Optional[int] = None) -> int:
+        """Strictly insert a new round row, letting SQLite assign its monotonic id.
+
+        Raises sqlite3.IntegrityError on duplicate round_id, duplicate frame.run_id,
+        or duplicate disposition payload_sha256.
+        """
+        round_id = str(entry["round_id"])
+        run_id = _extract_run_id(entry)
+        canonical = json.dumps(entry, sort_keys=True, separators=(",", ":"))
+        with self.conn:
+            ord_val = int(sort_order) if sort_order is not None else 0
+            cur = self.conn.execute(
+                """
+                INSERT INTO rounds_index (round_id, run_id, sort_order, entry_json, updated_at)
+                VALUES (?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+                """,
+                (round_id, run_id, ord_val, canonical),
+            )
+            round_pk = int(cur.lastrowid)
+            if sort_order is None:
+                self.conn.execute(
+                    "UPDATE rounds_index SET sort_order = ? WHERE id = ?",
+                    (round_pk, round_pk),
+                )
+            for disp_idx, sha, disp_json in _extract_dispositions(entry):
+                self.conn.execute(
+                    """
+                    INSERT INTO round_dispositions
+                        (round_pk, round_id, disp_index, payload_sha256, disposition_json)
+                    VALUES (?, ?, ?, ?, ?)
+                    """,
+                    (round_pk, round_id, disp_idx, sha, disp_json),
+                )
+            return round_pk
+
+    def upsert_round(self, entry: Dict[str, Any], sort_order: Optional[int] = None) -> str:
+        """Insert a new round or update an existing round_id while enforcing UNIQUE constraints."""
+        round_id = str(entry["round_id"])
+        run_id = _extract_run_id(entry)
+        canonical = json.dumps(entry, sort_keys=True, separators=(",", ":"))
+        with self.conn:
+            row = self.conn.execute(
+                "SELECT id, sort_order FROM rounds_index WHERE round_id = ?",
+                (round_id,),
+            ).fetchone()
+            if row is None:
+                ord_val = int(sort_order) if sort_order is not None else 0
+                cur = self.conn.execute(
+                    """
+                    INSERT INTO rounds_index (round_id, run_id, sort_order, entry_json, updated_at)
+                    VALUES (?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+                    """,
+                    (round_id, run_id, ord_val, canonical),
+                )
+                round_pk = int(cur.lastrowid)
+                if sort_order is None:
+                    self.conn.execute(
+                        "UPDATE rounds_index SET sort_order = ? WHERE id = ?",
+                        (round_pk, round_pk),
+                    )
+            else:
+                round_pk = int(row["id"])
+                ord_val = int(sort_order) if sort_order is not None else int(row["sort_order"])
+                self.conn.execute(
+                    """
+                    UPDATE rounds_index
+                    SET run_id = ?, sort_order = ?, entry_json = ?,
+                        updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+                    WHERE id = ?
+                    """,
+                    (run_id, ord_val, canonical, round_pk),
+                )
+            self._replace_dispositions(round_pk, round_id, entry)
+        return round_id
 
     def upsert_job(
         self,
@@ -329,9 +629,28 @@ class StateStore:
 
     def get_rounds(self) -> List[Dict[str, Any]]:
         rows = self.conn.execute(
-            "SELECT entry_json FROM rounds_index ORDER BY sort_order ASC, round_id ASC"
+            "SELECT entry_json FROM rounds_index ORDER BY id ASC"
         ).fetchall()
         return [json.loads(r["entry_json"]) for r in rows]
+
+    def get_round_rows(self) -> List[Dict[str, Any]]:
+        rows = self.conn.execute(
+            "SELECT id, round_id, run_id, sort_order, entry_json, updated_at "
+            "FROM rounds_index ORDER BY id ASC"
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def get_dispositions(self, round_id: Optional[str] = None) -> List[Dict[str, Any]]:
+        if round_id is not None:
+            rows = self.conn.execute(
+                "SELECT * FROM round_dispositions WHERE round_id = ? ORDER BY id ASC",
+                (round_id,),
+            ).fetchall()
+        else:
+            rows = self.conn.execute(
+                "SELECT * FROM round_dispositions ORDER BY id ASC"
+            ).fetchall()
+        return [dict(r) for r in rows]
 
     def query_rounds(
         self,
@@ -349,7 +668,7 @@ class StateStore:
             lim = " LIMIT ?"
             params.append(int(limit))
         rows = self.conn.execute(
-            f"SELECT entry_json FROM rounds_index {where} ORDER BY sort_order ASC, round_id ASC{lim}",
+            f"SELECT entry_json FROM rounds_index {where} ORDER BY id ASC{lim}",
             params,
         ).fetchall()
         return [json.loads(r["entry_json"]) for r in rows]
@@ -420,7 +739,7 @@ class StateStore:
             rows = self.conn.execute("SELECT * FROM proposals ORDER BY proposal_id ASC").fetchall()
         return [dict(r) for r in rows]
 
-    # -- Import / export snapshot parity with JSONL ledger --
+    # -- Import / deterministic export (ledger.jsonl is export-only) --
 
     def import_jsonl(
         self,
@@ -431,42 +750,60 @@ class StateStore:
         imported = 0
         with self.conn:
             if replace:
+                self.conn.execute("DELETE FROM round_dispositions")
                 self.conn.execute("DELETE FROM rounds_index")
-            for idx, raw in enumerate(path.read_text(encoding="utf-8").splitlines()):
+                self.conn.execute("DELETE FROM sqlite_sequence WHERE name IN ('rounds_index', 'round_dispositions')")
+            for raw in path.read_text(encoding="utf-8").splitlines():
                 line = raw.strip()
                 if not line:
                     continue
                 entry = json.loads(line)
                 round_id = str(entry["round_id"])
+                run_id = _extract_run_id(entry)
                 canonical = json.dumps(entry, sort_keys=True, separators=(",", ":"))
                 if replace:
+                    cur = self.conn.execute(
+                        """
+                        INSERT INTO rounds_index (round_id, run_id, sort_order, entry_json)
+                        VALUES (?, ?, 0, ?)
+                        """,
+                        (round_id, run_id, canonical),
+                    )
+                    round_pk = int(cur.lastrowid)
                     self.conn.execute(
-                        "INSERT INTO rounds_index (round_id, sort_order, entry_json) VALUES (?, ?, ?)",
-                        (round_id, idx, canonical),
+                        "UPDATE rounds_index SET sort_order = ? WHERE id = ?",
+                        (round_pk, round_pk),
                     )
                 else:
                     row = self.conn.execute(
-                        "SELECT sort_order FROM rounds_index WHERE round_id = ?",
+                        "SELECT id FROM rounds_index WHERE round_id = ?",
                         (round_id,),
                     ).fetchone()
-                    if row is not None:
-                        sort_order = int(row["sort_order"])
+                    if row is None:
+                        cur = self.conn.execute(
+                            """
+                            INSERT INTO rounds_index (round_id, run_id, sort_order, entry_json, updated_at)
+                            VALUES (?, ?, 0, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+                            """,
+                            (round_id, run_id, canonical),
+                        )
+                        round_pk = int(cur.lastrowid)
+                        self.conn.execute(
+                            "UPDATE rounds_index SET sort_order = ? WHERE id = ?",
+                            (round_pk, round_pk),
+                        )
                     else:
-                        mx = self.conn.execute(
-                            "SELECT COALESCE(MAX(sort_order), -1) + 1 AS next_ord FROM rounds_index"
-                        ).fetchone()
-                        sort_order = int(mx["next_ord"])
-                    self.conn.execute(
-                        """
-                        INSERT INTO rounds_index (round_id, sort_order, entry_json, updated_at)
-                        VALUES (?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
-                        ON CONFLICT(round_id) DO UPDATE SET
-                            sort_order = excluded.sort_order,
-                            entry_json = excluded.entry_json,
-                            updated_at = excluded.updated_at
-                        """,
-                        (round_id, sort_order, canonical),
-                    )
+                        round_pk = int(row["id"])
+                        self.conn.execute(
+                            """
+                            UPDATE rounds_index
+                            SET run_id = ?, entry_json = ?,
+                                updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+                            WHERE id = ?
+                            """,
+                            (run_id, canonical, round_pk),
+                        )
+                self._replace_dispositions(round_pk, round_id, entry)
                 imported += 1
         total = int(self.conn.execute("SELECT COUNT(*) FROM rounds_index").fetchone()[0])
         return {"imported_rounds": imported, "total_rounds": total, "replaced": bool(replace)}
@@ -480,6 +817,7 @@ class StateStore:
         out_path: Path | str = DEFAULT_LEDGER_PATH,
         rotate_max_rows: Optional[int] = None,
     ) -> Dict[str, Any]:
+        """Deterministically export rounds ordered by DB-assigned monotonic id."""
         entries = self.get_rounds()
         path = Path(out_path)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -532,6 +870,12 @@ def _main(argv: Optional[Iterable[str]] = None) -> int:
         help="Export rounds_index to deterministic sorted JSONL with SHA-256 summary",
     )
     parser.add_argument(
+        "--verify-export",
+        nargs="?",
+        const=str(DEFAULT_LEDGER_PATH),
+        help="Verify uniqueness, canonical format, and optional DB parity of a JSONL export",
+    )
+    parser.add_argument(
         "--rotate-max-rows",
         type=int,
         default=DEFAULT_ROTATE_MAX_ROWS,
@@ -562,6 +906,11 @@ def _main(argv: Optional[Iterable[str]] = None) -> int:
     )
     args = parser.parse_args(list(argv) if argv is not None else None)
 
+    if args.verify_export is not None:
+        problems = verify_ledger_export(args.verify_export, db_path=args.db)
+        print(json.dumps({"ok": not problems, "problems": problems}, indent=2))
+        return 1 if problems else 0
+
     with StateStore(args.db) as store:
         if args.status:
             print(json.dumps(store.status(rotate_max_rows=args.rotate_max_rows), indent=2))
@@ -577,8 +926,8 @@ def _main(argv: Optional[Iterable[str]] = None) -> int:
             return 0
         if args.insert_round_json is not None:
             entry = json.loads(Path(args.insert_round_json).read_text(encoding="utf-8"))
-            rid = store.insert_round(entry)
-            out: Dict[str, Any] = {"upserted_round": rid}
+            round_pk = store.insert_round(entry)
+            out: Dict[str, Any] = {"inserted_id": round_pk, "round_id": str(entry["round_id"])}
             if args.also_export is not None:
                 out["export"] = store.export_snapshot(
                     args.also_export, rotate_max_rows=args.rotate_max_rows
