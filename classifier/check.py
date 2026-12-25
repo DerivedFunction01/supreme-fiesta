@@ -252,13 +252,319 @@ def check_fixture_index_build() -> list[str]:
     return problems
 
 
+def check_index_build_verify() -> list[str]:
+    """Step 4: the per-filing index build verifies over a fixture
+    document set — a document set in, an index out in the schema's
+    form (identity, builder version, documents, postings, sentence
+    ends, section spans), retrievable by its content address, and
+    never read across builder versions."""
+    problems = []
+    root = str(HOME.parent)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    import json
+    import tempfile
+
+    from classifier.index_builder import (
+        BUILDER_VERSION,
+        build_filing_index,
+        dump_index,
+        index_address,
+        load_index,
+        tokenize_alnum,
+    )
+
+    docs = [
+        {"role": "primary", "name": "v-primary.txt", "text": FIXTURE_B_PRIMARY},
+        {"role": "ex13", "name": "v-ex13.txt", "text": FIXTURE_A_EX13},
+    ]
+    rec = build_filing_index("1000003_2019", "000100000319000003", docs)
+    total = sum(len(tokenize_alnum(d["text"])) for d in docs)
+    if rec["builder_version"] != BUILDER_VERSION:
+        problems.append("the built index does not carry its builder version")
+    if [d["name"] for d in rec["documents"]] != [d["name"] for d in docs]:
+        problems.append("the built index does not record its document set")
+    if sum(len(p) for p in rec["postings"].values()) != total:
+        problems.append("the built index's postings do not cover its stream")
+    if not rec["sentence_ends"] or rec["sentence_ends"][-1] != total:
+        problems.append("the built index's sentence ends do not close its stream")
+    spans = rec["section_spans"]
+    if not spans or spans[0]["start"] != 0 or spans[-1]["end"] != total:
+        problems.append("the built index's section spans do not partition its stream")
+    if any(not s["section_key"] for s in spans):
+        problems.append("a section span carries no section key")
+    with tempfile.TemporaryDirectory() as tmp:
+        dumped = Path(tmp) / "v.json"
+        dump_index(rec, dumped)
+        if index_address(load_index(dumped)) != index_address(rec):
+            problems.append("the built index is not retrievable by its address")
+        payload = json.loads(dumped.read_text(encoding="utf-8"))
+        payload["builder_version"] = "index-builder/foreign"
+        dumped.write_text(json.dumps(payload), encoding="utf-8")
+        try:
+            load_index(dumped)
+            problems.append("an index built by another version is read across")
+        except ValueError:
+            pass
+    return problems
+
+
+_FIXTURE_ERAS = ["pre133", "fas133", "fas161", "offsetting", "asu2017"]
+
+
+def _fixture_form(fid, cls, claim, leaf, tags, price=None, status="loose"):
+    return {
+        "id": fid,
+        "class": cls,
+        "era_branches": list(_FIXTURE_ERAS),
+        "state_claim": claim,
+        "pattern": {"form": "leaf", "leaf": leaf},
+        "tags": [{"kind": k, "value": v} for k, v in tags],
+        "dictionary": None,
+        "slots": None,
+        "specimens": [],
+        "source": "the core check's fixture forms",
+        "price": price or {},
+        "status": status,
+    }
+
+
+FIXTURE_FORMS = [
+    _fixture_form(
+        "fixture-ir-use-swaps",
+        "ir",
+        "ACTIVE_YE",
+        {
+            "legs": [{"phrase": "interest rate swap"}, {"token": "hedge"}],
+            "sentence": {},
+        },
+        [
+            ("carriage", "ir"),
+            ("state", "ACTIVE_YE"),
+            ("instrument", "interest rate swap"),
+        ],
+    ),
+    _fixture_form(
+        "fixture-fx-nonuse-forwards",
+        "fx",
+        "EXPLICIT_NONE",
+        {
+            "legs": [{"phrase": "foreign currency forwards"}, {"token": "not"}],
+            "sentence": {},
+        },
+        [
+            ("carriage", "fx"),
+            ("state", "EXPLICIT_NONE"),
+            ("negation", "sentence"),
+        ],
+        price={"asu2017": {"run": "fixture-price", "dev_precision": 1.0}},
+        status="adopted",
+    ),
+    _fixture_form(
+        "fixture-gen-general-statement",
+        "gen",
+        "EXPLICIT_NONE",
+        {
+            "legs": [{"token": "not"}, {"phrase": "derivative instruments"}],
+            "sentence": {},
+        },
+        [
+            ("carriage", "gen"),
+            ("state", "EXPLICIT_NONE"),
+            ("negation", "sentence"),
+        ],
+    ),
+]
+
+FIXTURE_F1_PRIMARY = (
+    "Meridian Fictional Holdings is a fictional registrant with no "
+    "operating history. The company enters into interest rate swap "
+    "agreements to hedge its exposure to variable rate debt. Interest "
+    "rate swap agreements had a notional amount of 500 million at "
+    "December 31 2021. The company does not use foreign currency "
+    "forwards."
+)
+FIXTURE_F2_PRIMARY = (
+    "In this report, the Swaps means the interest rate swap agreements "
+    "listed in the notes. The company does not use derivative "
+    "instruments. The company maintains operating accounts at regional "
+    "banks."
+)
+FIXTURE_F3_PRIMARY = (
+    "The treasury policy permits the use of commodity futures from "
+    "time to time in managing fuel price exposure. The table reports "
+    "no positions for the period."
+)
+
+
+def check_core_fixture_decisions() -> list[str]:
+    """Step 5: the classifier core over fictional fixture filings
+    of known content — a use statement deciding ACTIVE_YE with its
+    span, an affirmative non-use statement deciding EXPLICIT_NONE
+    on a priced form, silence over a class deciding NON_MENTION
+    index-certified, a mention without a state claim standing
+    UNSPLIT_MENTION, a defined-term mention not carried as a bare
+    term — with control agreement priced over the fixture control
+    set, and the standing form set compiling beside the fixtures."""
+    problems = []
+    root = str(HOME.parent)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    import json
+    import tempfile
+
+    from classifier.core import classify_filing, price_controls
+    from classifier.formset import load_form_set
+    from classifier.index_builder import build_filing_index
+
+    run_id = "fixture-core-check"
+    with tempfile.TemporaryDirectory() as tmp:
+        forms_dir = Path(tmp) / "forms"
+        forms_dir.mkdir()
+        for form in FIXTURE_FORMS:
+            (forms_dir / f"{form['id']}.json").write_text(
+                json.dumps(form), encoding="utf-8"
+            )
+        form_set = load_form_set(forms_dir)
+
+        def decide(key, accession, text):
+            rec = build_filing_index(
+                key, accession, [{"role": "primary", "name": "p.txt", "text": text}]
+            )
+            return {
+                d["class"]: d for d in classify_filing(rec, form_set, run_id)
+            }
+
+        f1 = decide("1000010_2021", "000100001021000010", FIXTURE_F1_PRIMARY)
+        f2 = decide("1000011_2019", "000100001119000011", FIXTURE_F2_PRIMARY)
+        f3 = decide("1000012_2010", "000100001219000012", FIXTURE_F3_PRIMARY)
+
+        if set(f1) != {"ir", "fx", "cp", "cr", "eq"}:
+            problems.append("the fixture filing's decisions are not its five cells")
+        ir = f1["ir"]
+        if ir["state"] != "ACTIVE_YE" or ir["basis"] != "pattern-priced":
+            problems.append("the use statement does not decide ACTIVE_YE")
+        elif not any(
+            e["form_id"] == "fixture-ir-use-swaps"
+            and "interest rate swap" in e["sentence_text"]
+            and e["section_key"]
+            for e in ir["evidence"]
+        ):
+            problems.append("the ACTIVE_YE decision does not carry its span")
+        fx = f1["fx"]
+        if fx["state"] != "EXPLICIT_NONE":
+            problems.append("the non-use statement does not decide EXPLICIT_NONE")
+        elif not any(
+            e["form_id"] == "fixture-fx-nonuse-forwards" for e in fx["evidence"]
+        ):
+            problems.append("the EXPLICIT_NONE decision cites no priced form")
+        cr = f1["cr"]
+        if cr["state"] != "NON_MENTION" or cr["basis"] != "index-certified":
+            problems.append("silence over a class does not certify NON_MENTION")
+        elif cr["evidence"] != {"lexicon": form_set.lexicon_identity("cr")}:
+            problems.append("the absence does not cite its lexicon identity")
+        if f1["cp"]["state"] != "UNSPLIT_MENTION" or f1["eq"]["state"] != (
+            "UNSPLIT_MENTION"
+        ):
+            problems.append("a bare-term mention does not stand UNSPLIT_MENTION")
+        if f2["ir"]["state"] != "UNSPLIT_MENTION":
+            problems.append("the defined-term mention does not stand as a mention")
+        for cls in ("fx", "cp", "cr", "eq"):
+            if f2[cls]["state"] != "NON_MENTION":
+                problems.append(
+                    f"the defined term is carried as a bare term into {cls}"
+                )
+        gen = f2.get("gen")
+        if gen is None or gen["state"] != "EXPLICIT_NONE":
+            problems.append("the general statement does not land on the gen record")
+        if f3["cp"]["state"] != "UNSPLIT_MENTION":
+            problems.append("a mention without a state claim does not stand")
+        if not any(
+            e["form_id"] for e in f3["cp"]["evidence"]
+        ):
+            problems.append("the mention decision carries no citing form")
+        if f3["cr"]["state"] != "NON_MENTION":
+            problems.append("the silent class in the mention filing is not certified")
+        for decisions in (f1, f2, f3):
+            for d in decisions.values():
+                if d["resolver"] != {
+                    "run_id": run_id,
+                    "form_set_version": form_set.version,
+                }:
+                    problems.append("a decision does not cite its resolver")
+        controls = {
+            ("1000010_2021", "ir"): "ACTIVE_YE",
+            ("1000010_2021", "fx"): "EXPLICIT_NONE",
+            ("1000010_2021", "cr"): "NON_MENTION",
+            ("1000012_2010", "cp"): "UNSPLIT_MENTION",
+            ("1000012_2010", "cr"): "NON_MENTION",
+        }
+        priced = price_controls(
+            [d for decisions in (f1, f3) for d in decisions.values()], controls
+        )
+        for cls, slot in priced.items():
+            if slot["agreement"] != 1.0 or slot["certifying_disagreements"] != 0:
+                problems.append(f"control agreement is not clean for {cls}")
+        fabricated = price_controls(
+            [
+                {
+                    "key": "1000012_2010",
+                    "accession": "000100001219000012",
+                    "class": "eq",
+                    "state": "NON_MENTION",
+                }
+            ],
+            {("1000012_2010", "eq"): "ACTIVE_YE"},
+        )
+        if fabricated["eq"]["certifying_disagreements"] != 1:
+            problems.append("a certifying-direction disagreement is not priced")
+
+        era_forms = [
+            dict(FIXTURE_FORMS[0], era_branches=["fas161"]),
+            *FIXTURE_FORMS[1:],
+        ]
+        era_dir = Path(tmp) / "era-forms"
+        era_dir.mkdir()
+        for form in era_forms:
+            (era_dir / f"{form['id']}.json").write_text(
+                json.dumps(form), encoding="utf-8"
+            )
+        era_set = load_form_set(era_dir)
+        rec = build_filing_index(
+            "1000010_2021",
+            "000100001021000010",
+            [{"role": "primary", "name": "p.txt", "text": FIXTURE_F1_PRIMARY}],
+        )
+        gated = {d["class"]: d for d in classify_filing(rec, era_set, run_id)}
+        if gated["ir"]["state"] == "ACTIVE_YE":
+            problems.append("a form admitted in another era decides this filing")
+
+    standing = load_form_set(HOME / "forms")
+    if standing.version != load_form_set(HOME / "forms").version:
+        problems.append("the standing form set's version is not stable")
+    if standing.version == form_set.version:
+        problems.append("the fixture and standing form sets share a version")
+    for form in standing.forms:
+        if not form.disposition:
+            problems.append(f"standing form {form.id} carries no disposition")
+        if form.state_claim == "NON_MENTION":
+            problems.append(f"standing form {form.id} claims NON_MENTION")
+    for cls, entries in standing.lexicons.items():
+        if not entries:
+            problems.append(f"the standing {cls} lexicon compiles empty")
+        for entry in entries:
+            if not entry.sources:
+                problems.append(f"a standing {cls} lexicon entry cites no source")
+    return problems
+
+
 # name, owning step, callable or None (None = registered, unbuilt)
 CHECKS = [
     ("apparatus-sections", 1, check_apparatus_sections),
     ("apparatus-cross-references", 1, check_cross_references),
     ("fixture-index-build", 2, check_fixture_index_build),
-    ("index-build-verify", 4, None),
-    ("core-fixture-decisions", 5, None),
+    ("index-build-verify", 4, check_index_build_verify),
+    ("core-fixture-decisions", 5, check_core_fixture_decisions),
 ]
 
 
