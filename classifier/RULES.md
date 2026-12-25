@@ -164,3 +164,12 @@ of record, named in `classifier/SCHEMA.md` §10.
     authoring machine. Placement is validated at fire time from
     the live route measures. No venue, session, or worker count
     is named anywhere in the apparatus.
+
+## Loop guards
+
+25. The loop's guards — anti-no-op proof of work, plateau and
+    starvation escalation, and audit and data-hygiene
+    discipline for iterative rounds — stand in
+    `classifier/LOOP_GUARDS.md`. The guards sit beside these
+    rules and override none of them; where a guard duplicates
+    a rule, the guard points at the rule and the rule governs.

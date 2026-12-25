@@ -93,6 +93,24 @@ def test_entry_validates_appends_and_refuses(tmp_path=None):
             pass
         else:
             raise AssertionError("a malformed entry appended without refusal")
+        try:
+            append_entry(entry, ledger)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(
+                "an entry whose round_id already stands appended without refusal"
+            )
+        import json
+
+        dup = Path(tmp) / "dup.jsonl"
+        dup.write_text(
+            json.dumps(entry) + "\n" + json.dumps(entry) + "\n",
+            encoding="utf-8",
+        )
+        assert any(
+            "duplicate round_id" in p for p in validate_ledger_file(dup)
+        )
 
 
 if __name__ == "__main__":

@@ -308,10 +308,13 @@ def validate_entry(entry: dict) -> list[str]:
 
 
 def validate_ledger_file(path: Path = DEFAULT_LEDGER_PATH) -> list[str]:
-    """Validate every non-empty line of the ledger at path."""
+    """Validate every non-empty line of the ledger at path. A
+    round_id standing on more than one line is a problem by name:
+    round identity is unique over the whole ledger."""
     if not path.is_file():
         return [f"missing rounds ledger: {path.name}"]
     problems: list[str] = []
+    seen: dict[str, int] = {}
     for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not raw.strip():
             continue
@@ -322,16 +325,41 @@ def validate_ledger_file(path: Path = DEFAULT_LEDGER_PATH) -> list[str]:
             continue
         for problem in validate_entry(entry):
             problems.append(f"line {lineno}: {problem}")
+        if isinstance(entry, dict):
+            round_id = entry.get("round_id")
+            if isinstance(round_id, str) and round_id:
+                if round_id in seen:
+                    problems.append(
+                        f"line {lineno}: duplicate round_id: {round_id} "
+                        f"(first stands at line {seen[round_id]})"
+                    )
+                else:
+                    seen[round_id] = lineno
     return problems
 
 
 def append_entry(entry: dict, path: Path = DEFAULT_LEDGER_PATH) -> None:
     """Validate and append one round entry to the ledger. An entry
     that does not stand in §11's form raises ValueError naming its
-    problems and is not appended."""
+    problems and is not appended; an entry whose round_id already
+    stands in the ledger is refused the same way, so round identity
+    stays unique over the whole ledger."""
     problems = validate_entry(entry)
     if problems:
         raise ValueError("invalid round ledger entry: " + "; ".join(problems))
+    round_id = entry.get("round_id")
+    if isinstance(round_id, str) and round_id and path.is_file():
+        for raw in path.read_text(encoding="utf-8").splitlines():
+            if not raw.strip():
+                continue
+            try:
+                standing = json.loads(raw)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(standing, dict) and standing.get("round_id") == round_id:
+                raise ValueError(
+                    f"round_id already stands in the ledger: {round_id}"
+                )
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(entry, sort_keys=True) + "\n")
