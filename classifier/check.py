@@ -73,11 +73,190 @@ def check_cross_references() -> list[str]:
     return problems
 
 
+FIXTURE_A_PRIMARY = (
+    "Meridian Fictional Holdings is a fictional registrant with no "
+    "operating history. The company enters into interest rate swaps "
+    "to hedge its exposure to variable rate debt. The swaps had a "
+    "notional amount of 500 million at December 31 2021. The company "
+    "does not use foreign currency forwards."
+)
+FIXTURE_A_EX13 = (
+    "Fictional exhibit. The company also holds equity options in a "
+    "brokerage account."
+)
+FIXTURE_B_PRIMARY = (
+    "Fictional registrant two reports the following positions.\n"
+    "| Instrument | Notional |\n"
+    "| --- | --- |\n"
+    "| Interest rate swaps | 250 |\n"
+    "| Currency forwards | 75 |\n"
+    "The table above is fictional."
+)
+
+
+def check_fixture_index_build() -> list[str]:
+    """Step 2: a fictional-fixture filing set builds per-filing
+    indexes in the schema's form — postings, sentence ends, and
+    section spans over each filing's own document set — and the
+    restored leaf classes evaluate over a built index."""
+    problems = []
+    root = str(HOME.parent)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    import tempfile
+
+    from classifier.index_builder import (
+        BUILDER_VERSION,
+        build_filing_index,
+        dump_index,
+        index_address,
+        load_index,
+        tokenize_alnum,
+    )
+    from classifier.leaves import (
+        ENear,
+        ENearPhrase,
+        EPhrase,
+        ESentenceQuery,
+        EToken,
+        EFTSQuery,
+        LeafEvaluator,
+    )
+
+    docs_a = [
+        {"role": "primary", "name": "a-primary.txt", "text": FIXTURE_A_PRIMARY},
+        {"role": "ex13", "name": "a-ex13.txt", "text": FIXTURE_A_EX13},
+    ]
+    rec_a = build_filing_index("1000001_2021", "000100000121000001", docs_a)
+    rec_b = build_filing_index(
+        "1000002_2019",
+        "000100000219000002",
+        [{"role": "primary", "name": "b-primary.txt", "text": FIXTURE_B_PRIMARY}],
+    )
+
+    if rec_a["key"] != "1000001_2021" or rec_a["accession"] != "000100000121000001":
+        problems.append("index record does not carry the filing identity")
+    if rec_a["builder_version"] != BUILDER_VERSION:
+        problems.append("index record does not carry the builder version")
+
+    total_a = sum(len(tokenize_alnum(d["text"])) for d in docs_a)
+    primary_a = len(tokenize_alnum(FIXTURE_A_PRIMARY))
+    for doc_rec, doc in zip(rec_a["documents"], docs_a):
+        if doc_rec["role"] != doc["role"] or doc_rec["name"] != doc["name"]:
+            problems.append("document record does not carry role and name")
+        if doc_rec["token_count"] != len(tokenize_alnum(doc["text"])):
+            problems.append("document record token count is not as built")
+    if sum(len(p) for p in rec_a["postings"].values()) != total_a:
+        problems.append("postings do not cover the document set's stream")
+    for tok, positions in rec_a["postings"].items():
+        if list(positions) != sorted(positions):
+            problems.append(f"postings for {tok!r} are not in stream order")
+        if positions and (positions[0] < 0 or positions[-1] >= total_a):
+            problems.append(f"postings for {tok!r} leave the stream")
+
+    ends = list(rec_a["sentence_ends"])
+    if not ends or ends[-1] != total_a:
+        problems.append("sentence ends do not close on the stream's token count")
+    if any(b <= a for a, b in zip(ends, ends[1:])):
+        problems.append("sentence ends are not strictly increasing")
+
+    spans = rec_a["section_spans"]
+    if not spans:
+        problems.append("the build emits no section spans")
+    else:
+        if spans[0]["start"] != 0 or spans[-1]["end"] != total_a:
+            problems.append("section spans do not partition the stream")
+        for prev, nxt in zip(spans, spans[1:]):
+            if prev["end"] != nxt["start"]:
+                problems.append("section spans are not contiguous")
+                break
+        keys = [s["section_key"] for s in spans]
+        if len(keys) != len(set(keys)):
+            problems.append("section keys are not unique")
+        if not any(
+            s["document"] == "a-ex13.txt" and s["start"] >= primary_a for s in spans
+        ):
+            problems.append("no section span stands in the EX-13 document")
+
+    if index_address(rec_a) != index_address(
+        build_filing_index("1000001_2021", "000100000121000001", docs_a)
+    ):
+        problems.append("the content address is not stable across builds")
+    if index_address(rec_a) == index_address(rec_b):
+        problems.append("distinct filings share a content address")
+    with tempfile.TemporaryDirectory() as tmp:
+        dumped = Path(tmp) / "a.json"
+        dump_index(rec_a, dumped)
+        if index_address(load_index(dumped)) != index_address(rec_a):
+            problems.append("a dumped index does not load back to its record")
+
+    ev_a = LeafEvaluator.from_record(rec_a, 2021)
+    cases = [
+        ("token present", EFTSQuery(legs=(EToken("swaps"),)), True),
+        ("token absent", EFTSQuery(legs=(EToken("futures"),)), False),
+        ("phrase", EFTSQuery(legs=(EPhrase("interest rate swaps"),)), True),
+        ("phrase absent", EFTSQuery(legs=(EPhrase("interest rate futures"),)), False),
+        ("near", EFTSQuery(legs=(ENear("swaps", "hedge", 10),)), True),
+        ("near too wide", EFTSQuery(legs=(ENear("swaps", "forwards", 3),)), False),
+        (
+            "near phrase",
+            EFTSQuery(legs=(ENearPhrase("interest rate swaps", "notional amount", 30),)),
+            True,
+        ),
+        ("fy token", EFTSQuery(legs=(EToken("{fy}"),)), True),
+        ("fy+1 token", EFTSQuery(legs=(EToken("{fy_p1}"),)), False),
+        (
+            "or_series",
+            EFTSQuery(legs=(), or_series=("currency forwards", "equity options")),
+            True,
+        ),
+        (
+            "or_series absent",
+            EFTSQuery(legs=(), or_series=("futures contracts",)),
+            False,
+        ),
+    ]
+    for name, query, want in cases:
+        if ev_a.eval_query(query) is not want:
+            problems.append(f"leaf evaluation disagrees on {name}")
+    if ev_a.count_primary_leg(EFTSQuery(legs=(EPhrase("interest rate swaps"),))) != 1:
+        problems.append("the phrase leg's count is not its occurrence count")
+    if not ev_a.eval_sentence_query(
+        ESentenceQuery(legs=(EToken("swaps"), EToken("hedge")))
+    ):
+        problems.append("sentence co-occurrence not found where the fixture puts it")
+    if ev_a.eval_sentence_query(
+        ESentenceQuery(legs=(EToken("swaps"), EToken("forwards")))
+    ):
+        problems.append("sentence co-occurrence claimed across sentences")
+    if not ev_a.eval_sentence_query(
+        ESentenceQuery(legs=(EToken("{fy}"), EToken("swaps")), fy_window=1)
+    ):
+        problems.append("the fiscal-year window does not bind within one sentence")
+    pos = EFTSQuery(legs=(EToken("swaps"),))
+    if not ev_a.span_subtract(pos, [EFTSQuery(legs=(EToken("forwards"),))]):
+        problems.append("span subtraction removed anchors beyond its window")
+    if ev_a.span_subtract(pos, [EFTSQuery(legs=(EToken("hedge"),))]):
+        problems.append("span subtraction kept anchors inside its window")
+
+    ev_b = LeafEvaluator.from_record(rec_b, 2019)
+    if not ev_b.eval_query(EFTSQuery(legs=(EToken("forwards"),))):
+        problems.append("the table filing's leaves do not evaluate")
+    tokens_b = tokenize_alnum(FIXTURE_B_PRIMARY)
+    if not any(
+        "250" in tokens_b[s["start"] : s["end"]]
+        and "swaps" in tokens_b[s["start"] : s["end"]]
+        for s in rec_b["section_spans"]
+    ):
+        problems.append("no section span carries the fixture's table row")
+    return problems
+
+
 # name, owning step, callable or None (None = registered, unbuilt)
 CHECKS = [
     ("apparatus-sections", 1, check_apparatus_sections),
     ("apparatus-cross-references", 1, check_cross_references),
-    ("fixture-index-build", 2, None),
+    ("fixture-index-build", 2, check_fixture_index_build),
     ("index-build-verify", 4, None),
     ("core-fixture-decisions", 5, None),
 ]
