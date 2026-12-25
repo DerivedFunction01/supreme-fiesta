@@ -11,7 +11,23 @@
   "state_claim": "ACTIVE_YE",
   "pattern": {
     "form": "doc-scoped conjunction (EFTSRule)",
-    "content": "doc-scoped conjunction in EFTSRule source form: positive legs \u2014 phrase 'conversion rate'; token 'revaluation'; token 'thousand'; year token {fy} \u2014 every leg present in the document, with at least one or_series term present (warrant | warrants | derivative | derivatives); min_hits 2; tier strong; era_max none (admitted in every era branch); no negation guards"
+    "content": "doc-scoped conjunction in EFTSRule source form: positive legs \u2014 phrase 'conversion rate'; token 'revaluation'; token 'thousand'; year token {fy} \u2014 every leg present in the document, with at least one or_series term present (warrant | warrants | derivative | derivatives); min_hits 2; tier strong; era_max none (admitted in every era branch); no negation guards",
+    "leaf": {
+      "legs": [
+        {
+          "between": [
+            "right",
+            "to",
+            "convert"
+          ],
+          "max_width": 6
+        }
+      ],
+      "sentence": {
+        "fy_window": 2
+      },
+      "negations": []
+    }
   },
   "tags": [
     {
@@ -31,7 +47,7 @@
     }
   ],
   "specimens": [],
-  "source": "production face rule inventory: archive/production/rules/eq/core.py rule eq_v506_eq_cv_r_reva_thou (EFTSRule, post-excision standing face)",
+  "source": "production face rule inventory: archive/production/rules/eq/core.py rule eq_v506_eq_cv_r_reva_thou (EFTSRule, post-excision standing face); bound in fork round-044-bind-all-18-remaining-class-active-ye-zero (EBetween(['right', 'to', 'convert'], max_width=6)); 10 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences",
   "price": {},
   "status": "loose",
   "caveats": [

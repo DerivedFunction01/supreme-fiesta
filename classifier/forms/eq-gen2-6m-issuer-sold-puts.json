@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "issuer mined addition: sold puts",
-  "content": "Sold puts: put options sold on the filer's own shares under a repurchase programme (issuer mined additions 3/3)."
+  "content": "Sold puts: put options sold on the filer's own shares under a repurchase programme (issuer mined additions 3/3).",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "derivative",
+      "warrant",
+      "liabilities"
+     ],
+     "max_width": 6
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -30,7 +46,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 6m mined constructions (census/generator2-coverage.md \u00a76)",
+ "source": "generator2 6m mined constructions (census/generator2-coverage.md \u00a76); bound in fork round-044-bind-all-18-remaining-class-active-ye-zero (EBetween(['derivative', 'warrant', 'liabilities'], max_width=6)); 10 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences",
  "price": {},
  "status": "loose",
  "caveats": [

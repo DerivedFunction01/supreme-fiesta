@@ -11,7 +11,20 @@
  "state_claim": "EXITED_YE",
  "pattern": {
   "form": "termination form: closure",
-  "content": "term.closure: closure termination form for IR (priced class restrictions: completion EQ only, causation IR only)"
+  "content": "term.closure: closure termination form for IR (priced class restrictions: completion EQ only, causation IR only)",
+  "leaf": {
+   "legs": [],
+   "or_series": [
+    "terminated interest rate swap",
+    "settled interest rate swap",
+    "unwound interest rate swap",
+    "terminated interest rate swaps",
+    "settled interest rate swaps"
+   ],
+   "sentence": {
+    "fy_window": 2
+   }
+  }
  },
  "tags": [
   {
@@ -26,7 +39,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family FF14 (census/generator2-coverage.md §3)",
+ "source": "generator2 family FF14 (census/generator2-coverage.md §3); bound in fork round-045-bind-17-exited-ye-and-explicit-none-all-5-classes (canonical or_series, 5 terms, claim EXITED_YE); no per-form price in the round's row (aggregate: EXITED_YE_bound 6 -> 13, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [
