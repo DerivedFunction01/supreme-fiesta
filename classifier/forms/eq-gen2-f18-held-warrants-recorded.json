@@ -11,7 +11,153 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "held warrants, recorded",
-  "content": "The recorded member of the recorded/unrecorded held-warrant pair; EQ 2 cells."
+  "content": "The recorded member of the recorded/unrecorded held-warrant pair; EQ 2 cells.",
+  "leaf": {
+   "legs": [],
+   "or_series": [
+    "warrant derivative",
+    "warrants classified as liabilities",
+    "equity linked warrant",
+    "equity linked warrants",
+    "capped call",
+    "capped calls"
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": [
+    {
+     "legs": [
+      {
+       "phrase": "do not use"
+      }
+     ],
+     "or_series": [
+      "warrant",
+      "warrants",
+      "capped call"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "did not use"
+      }
+     ],
+     "or_series": [
+      "warrant",
+      "warrants",
+      "capped call"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "does not use"
+      }
+     ],
+     "or_series": [
+      "warrant",
+      "warrants",
+      "capped call"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "do not hold"
+      }
+     ],
+     "or_series": [
+      "warrant",
+      "warrants",
+      "capped call"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "did not hold"
+      }
+     ],
+     "or_series": [
+      "warrant",
+      "warrants",
+      "capped call"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "does not hold"
+      }
+     ],
+     "or_series": [
+      "warrant",
+      "warrants",
+      "capped call"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "not a party"
+      }
+     ],
+     "or_series": [
+      "warrant",
+      "warrants",
+      "capped call"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "no outstanding"
+      }
+     ],
+     "or_series": [
+      "warrant",
+      "warrants",
+      "capped call"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "may enter into"
+      }
+     ],
+     "or_series": [
+      "warrant",
+      "warrants",
+      "capped call"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "may use"
+      }
+     ],
+     "or_series": [
+      "warrant",
+      "warrants",
+      "capped call"
+     ],
+     "scope": "sentence"
+    }
+   ]
+  }
  },
  "tags": [
   {
@@ -30,7 +176,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F18 (census/generator2-coverage.md \u00a73)",
+ "source": "generator2 family F18 (census/generator2-coverage.md \u00a73); leaf binding from fork round-002-two-era-probe (reconciled tree 2861f89)",
  "price": {},
  "status": "loose",
  "caveats": [

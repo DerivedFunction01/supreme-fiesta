@@ -10,7 +10,32 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "accelerated share repurchase programme, plain",
-  "content": "ASR plain constructor, one of the eqprograms set (10/10 entries over 8 constructors). Own-share forward in ASR form: shares delivered up front, price trued up against the counterparty's open-market purchases."
+  "content": "ASR plain constructor, one of the eqprograms set (10/10 entries over 8 constructors). Own-share forward in ASR form: shares delivered up front, price trued up against the counterparty's open-market purchases.",
+  "leaf": {
+   "legs": [
+    {
+     "token": "{fy}"
+    }
+   ],
+   "or_series": [
+    "accelerated share repurchase",
+    "accelerated stock repurchase",
+    "share repurchase agreement"
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": [
+    {
+     "legs": [
+      {
+       "phrase": "no accelerated share"
+      }
+     ],
+     "scope": "sentence"
+    }
+   ]
+  }
  },
  "tags": [
   {
@@ -29,7 +54,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 6m mined constructions (census/generator2-coverage.md \u00a76)",
+ "source": "generator2 6m mined constructions (census/generator2-coverage.md \u00a76); leaf binding from fork round-002-two-era-probe (reconciled tree 2861f89)",
  "price": {},
  "status": "loose",
  "caveats": [

@@ -10,7 +10,44 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "designated held position prose",
-  "content": "DESIGNATED position kind: held interest-rate position designated as a hedge (fas133+ only; the pre2001 register carries designation false and refuses the form there)"
+  "content": "DESIGNATED position kind: held interest-rate position designated as a hedge (fas133+ only; the pre2001 register carries designation false and refuses the form there)",
+  "leaf": {
+   "legs": [
+    {
+     "token": "{fy}"
+    },
+    {
+     "token": "designated"
+    }
+   ],
+   "or_series": [
+    "interest rate swap",
+    "interest rate swaps",
+    "interest rate cap",
+    "interest rate collar"
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": [
+    {
+     "legs": [
+      {
+       "phrase": "not designated"
+      }
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "do not designate"
+      }
+     ],
+     "scope": "sentence"
+    }
+   ]
+  }
  },
  "tags": [
   {
@@ -29,7 +66,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family FF2 (census/generator2-coverage.md §3)",
+ "source": "generator2 family FF2 (census/generator2-coverage.md §3); leaf binding from fork round-001-pre133-probe (reconciled tree 2861f89)",
  "price": {},
  "status": "loose",
  "caveats": [

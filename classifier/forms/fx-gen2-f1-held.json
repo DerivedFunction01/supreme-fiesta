@@ -11,7 +11,198 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "generator2 family F1 construction (fx)",
-  "content": "Held FX position: generate HELD kind, compose, positive_single arm. FX core: forward, option, swap, cross-currency swap."
+  "content": "Held FX position: generate HELD kind, compose, positive_single arm. FX core: forward, option, swap, cross-currency swap.",
+  "leaf": {
+   "legs": [],
+   "or_series": [
+    "foreign currency forward",
+    "foreign currency forwards",
+    "foreign currency option",
+    "foreign currency options",
+    "foreign currency swap",
+    "foreign currency swaps",
+    "foreign exchange forward",
+    "foreign exchange forwards",
+    "foreign exchange contract",
+    "foreign exchange contracts",
+    "forward exchange contract",
+    "forward exchange contracts",
+    "currency swap",
+    "currency swaps",
+    "cross currency swap",
+    "cross currency swaps"
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": [
+    {
+     "legs": [
+      {
+       "phrase": "do not use"
+      }
+     ],
+     "or_series": [
+      "foreign currency",
+      "foreign exchange",
+      "currency swap",
+      "currency swaps",
+      "forward exchange"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "did not use"
+      }
+     ],
+     "or_series": [
+      "foreign currency",
+      "foreign exchange",
+      "currency swap",
+      "currency swaps",
+      "forward exchange"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "does not use"
+      }
+     ],
+     "or_series": [
+      "foreign currency",
+      "foreign exchange",
+      "currency swap",
+      "currency swaps",
+      "forward exchange"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "do not hold"
+      }
+     ],
+     "or_series": [
+      "foreign currency",
+      "foreign exchange",
+      "currency swap",
+      "currency swaps",
+      "forward exchange"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "did not hold"
+      }
+     ],
+     "or_series": [
+      "foreign currency",
+      "foreign exchange",
+      "currency swap",
+      "currency swaps",
+      "forward exchange"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "does not hold"
+      }
+     ],
+     "or_series": [
+      "foreign currency",
+      "foreign exchange",
+      "currency swap",
+      "currency swaps",
+      "forward exchange"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "not a party"
+      }
+     ],
+     "or_series": [
+      "foreign currency",
+      "foreign exchange",
+      "currency swap",
+      "currency swaps",
+      "forward exchange"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "no outstanding"
+      }
+     ],
+     "or_series": [
+      "foreign currency",
+      "foreign exchange",
+      "currency swap",
+      "currency swaps",
+      "forward exchange"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "no derivative"
+      }
+     ],
+     "or_series": [
+      "foreign currency",
+      "foreign exchange",
+      "currency swap",
+      "currency swaps",
+      "forward exchange"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "may enter into"
+      }
+     ],
+     "or_series": [
+      "foreign currency",
+      "foreign exchange",
+      "currency swap",
+      "currency swaps",
+      "forward exchange"
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "may use"
+      }
+     ],
+     "or_series": [
+      "foreign currency",
+      "foreign exchange",
+      "currency swap",
+      "currency swaps",
+      "forward exchange"
+     ],
+     "scope": "sentence"
+    }
+   ]
+  }
  },
  "tags": [
   {
@@ -34,7 +225,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F1 (census/generator2-coverage.md §3)",
+ "source": "generator2 family F1 (census/generator2-coverage.md §3); leaf binding from fork round-001-pre133-probe (reconciled tree 2861f89)",
  "price": {},
  "status": "loose",
  "caveats": [
