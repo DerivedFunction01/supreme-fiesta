@@ -51,7 +51,38 @@ class ENearPhrase:
     ordered: bool = False
 
 
-ELeg = EToken | EPhrase | ENear | ENearPhrase
+@dataclass(frozen=True)
+class ENearChain:
+    """Anchored proximity chain: operands[0] --(widths[0])-- operands[1]
+    --(widths[1])-- ... where the exact same occurrence of each interior
+    operand links its left and right neighbors.
+
+    Unlike independent pairwise ENear legs (where Y in 'X near Y' and Y
+    in 'Y near Z' may match different occurrences in separate paragraphs),
+    ENearChain propagates valid positions forward and backward through the
+    shared interior anchor(s) and returns the surviving positions of the
+    primary linking anchor (operands[1] for chains of length >= 3).
+    """
+
+    operands: tuple[str, ...]
+    widths: tuple[int, ...]
+    ordered: bool = False
+
+
+@dataclass(frozen=True)
+class EBetween:
+    """Beacon-bounded span rule: target matches only at positions strictly
+    between an opening beacon anchor (start) and a closing beacon anchor (end),
+    with optional max_width bounding (end_pos - start_pos <= max_width).
+    """
+
+    start: str
+    target: str
+    end: str
+    max_width: int | None = None
+
+
+ELeg = EToken | EPhrase | ENear | ENearPhrase | ENearChain | EBetween
 
 
 @dataclass(frozen=True)
@@ -126,6 +157,92 @@ def _near_anchor_positions(p1, p2, w: int, ordered: bool = False) -> list[int]:
                 out.append(a)
                 break
             k += 1
+    return out
+
+
+def _pair_filter_right(left_pos: list[int], right_pos: list[int], w: int, ordered: bool) -> list[int]:
+    """Return positions r in right_pos linked to at least one l in left_pos within w."""
+    out: list[int] = []
+    i = 0
+    n1 = len(left_pos)
+    for r in right_pos:
+        while i < n1 and left_pos[i] < r - w:
+            i += 1
+        k = i
+        while k < n1 and left_pos[k] <= r + w:
+            l = left_pos[k]
+            if ordered:
+                if l < r <= l + w:
+                    out.append(r)
+                    break
+            elif l != r:
+                out.append(r)
+                break
+            k += 1
+    return out
+
+
+def _pair_filter_left(left_pos: list[int], right_pos: list[int], w: int, ordered: bool) -> list[int]:
+    """Return positions l in left_pos linked to at least one r in right_pos within w."""
+    return _near_anchor_positions(left_pos, right_pos, w, ordered)
+
+
+def _chain_anchor_positions(
+    pos_lists: Sequence[list[int]],
+    widths: Sequence[int],
+    ordered: bool = False,
+) -> list[int]:
+    """Enforce shared-anchor linking across a chain of >= 3 operand position lists.
+
+    Returns surviving positions of pos_lists[1] (the linking hub Y for X-Y-Z chains).
+    """
+    k = len(pos_lists)
+    if k < 2 or len(widths) != k - 1 or any(not pl for pl in pos_lists):
+        return []
+    # Forward pass: prune pos_lists[i+1] to occurrences reachable from valid pos_lists[i]
+    valid: list[list[int]] = [list(pos_lists[0])]
+    for i in range(k - 1):
+        nxt = _pair_filter_right(valid[i], pos_lists[i + 1], widths[i], ordered)
+        if not nxt:
+            return []
+        valid.append(nxt)
+    # Backward pass: prune valid[i] to occurrences that can reach valid[i+1]
+    for i in range(k - 2, -1, -1):
+        prv = _pair_filter_left(valid[i], valid[i + 1], widths[i], ordered)
+        if not prv:
+            return []
+        valid[i] = prv
+    return valid[1] if k >= 3 else valid[0]
+
+
+def _between_anchor_positions(
+    starts: list[int],
+    targets: list[int],
+    ends: list[int],
+    max_width: int | None = None,
+) -> list[int]:
+    """Return target positions strictly between some start < target < end
+    (and end - start <= max_width when max_width is set)."""
+    if not starts or not targets or not ends:
+        return []
+    out: list[int] = []
+    si = 0
+    ei = 0
+    ns = len(starts)
+    ne = len(ends)
+    for t in targets:
+        while si < ns and starts[si] < t:
+            si += 1
+        if si == 0:
+            continue
+        s = starts[si - 1]  # nearest start strictly before t
+        while ei < ne and ends[ei] <= t:
+            ei += 1
+        if ei >= ne:
+            break
+        e = ends[ei]  # nearest end strictly after t
+        if max_width is None or (e - s) <= max_width:
+            out.append(t)
     return out
 
 
@@ -251,6 +368,18 @@ class LeafEvaluator:
             if not p1 or not p2:
                 return []
             return _near_anchor_positions(p1, p2, leg.width, leg.ordered)
+        if isinstance(leg, ENearChain):
+            pls = [self.operand_positions(op) for op in leg.operands]
+            if any(not pl for pl in pls):
+                return []
+            return _chain_anchor_positions(pls, leg.widths, leg.ordered)
+        if isinstance(leg, EBetween):
+            return _between_anchor_positions(
+                self.operand_positions(leg.start),
+                self.operand_positions(leg.target),
+                self.operand_positions(leg.end),
+                leg.max_width,
+            )
         return []
 
     def query_anchor_positions(self, q: EFTSQuery) -> list[int]:
@@ -283,6 +412,18 @@ class LeafEvaluator:
                 p2 = self.operand_positions(leg.right)
                 if not (p1 and p2 and _two_pointer_near(p1, p2, leg.width, leg.ordered)):
                     return False
+            elif isinstance(leg, ENearChain):
+                pls = [self.operand_positions(op) for op in leg.operands]
+                if not (all(pls) and _chain_anchor_positions(pls, leg.widths, leg.ordered)):
+                    return False
+            elif isinstance(leg, EBetween):
+                if not _between_anchor_positions(
+                    self.operand_positions(leg.start),
+                    self.operand_positions(leg.target),
+                    self.operand_positions(leg.end),
+                    leg.max_width,
+                ):
+                    return False
         if q.or_series:
             if not any(self._phrase_matches(item) for item in q.or_series):
                 return False
@@ -314,6 +455,16 @@ class LeafEvaluator:
                         leg.ordered,
                     )
                 )
+            elif isinstance(leg, ENearChain):
+                pls = [self.operand_positions(op) for op in leg.operands]
+                counts.append(len(_chain_anchor_positions(pls, leg.widths, leg.ordered)) if all(pls) else 0)
+            elif isinstance(leg, EBetween):
+                counts.append(len(_between_anchor_positions(
+                    self.operand_positions(leg.start),
+                    self.operand_positions(leg.target),
+                    self.operand_positions(leg.end),
+                    leg.max_width,
+                )))
             elif isinstance(leg, EPhrase):
                 counts.append(len(self.phrase_positions(leg.text.lower().split())))
         if not counts:

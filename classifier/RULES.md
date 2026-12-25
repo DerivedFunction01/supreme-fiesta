@@ -173,11 +173,32 @@ of record, named in `classifier/SCHEMA.md` §10.
 ## Loop guards
 
 25. The loop's guards — anti-no-op proof of work, plateau and
-    starvation escalation, and audit and data-hygiene
-    discipline for iterative rounds — stand in
-    `classifier/LOOP_GUARDS.md`. The guards sit beside these
-    rules and override none of them; where a guard duplicates
-    a rule, the guard points at the rule and the rule governs.
+    starvation escalation, structural anti-regression guards
+    (bound vs. inert form ratio and `loose -> adopted`/priced
+    counts, literal-negation-only diffs, dead/silent no-op
+    features including live counts for `near_chain`, `between`,
+    `boilerplate`, and `temporal`, and per-class control
+    agreement alongside locked subsets), and audit and
+    data-hygiene discipline for iterative rounds — stand in
+    `classifier/LOOP_GUARDS.md`, with live non-breaking
+    diagnostics emitted by `classifier/check.py`
+    (`form-feature-usage`). New authoring and pricing rounds
+    default to `ENearChain`/`near_chain` and `EBetween`/`between`
+    (`classifier/SCHEMA.md` §14), reusable boilerplate
+    sentence-class tagging (`classifier/boilerplate.py`,
+    `classifier/SCHEMA.md` §15), and duration-vs-time checks
+    (`classifier/temporal.py`, `classifier/SCHEMA.md` §15)
+    instead of duplicating literal per-form negation strings or
+    bare `or_series`. For source provenance: `acct-CIK` is old
+    and flawed (true in some places, wrong in others), whereas
+    `generator2` templates and rules are backed by fixtures and
+    eras; any pattern mined from `acct-CIK` is strictly an
+    unverified candidate seed that must be priced and tested
+    against the fixture-and-era-backed gold set before adoption,
+    never treated as authoritative ground truth. The guards sit
+    beside these rules and override none of them; where a guard
+    duplicates a rule, the guard points at the rule and the rule
+    governs.
 
 ## Verdict revival
 

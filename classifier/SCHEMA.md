@@ -441,3 +441,238 @@ git-tracked canonical records:
   sorted canonical JSONL at promotion time, and `--rebuild-index`
   from `classifier/rounds/ledger.jsonl` so runtime state is
   disposable and regenerable.
+
+## 14. Non-EFTS leaf primitives, recovered roadmap, and gap audit
+
+With legacy EFTS query-engine constraints lifted, the local trie evaluator
+supports structural primitives that cannot be expressed in flat remote
+search queries.
+
+### 14.1 Anchored proximity chain (`near_chain` / `ENearChain`)
+
+A chained proximity leg links `n >= 3` operands `O_0, O_1, ..., O_{n-1}`
+through shared intermediate occurrences — the exact same token/span
+occurrence of `O_i` links `O_{i-1}` and `O_{i+1}`. Unlike flat pairwise
+queries where a middle term can match independently in separate
+paragraphs, `ENearChain` executes a forward-and-backward two-pointer
+sweep over postings and returns the surviving hub anchor positions.
+
+Form-record JSON encoding inside `pattern.leaf.legs`:
+
+```json
+{
+  "near_chain": ["no", "interest rate swap", "outstanding"],
+  "widths": [10, 10],
+  "ordered": false
+}
+```
+
+- `near_chain`: ordered sequence of operand phrases or tokens (at least 3).
+- `widths`: list of `len(near_chain) - 1` maximum token gaps between
+  adjacent operands (or a single `width` integer broadcast to all links).
+- `ordered`: boolean (default `false`); when `true`, each operand must
+  appear strictly after the preceding operand.
+- `leg_anchor_positions()` returns the surviving hub positions of the
+  first interior operand so sentence-scope, `{fy}` window, and section
+  filters anchor to the matched chain rather than an unrelated occurrence.
+
+### 14.2 Beacon-bounded span (`between` / `EBetween`)
+
+A beacon-bounded leg requires a `target` operand to occur strictly
+between an opening beacon `start` and a closing beacon `end` (such as a
+table start/end heading, opening/closing clause, or row bound).
+
+Form-record JSON encoding inside `pattern.leaf.legs`:
+
+```json
+{
+  "between": ["begin", "terminated", "end"],
+  "max_width": 40
+}
+```
+
+- `between`: 3-element list `[start, target, end]`.
+- `max_width`: optional integer maximum token distance from `start` to
+  `end`; omitted means unbounded within the filing/section stream.
+- `leg_anchor_positions()` returns the matched `target` positions that
+  lie strictly inside a qualifying `(start, end)` pair.
+
+### 14.3 Non-EFTS capability gap audit
+
+Across `classifier/SCHEMA.md`, `classifier/core.py`,
+`classifier/sections.py`, and `classifier/RULES.md`:
+
+| Domain | Implemented today | Remaining gap / next priority |
+| --- | --- | --- |
+| Positional & span ops | `ENear`, `ENearChain` (shared-anchor `X-Y-Z`), `EBetween` (`[start, target, end]`), sentence/section scopes, `negation.scope="section"` | Span subtraction (`A minus B`), explicit paragraph-window boundaries, general ordered `before`/`after` operator outside chains |
+| Sections & structure | `sections.py` span partition preserving `kind` (`table` vs `prose`) | `is_exhibit` document-role tag on spans, heading-to-heading span extraction, table row/column cell alignment |
+| Years & dates | `{fy}` window legs (`fy_window`), one-owner fiscal year slot | Systematic `{fy-1}` / `{fy+1}` comparative legs, maturity-date extraction, ordered year-range comparisons |
+| Numbers & magnitudes | Normalization grammar in §4 (digits, scale words, currency, parens, percents, stated zero) | Runtime typed-number evaluator wired into `LeafEvaluator`, dollar/notional/bps magnitude thresholds, stated-zero (`$0`, `nil`, `none`, dash) checks in table cells |
+| Primary-leg accounting | `count_primary_leg` covers `ENear`, `ENearChain`, `EBetween`, phrases | Ensure `EToken` and `or_series` legs contribute uniformly to primary-leg counts |
+
+### 14.4 Recovered EFTS-discarded candidates (from `archive/`)
+
+Patterns previously attempted or documented and discarded solely due to
+legacy EFTS limitations:
+
+1. **Shared-anchor NEAR chains** — `archive/production/query_compiler.py`
+   (`eval_near_chain(tokens, wins)`) and
+   `archive/derivative_user/engine/families/tests/test_stageb.py`
+   (`test_near_chain_over_cache_spans`). **Status: implemented as
+   `ENearChain` (§14.1).**
+2. **Beacon-bounded spans (`between(A, B)`)** —
+   `archive/derivative_user/engine/families/classifier_bundle/spec.json`
+   (`hits-beacon-b.jsonl.gz`) and Stage B `Within`/`LocalSpanIR`
+   (`eval_within_span()`). **Status: implemented as `EBetween` (§14.2).**
+3. **Table structure & cell alignment** —
+   `archive/derivative_user/engine/families/tests/test_twostage.py`
+   (noting legacy search could not see table structure or cell tokens).
+   **Status: partially unblocked via `sections.py` `kind="table"` vs
+   `"prose"`; row/column alignment queued.**
+4. **Heading-to-heading partitioning** —
+   `archive/docs/DISAMBIGUATION-PLAN.md` (partitioning flagged as the
+   core step flat remote queries could not perform). **Status: queued in
+   §14.3.**
+5. **Removal of query-length cap-splitting** —
+   `archive/derivative_user/engine/families/compiledcache.py` (cap-split
+   parts) and `archive/docs/QUERY-TREE-PLAN.md` (flat-only queries, no
+   nested boolean trees). **Status: unblocked by local trie evaluation.**
+6. **Local span-scoped negation & relaxed width caps** — flat
+   whole-document negation and strict phrase/width caps (`ENear <= 8`,
+   3-word phrase cap) were legacy engine workarounds. Local evaluation
+   supports `negation.scope="section"` and wider paragraph-level chains.
+7. **Three-way lifecycle & `{fy}` skew separation** — keeping
+   `ACTIVE_YE`, `EXITED_YE`, and `INACTIVE` distinct (with orthogonal
+   `DEDESIGNATED` tagging) and balancing `{fy}`, `{fy-1}`, and `{fy+1}`
+   window legs rather than relying on `{fy}` alone.
+
+### 14.5 Cross-project spec patterns (candidate upstream promotions)
+
+The following primitives are domain-independent and suitable for
+promotion into the shared specification starter rather than living only
+in this repository:
+
+- Shared-anchor proximity chaining (`near_chain`) as a general contract
+  primitive preventing independent middle-term false matches.
+- Beacon-bounded region matching (`between(A, B)` with optional
+  `max_width`).
+- Automated `form-feature-usage` checks verifying that declared schema
+  capabilities (scopes, windows, section filters, negation scopes) are
+  exercised by active records rather than left inert.
+
+## 15. Reusable boilerplate classes and duration-vs-time taxonomy
+
+To replace duplicated literal negation lists across individual form records
+and prevent contract-term expressions from colliding with reporting-period
+`{fy}` anchors, two postings-driven helpers extend §14:
+
+### 15.1 Reusable boilerplate sentence marking (`classifier/boilerplate.py`)
+
+`tag_boilerplate_sentences(index_record)` tags each sentence span once
+with reusable semantic labels over the filing's existing token postings
+and `sentence_ends` (zero runtime regex scans):
+
+- `hedge_documentation` — formal inception documentation and
+  effectiveness-assessment policy statements.
+- `aoci_reclassification_policy` — generic AOCI reclassification policy
+  prose.
+- `designation_definition` — generic definitional statements explaining
+  cash flow / fair value hedge accounting types.
+- `policy_may_use` — hypothetical or permissible `"may use"` / `"may
+  enter into"` statements.
+- `equity_comp_plan` — equity / incentive / stock-option compensation
+  plans.
+
+`boilerplate_sentence_indices(index_record, labels=...)` returns the
+matching 0-based sentence ordinals so forms and downstream pricing passes
+can exclude boilerplate classes consistently across any scenario.
+
+### 15.2 Duration vs. time taxonomy (`classifier/temporal.py`)
+
+`classify_temporal_span(tokens, fiscal_year=...)` separates three
+temporal roles and tags fiscal-year-relative slots:
+
+- `duration` — contract tenors, remaining-term buckets, and payment
+  frequencies (e.g., `"one month"`, `"five years"`, `"less than one
+  year"`, `"one to three years"`, `"three to five years"`, `"more than
+  five years"`, `"remaining term"`, `"quarterly"`, `"semiannually"`).
+- `maturity` — forward-looking maturity/expiration cues (e.g.,
+  `"maturing in"`, `"expected maturity"`, `"due in"`, `"expiring in"`).
+- `point_in_time` — reporting-period boundary cues (e.g., `"as of"`,
+  `"fiscal year ended"`, `"year ended"`, `"december 31"`).
+- `fy_relative` — relative fiscal-year slots (`{fy}`, `{fy-1}`,
+  `{fy+1}`, ...) over 4-digit years within `[-5, +10]` of `fiscal_year`.
+
+### 15.3 Mined template & dictionary translation map
+
+| Archived / template source | Translated trie-native primitive |
+| --- | --- |
+| `archive/derivative_user/apps/generator2/data/templates/falsepos/partition/boilerplate.parquet` | `BOILERPLATE_CLASSES` in `classifier/boilerplate.py` (reusable sentence tags) |
+| `archive/derivative_user/apps/generator2/data/arrays/{tenors,rem-term,frequencies}.parquet` | `DURATION_PHRASES` in `classifier/temporal.py` |
+| `archive/derivative_user/apps/generator2/data/tables/maturity.parquet` | `MATURITY_CUES` in `classifier/temporal.py` (paired with `sections: ["table"]` / `EBetween`) |
+| `classifier/forms/defs-acct-std.json`, `classifier/forms/defs-verb-acct.json` | `dictionary` leg terms & `ENearChain` / `EBetween` co-occurrence operands |
+
+### 15.4 Source provenance: `acct-CIK` vs. `generator2`
+
+`acct-CIK` is old and flawed (true in some places, wrong in others),
+whereas `generator2` templates and rules are backed by fixtures and
+eras. Any pattern mined from `acct-CIK` (including `defs-acct-std.json`,
+`defs-verb-acct.json`, and related legacy word lists or templates) is
+strictly an unverified **candidate seed** that must be priced and tested
+against the fixture-and-era-backed gold set before adoption — never
+treated as authoritative ground truth.
+
+### 15.5 Cross-project spec patterns (candidate upstream promotions)
+
+The following patterns from §15 are domain-independent and flagged for
+promotion into `spec-driven-starter` rather than living only in
+repo-specific skills:
+
+- Reusable sentence-class boilerplate tagging (`boilerplate.py`) over
+  indexed postings and `sentence_ends`.
+- Duration-vs-time temporal role separation (`temporal.py`: `duration`,
+  `maturity`, `point_in_time`, `fy_relative`).
+- Source-provenance grading separating fixture-and-era-backed templates
+  from unverified legacy candidate seeds.
+
+## 16. Noise and evidence reason-tag audit and adaptation matrix
+
+Inventory reconciling legacy/archived noise and evidence reason tags
+(`generator2` `falsepos/` 30 parquet files / 95 fixture-and-era-backed
+records, `generator2` `dedesignation.parquet` 24 records, and legacy
+`acct-CIK` cleaner patterns) against what is actually implemented and
+tested in `classifier/`. No legacy `acct-CIK` rule is copied verbatim;
+per §15.4, any `acct-CIK`-origin pattern is strictly an unverified
+candidate seed requiring gold-set pricing before adoption.
+
+### 16.1 Implemented and tested in `classifier/`
+
+| Family / tag | Source | Implementation | Era & class scope | State / orthogonality |
+| --- | --- | --- | --- | --- |
+| Closed tag kinds (`carriage`, `state`, `instrument`, `negation`, `era`) | `SCHEMA.md` §5 | `classifier/formset.py` + `classifier/forms/` (`carriage=398`, `state=380`, `instrument=127`, `era=34`, `negation=22`) | All 5 eras; `cp`, `cr`, `eq`, `fx`, `ir`, `gen` | `UNSPLIT_MENTION`, `ACTIVE_YE`, `EXITED_YE`, `EXPLICIT_NONE` |
+| FP / FN ledger buckets (5+5+residue) | `SCHEMA.md` §11 | `classifier/rounds_ledger.py` (`FP_BOUNDARY_BUCKETS`, `FN_MISS_BUCKETS`, `unclassified_miss`) | All 5 eras; all classes | Diagnostic accounting |
+| Boilerplate classes (9 classes) | `generator2` `partition/{boilerplate,furniture,libor-transition}`, `no-state/references`, `modality/immaterial` | `classifier/boilerplate.py` (`hedge_documentation`, `aoci_reclassification_policy`, `designation_definition`, `policy_may_use`, `equity_comp_plan`, `filing_furniture`, `cross_reference_pointer`, `libor_transition`, `immaterial_dismissal`) | `pre133`–`asu2017` (`libor_transition`: `offsetting`/`asu2017`, `ir`) | Sentence exclusion (never certifies `EXPLICIT_NONE`) |
+| Duration vs. time taxonomy | `generator2` `arrays/{tenors,rem-term,frequencies}`, `tables/maturity` | `classifier/temporal.py` (`duration`, `maturity`, `point_in_time`, `fy_relative`) | All 5 eras; all classes | Separates tenor from `{fy}` anchor |
+| Shared-anchor chains & beacons | §14.1–14.2 | `ENearChain`/`near_chain`, `EBetween`/`between` in `classifier/leaves.py` | All 5 eras; all classes | Bounded span evidence |
+
+### 16.2 Untested / not yet added (adapted mapping onto Fiesta primitives)
+
+| Adapted tag family | Origin (`generator2` count) | Target eras | Target classes | State / flag impact | Target primitive |
+| --- | --- | --- | --- | --- | --- |
+| `dedesignated_hedge` | `*/dedesignation.parquet` (24: `cp:4`, `cr:4`, `eq:4`, `fx:4`, `gen:3`, `ir:5`; `0` compiled tags today) | `fas133`, `fas161`, `offsetting`, `asu2017` | `cp`, `cr`, `eq`, `fx`, `ir` | Orthogonal `DEDESIGNATED` flag on `ACTIVE_YE` / `EXITED_YE` | `near_chain` + `{fy}` window + `sections: ["prose","table"]` |
+| `partial_exit_mixed` / `historical_only` | `partial-exit/{historical,mixed}` (3) | `fas133`, `fas161`, `offsetting` | `ir` (extend to `fx`/`cp`/`eq`) | Distinguishes `EXITED_YE` vs. `ACTIVE_YE` when active + settled legs co-occur | `near_chain` + `temporal.py` (`{fy}` vs. `{fy-1}`) |
+| `counterparty_credit_policy` | `modality/counterparty` (3) | All 5 eras | `cr` | Defeats false `cr` `ACTIVE_YE`/`UNSPLIT_MENTION` from master netting / collateral policy | `boilerplate.py` class candidate + `sections: ["prose"]` |
+| `modal_sensitivity_hypothetical` | `modality/modal` (3), `unanchored/generic` (3) | All 5 eras | `gen`, all 5 | Prevents hypothetical/sensitivity prose from certifying `ACTIVE_YE` or `EXPLICIT_NONE` | `boilerplate.py` (`policy_may_use` extension) |
+| `definition_recital` | `no-state/definitions` (4) | All 5 eras | `gen`, all 5 | Mention-only (`UNSPLIT_MENTION`); never `ACTIVE_YE` | `between` / sentence-scoped negation |
+| `cross_class_plan_overlay` | `cross-class` (4) | All 5 eras | `eq`, `gen` | Excludes third-party fund / plan-asset / margin-loan holdings | `sections: ["prose","table"]` + `negation.scope="section"` |
+| `wrong_sense_instrument` (13 subfamilies) | `wrong-sense/*` (38: `calls-puts`, `cap`, `cap-phrase`, `catalogue`, `derivative`, `floor`, `forward`, `futures`, `hedge`, `lock`, `misc`, `option`, `swap`) | All 5 eras (`cap-phrase`: `offsetting`/`asu2017`) | `gen`, `ir`, `eq` | Defeats non-derivative homonyms (e.g., loan floor/cap, freight forwarder, derivative works, lease option) | `near_chain` lookbehind/lookahead + dictionary exclusions |
+| `near_trap_and_glue_span` | `proximity/{contextual,glue-spans,near-traps,year-forms}` (12) | All 5 eras | `gen`, `ir`, `cp`, `fx` | Prevents false cross-clause/year-pair/bank-list linkage | `ENearChain` (shared-anchor `Y`) + `temporal.py` |
+| `no_state_mention_residue` | `no-state/mentions` (7) | All 5 eras | `cp`, `gen` | Keeps notional/name-only/crypto-payment mentions out of `ACTIVE_YE` | `sections` + `near_chain` |
+
+### 16.3 Deprecated / flawed legacy tags to drop or rewrite
+
+- **Flat whole-document cleaner regexes** (`acct-CIK` style): drop; replaced by sentence/section-scoped `boilerplate.py` classes and `negation.scope="section"` (Rules 9, 25).
+- **Silence- or immateriality-as-`EXPLICIT_NONE`:** drop; `immaterial_dismissal` and missing mentions never certify `EXPLICIT_NONE` (Rule 8).
+- **Query-length cap-split part tags** (legacy EFTS `compiledcache` / `QUERY-TREE-PLAN`): drop; local trie evaluation has no query-length cap.
+- **Unscoped bare homonym triggers** (bare `"cap"`, `"floor"`, `"forward"`, `"option"`, `"call"`, `"put"`, `"swap"`, `"derivative"`): rewrite with `near_chain` / `between` context and `wrong_sense_instrument` guards before pricing.
+- **Unverified `acct-CIK` tag/list imports:** never adopt directly; re-enter as unverified candidate seeds per §15.4 and price against the fixture-and-era-backed gold set.

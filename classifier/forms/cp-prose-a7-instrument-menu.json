@@ -10,8 +10,76 @@
   ],
   "state_claim": "ACTIVE_YE",
   "pattern": {
-    "form": "instrument-menu (A7 / M19)",
-    "content": "a disclosure sentence listing the class's instrument nouns closed by a position term; state proves the listed instruments as a set"
+    "form": "instrument-menu co-occurrence (cp): enter into + metals/fuels/ag swaps & futures",
+    "content": "Bound prose-scoped instrument-menu ACTIVE_YE leaf for cp: 'enter into' paired with attested commodity swap/forward/futures instrument phrases in the same sentence, restricted to prose sections with sentence-scoped non-use/hypothetical negations and section-scoped 'event of default' negation.",
+    "leaf": {
+      "legs": [
+        {
+          "phrase": "enter into"
+        }
+      ],
+      "or_series": [
+        "aluminum swap",
+        "aluminum swaps",
+        "aluminum forward",
+        "aluminum forwards",
+        "copper swap",
+        "copper swaps",
+        "copper forward",
+        "copper forwards",
+        "steel swap",
+        "steel swaps",
+        "metal swap",
+        "metal swaps",
+        "jet fuel swap",
+        "jet fuel swaps",
+        "diesel swap",
+        "diesel swaps",
+        "heating oil swap",
+        "heating oil swaps",
+        "soybean futures",
+        "wheat futures",
+        "corn futures"
+      ],
+      "sentence": {},
+      "sections": [
+        "prose"
+      ],
+      "negations": [
+        {
+          "legs": [
+            {
+              "phrase": "do not enter into"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "did not enter into"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "may enter into"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "event of default"
+            }
+          ],
+          "scope": "section"
+        }
+      ]
+    }
   },
   "tags": [
     {
@@ -26,7 +94,7 @@
   "dictionary": null,
   "slots": null,
   "specimens": [],
-  "source": "generator2 prose-type inventory, prose-type-only construction (census/generator2-prose-type-inventory.md)",
+  "source": "generator2 prose-type inventory, prose-type-only construction (census/generator2-prose-type-inventory.md); leaf binding from fork round-022-bind-cp-prose-a7-instrument-menu (reconciled tree 1ca2612) (round price: 1 TP gained, 0 FP added, 1 FN removed, 0 DEV TP lost, 0 OOS TP lost, fork frame)",
   "price": {},
   "status": "loose",
   "caveats": [

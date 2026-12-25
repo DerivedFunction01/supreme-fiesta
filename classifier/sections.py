@@ -541,7 +541,7 @@ def section_spans(
     filing's whole build; a document in which no block locates
     stands as a single whole-document span.
     """
-    starts: list[int] = []
+    starts: list[tuple[int, str, bool]] = []
     cursor = 0
     for blk in blocks:
         block_tokens = tokenize(str(blk["text"]))
@@ -550,7 +550,10 @@ def section_spans(
         at = _match_start(tokens, block_tokens, cursor)
         if at is None:
             continue
-        starts.append(at)
+        raw_kind = str(blk.get("kind", "para"))
+        kind = "table" if raw_kind in ("table", "table_row") else "prose"
+        is_exhibit = bool(blk.get("is_exhibit", False))
+        starts.append((at, kind, is_exhibit))
         cursor = at + 1
     if not starts:
         if not tokens:
@@ -561,18 +564,22 @@ def section_spans(
                 "start": stream_offset,
                 "end": stream_offset + len(tokens),
                 "document": document,
+                "kind": "prose",
+                "is_exhibit": False,
             }
         ]
     spans: list[dict[str, object]] = []
-    for i, at in enumerate(starts):
+    for i, (at, kind, is_exhibit) in enumerate(starts):
         begin = 0 if i == 0 else at
-        end = starts[i + 1] if i + 1 < len(starts) else len(tokens)
+        end = starts[i + 1][0] if i + 1 < len(starts) else len(tokens)
         spans.append(
             {
                 "section_key": f"{document}#{i}",
                 "start": stream_offset + begin,
                 "end": stream_offset + end,
                 "document": document,
+                "kind": kind,
+                "is_exhibit": is_exhibit,
             }
         )
     return spans

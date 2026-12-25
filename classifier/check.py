@@ -1697,6 +1697,178 @@ def check_jobs_contract() -> list[str]:
     return problems
 
 
+def check_form_feature_usage() -> list[str]:
+    """Non-breaking structural diagnostic (classifier/LOOP_GUARDS.md):
+    prints live bound/inert counts, adopted/priced counts,
+    fy_window+legs:[] no-ops, EXPLICIT_NONE/EXITED_YE bound counts,
+    section/slot/dictionary/DEDESIGNATED usage counts, and whether
+    sections.py preserves table/prose labels. Always exits 0 (returns
+    no failures) so live runs are never broken by warnings."""
+    root = str(HOME.parent)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    from classifier.formset import load_form_set
+    from classifier.sections import section_spans
+
+    fs = load_form_set(HOME / "forms")
+    total = len(fs.forms)
+    bound = [f for f in fs.forms if f.binding is not None]
+    inert = [f for f in fs.forms if f.binding is None]
+    adopted = [f for f in fs.forms if f.status == "adopted"]
+    loose = [f for f in fs.forms if f.status == "loose"]
+    priced = [f for f in fs.forms if bool(f.price)]
+
+    explicit_none_bound = sum(1 for f in bound if f.state_claim == "EXPLICIT_NONE")
+    exited_ye_bound = sum(1 for f in bound if f.state_claim == "EXITED_YE")
+    sections_used = sum(1 for f in bound if f.binding.sections)
+    neg_scope_section = sum(
+        1 for f in bound if any(n.scope == "section" for n in f.binding.negations)
+    )
+    dedesignated_tags = sum(
+        1
+        for f in fs.forms
+        if "DEDESIGNATED" in str(f.state_claim).upper()
+        or any("DEDESIGNATED" in str(v).upper() for _, v in f.tags)
+    )
+
+    def _walk_form_records(obj):
+        if isinstance(obj, dict):
+            if "id" in obj and "pattern" in obj:
+                yield obj
+            else:
+                for val in obj.values():
+                    yield from _walk_form_records(val)
+        elif isinstance(obj, list):
+            for item in obj:
+                yield from _walk_form_records(item)
+
+    fy_window_empty_legs = 0
+    slots_json = 0
+    dict_json = 0
+    dedesignated_json = 0
+    near_chain_json = 0
+    between_json = 0
+    boilerplate_json = 0
+    temporal_json = 0
+    for path in sorted((HOME / "forms").glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for rec in _walk_form_records(data):
+            if rec.get("slots"):
+                slots_json += 1
+            if rec.get("dictionary"):
+                dict_json += 1
+            rec_dump = json.dumps(rec)
+            if "DEDESIGNATED" in rec_dump:
+                dedesignated_json += 1
+            if "boilerplate_class" in rec_dump or "BOILERPLATE_CLASSES" in rec_dump:
+                boilerplate_json += 1
+            if "temporal_role" in rec_dump or "classify_temporal_span" in rec_dump:
+                temporal_json += 1
+            pat = rec.get("pattern") or {}
+            leaf = pat.get("leaf") if isinstance(pat, dict) else None
+            if isinstance(leaf, dict):
+                legs = leaf.get("legs") or []
+                if any(isinstance(lg, dict) and "near_chain" in lg for lg in legs):
+                    near_chain_json += 1
+                if any(isinstance(lg, dict) and "between" in lg for lg in legs):
+                    between_json += 1
+                sq = leaf.get("sentence")
+                if (
+                    isinstance(sq, dict)
+                    and sq.get("fy_window") is not None
+                    and not legs
+                ):
+                    fy_window_empty_legs += 1
+                elif leaf.get("fy_window") is not None and not legs:
+                    fy_window_empty_legs += 1
+                for neg in leaf.get("negations") or []:
+                    if (
+                        isinstance(neg, dict)
+                        and neg.get("fy_window") is not None
+                        and not neg.get("legs")
+                    ):
+                        fy_window_empty_legs += 1
+
+    boilerplate_py_refs = 0
+    temporal_py_refs = 0
+    for py_path in sorted(HOME.glob("*.py")):
+        if py_path.name in ("boilerplate.py", "temporal.py", "check.py"):
+            continue
+        py_text = py_path.read_text(encoding="utf-8")
+        if "classifier.boilerplate" in py_text or "boilerplate_sentence_indices" in py_text or "tag_boilerplate_sentences" in py_text:
+            boilerplate_py_refs += 1
+        if "classifier.temporal" in py_text or "classify_temporal_span" in py_text:
+            temporal_py_refs += 1
+
+    probe_spans = section_spans(
+        [{"kind": "table", "text": "alpha beta"}],
+        ["alpha", "beta"],
+        lambda s: s.lower().split(),
+        "probe.txt",
+    )
+    preserves_kind = bool(
+        probe_spans and any(k in probe_spans[0] for k in ("kind", "block_kind", "label"))
+    )
+
+    ratio = (len(bound) / total) if total else 0.0
+    print(
+        f"DIAG       form-feature-usage: total={total} bound={len(bound)} "
+        f"inert={len(inert)} ratio={ratio:.4f} adopted={len(adopted)} "
+        f"loose={len(loose)} priced={len(priced)}"
+    )
+    print(
+        f"DIAG       form-feature-usage: EXPLICIT_NONE_bound={explicit_none_bound} "
+        f"EXITED_YE_bound={exited_ye_bound} fy_window_empty_legs={fy_window_empty_legs}"
+    )
+    print(
+        f"DIAG       form-feature-usage: sections={sections_used} "
+        f"neg_scope_section={neg_scope_section} slots_json={slots_json} "
+        f"dictionary_json={dict_json} DEDESIGNATED_tags={dedesignated_tags} "
+        f"DEDESIGNATED_json={dedesignated_json} sections_preserves_kind={preserves_kind}"
+    )
+    print(
+        f"DIAG       form-feature-usage: near_chain={near_chain_json} "
+        f"between={between_json} boilerplate_json={boilerplate_json} "
+        f"boilerplate_py_refs={boilerplate_py_refs} temporal_json={temporal_json} "
+        f"temporal_py_refs={temporal_py_refs}"
+    )
+    unused_primitives = []
+    if near_chain_json == 0:
+        unused_primitives.append("near_chain")
+    if between_json == 0:
+        unused_primitives.append("between")
+    if boilerplate_json == 0 and boilerplate_py_refs == 0:
+        unused_primitives.append("boilerplate")
+    if temporal_json == 0 and temporal_py_refs == 0:
+        unused_primitives.append("temporal")
+    if unused_primitives:
+        print(
+            "WARN       form-feature-usage: unused primitives: "
+            + ", ".join(unused_primitives)
+        )
+    if fy_window_empty_legs:
+        print(
+            f"WARN       form-feature-usage: {fy_window_empty_legs} form(s) have "
+            "fy_window set with legs=[] (silent no-op)"
+        )
+    if sections_used == 0 or neg_scope_section == 0:
+        print(
+            f"WARN       form-feature-usage: unused section scoping "
+            f"(sections={sections_used}, neg_scope_section={neg_scope_section})"
+        )
+    if dedesignated_tags == 0:
+        print(
+            "WARN       form-feature-usage: 0 compiled DEDESIGNATED tags/claims "
+            f"(raw json mentions={dedesignated_json})"
+        )
+    if not preserves_kind:
+        print(
+            "WARN       form-feature-usage: sections.section_spans drops "
+            "table/prose block kind labels"
+        )
+    return []
+
+
 # name, owning step, callable or None (None = registered, unbuilt)
 CHECKS = [
     ("apparatus-sections", 1, check_apparatus_sections),
@@ -1708,6 +1880,7 @@ CHECKS = [
     ("forms-census-parity", 3, check_forms_census_parity),
     ("rounds-ledger-schema", 6, check_rounds_ledger_schema),
     ("jobs-contract", 6, check_jobs_contract),
+    ("form-feature-usage", 3, check_form_feature_usage),
 ]
 
 

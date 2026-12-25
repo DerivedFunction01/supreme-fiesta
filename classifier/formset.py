@@ -49,6 +49,8 @@ from pathlib import Path
 from classifier.index_builder import tokenize_alnum
 from classifier.leaves import (
     ENear,
+    EBetween,
+    ENearChain,
     ENearPhrase,
     EPhrase,
     ESentenceQuery,
@@ -153,6 +155,28 @@ def _leg(spec: dict):
         return ENearPhrase(
             str(left), str(right), int(width), bool(spec.get("ordered", False))
         )
+    if "near_chain" in spec:
+        ops = tuple(str(o) for o in spec["near_chain"])
+        if len(ops) < 3:
+            raise ValueError(f"near_chain requires >= 3 operands: {spec!r}")
+        if "widths" in spec:
+            ws = tuple(int(w) for w in spec["widths"])
+        elif "width" in spec:
+            ws = tuple([int(spec["width"])] * (len(ops) - 1))
+        else:
+            raise ValueError(f"near_chain requires widths or width: {spec!r}")
+        if len(ws) != len(ops) - 1:
+            raise ValueError(f"near_chain widths length must equal len(operands)-1: {spec!r}")
+        return ENearChain(operands=ops, widths=ws, ordered=bool(spec.get("ordered", False)))
+    if "between" in spec:
+        start, target, end = spec["between"]
+        mw = spec.get("max_width")
+        return EBetween(
+            start=str(start),
+            target=str(target),
+            end=str(end),
+            max_width=int(mw) if mw is not None else None,
+        )
     raise ValueError(f"a leaf leg names no leaf class: {spec!r}")
 
 
@@ -225,6 +249,17 @@ def _leg_form(leg) -> dict:
             "near_phrase": [leg.left, leg.right, leg.width],
             "ordered": leg.ordered,
         }
+    if isinstance(leg, ENearChain):
+        return {
+            "near_chain": list(leg.operands),
+            "widths": list(leg.widths),
+            "ordered": leg.ordered,
+        }
+    if isinstance(leg, EBetween):
+        out = {"between": [leg.start, leg.target, leg.end]}
+        if leg.max_width is not None:
+            out["max_width"] = leg.max_width
+        return out
     raise ValueError(f"a compiled leg names no leaf class: {leg!r}")
 
 

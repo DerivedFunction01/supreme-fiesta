@@ -1,0 +1,159 @@
+"""Reusable boilerplate sentence classification over per-filing index records.
+
+Tags boilerplate sentences once by reusable semantic class using posting
+lookups over the filing's existing token stream and sentence boundaries
+(no regex scanning over raw text), so forms can exclude boilerplate classes
+consistently instead of duplicating literal negation strings across records.
+
+All patterns are derived generically from accounting disclosure structure:
+- hedge_documentation: inception documentation & effectiveness policy prose
+- aoci_reclassification_policy: generic AOCI reclassification policy prose
+- designation_definition: generic definitional prose for hedge types
+- policy_may_use: hypothetical/permissible "may use" policy statements
+- equity_comp_plan: stock-based / equity incentive compensation plans
+- filing_furniture: table-of-contents, signature-block, and caption prose
+- cross_reference_pointer: pointers to other notes, exhibits, or disclosures
+- libor_transition: LIBOR fallback / SOFR / ARRC transition disclosure prose
+- immaterial_dismissal: immaterial-effect / immaterial-fair-value dismissals
+"""
+
+from __future__ import annotations
+
+from typing import Mapping, Sequence
+
+# Reusable boilerplate class -> tuple of token-phrase cues (any cue matching
+# inside a sentence marks that sentence with the class label).
+BOILERPLATE_CLASSES: dict[str, tuple[tuple[str, ...], ...]] = {
+    "hedge_documentation": (
+        ("formal", "documentation"),
+        ("at", "inception", "for", "all", "hedging"),
+        ("hedging", "relationships", "are", "documented"),
+        ("assess", "hedge", "effectiveness"),
+    ),
+    "aoci_reclassification_policy": (
+        ("reclassified", "from", "accumulated", "other", "comprehensive", "income"),
+        ("amounts", "reclassified", "from", "aoci"),
+    ),
+    "designation_definition": (
+        ("types", "of", "hedge", "accounting"),
+        ("cash", "flow", "hedge", "and", "fair", "value", "hedge"),
+    ),
+    "policy_may_use": (
+        ("may", "use", "derivative"),
+        ("may", "enter", "into"),
+        ("from", "time", "to", "time", "may"),
+        ("retain", "the", "flexibility"),
+    ),
+    "equity_comp_plan": (
+        ("equity", "plan"),
+        ("incentive", "plan"),
+        ("equity", "incentive", "plan"),
+        ("stock", "option", "plan"),
+    ),
+    "filing_furniture": (
+        ("table", "of", "contents"),
+        ("pursuant", "to", "the", "requirements", "of", "section"),
+        ("signatures",),
+    ),
+    "cross_reference_pointer": (
+        ("for", "further", "information", "see"),
+        ("refer", "to", "note"),
+        ("incorporated", "by", "reference"),
+        ("see", "note"),
+    ),
+    "libor_transition": (
+        ("libor", "fallback"),
+        ("alternative", "reference", "rate"),
+        ("reference", "rate", "reform"),
+        ("sofr", "transition"),
+    ),
+    "immaterial_dismissal": (
+        ("immaterial", "effect"),
+        ("immaterial", "fair", "value"),
+        ("immaterial", "notional"),
+        ("not", "material", "to", "our", "financial"),
+    ),
+}
+
+
+def _phrase_positions(postings: Mapping[str, Sequence[int]], phrase: tuple[str, ...]) -> list[int]:
+    """Return starting token ordinals where the exact contiguous phrase occurs."""
+    if not phrase:
+        return []
+    first = postings.get(phrase[0])
+    if not first:
+        return []
+    if len(phrase) == 1:
+        return list(first)
+    sets = [set(postings.get(tok, ())) for tok in phrase[1:]]
+    if any(not s for s in sets):
+        return []
+    hits: list[int] = []
+    for pos in first:
+        if all((pos + offset) in sets[offset - 1] for offset in range(1, len(phrase))):
+            hits.append(pos)
+    return hits
+
+
+def _sentence_index_for_pos(sentence_ends: Sequence[int], pos: int) -> int:
+    """Return 0-based sentence ordinal containing token position `pos`."""
+    lo, hi = 0, len(sentence_ends) - 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if pos < sentence_ends[mid]:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo
+
+
+def tag_boilerplate_sentences(
+    index_record: Mapping,
+    classes: Mapping[str, tuple[tuple[str, ...], ...]] | None = None,
+) -> list[dict]:
+    """Classify each boilerplate sentence once across an index record.
+
+    Returns a sorted list of dicts:
+        {"sentence_idx": int, "start": int, "end": int, "labels": list[str]}
+    """
+    postings = index_record.get("postings") or {}
+    sentence_ends = index_record.get("sentence_ends") or []
+    if not postings or not sentence_ends:
+        return []
+
+    spec = BOILERPLATE_CLASSES if classes is None else classes
+    by_sentence: dict[int, set[str]] = {}
+    for label, phrases in spec.items():
+        for phrase in phrases:
+            for pos in _phrase_positions(postings, phrase):
+                s_idx = _sentence_index_for_pos(sentence_ends, pos)
+                if 0 <= s_idx < len(sentence_ends):
+                    by_sentence.setdefault(s_idx, set()).add(label)
+
+    out: list[dict] = []
+    for s_idx in sorted(by_sentence):
+        start = 0 if s_idx == 0 else sentence_ends[s_idx - 1]
+        end = sentence_ends[s_idx]
+        out.append(
+            {
+                "sentence_idx": s_idx,
+                "start": start,
+                "end": end,
+                "labels": sorted(by_sentence[s_idx]),
+            }
+        )
+    return out
+
+
+def boilerplate_sentence_indices(
+    index_record: Mapping,
+    labels: Sequence[str] | None = None,
+    classes: Mapping[str, tuple[tuple[str, ...], ...]] | None = None,
+) -> set[int]:
+    """Return sentence ordinals carrying any of `labels` (or any boilerplate label)."""
+    wanted = set(labels) if labels is not None else None
+    hits: set[int] = set()
+    for row in tag_boilerplate_sentences(index_record, classes=classes):
+        if wanted is None or (wanted.intersection(row["labels"])):
+            hits.add(row["sentence_idx"])
+    return hits

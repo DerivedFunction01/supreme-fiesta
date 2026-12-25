@@ -10,8 +10,85 @@
  ],
  "state_claim": "EXITED_YE",
  "pattern": {
-  "form": "generator2 family F4 construction (fx)",
-  "content": "Exited FX position: the EXITED kind and exit frames (the exit forms are F14)."
+  "form": "exited position co-occurrence (fx): terminated + instrument + {fy}",
+  "content": "Bound co-occurrence EXITED_YE leaf for fx: termination/exit leg paired with class instrument in same sentence within fy_window=3.",
+  "leaf": {
+   "legs": [
+    {
+     "token": "terminated"
+    },
+    {
+     "token": "{fy}"
+    }
+   ],
+   "or_series": [
+    "foreign currency forward",
+    "foreign currency forwards",
+    "foreign exchange forward",
+    "foreign exchange forwards",
+    "foreign currency swap",
+    "foreign currency swaps",
+    "cross-currency swap",
+    "cross-currency swaps",
+    "currency swap",
+    "currency swaps",
+    "foreign currency option",
+    "foreign currency options",
+    "foreign currency derivative",
+    "foreign currency derivatives",
+    "foreign exchange derivative",
+    "foreign exchange derivatives",
+    "foreign currency contract",
+    "foreign currency contracts",
+    "foreign exchange contract",
+    "foreign exchange contracts"
+   ],
+   "sentence": {
+    "fy_window": 3
+   },
+   "negations": [
+    {
+     "legs": [
+      {
+       "phrase": "no longer"
+      }
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "not terminated"
+      }
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "may be terminated"
+      }
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "could be terminated"
+      }
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "event of default"
+      }
+     ],
+     "scope": "section"
+    }
+   ]
+  }
  },
  "tags": [
   {
@@ -26,7 +103,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F4 (census/generator2-coverage.md §3)",
+ "source": "generator2 family F4 (census/generator2-coverage.md §3); leaf binding from fork round-021-bind-fx-f4-exited-batch-price (reconciled tree 1ca2612) (round price: 1 TP gained, 0 FP added, 1 FN removed, 0 DEV TP lost, 0 OOS TP lost, fork frame)",
  "price": {},
  "status": "loose",
  "caveats": [

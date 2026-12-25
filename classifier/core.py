@@ -330,7 +330,10 @@ def _evaluate_form(filing: _Filing, form) -> list[Match]:
         anchors = [
             p
             for p in anchors
-            if str(filing.section_of(p)["section_key"]) in binding.sections
+            if (
+                str(filing.section_of(p)["section_key"]) in binding.sections
+                or str(filing.section_of(p).get("kind", "")) in binding.sections
+            )
         ]
     for negation in binding.negations:
         if not evaluator.eval_query(negation.query):

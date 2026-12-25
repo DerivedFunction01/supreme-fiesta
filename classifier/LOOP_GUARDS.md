@@ -178,6 +178,66 @@ records; anything regenerable is named by its regeneration
 source instead. The act: regenerable content found in a handoff
 is removed and replaced by its source pointer.
 
+## Structural anti-regression guards
+
+**Bound vs. inert form ratio and promotion accounting.** A large
+standing form count can mask a small active surface when most
+records compile unbound. The measure: every round reports the
+bound vs. inert compiled form counts and ratio alongside
+`loose -> adopted` and priced form counts, computed directly from
+the compiled form set (`classifier/formset.py`) via
+`classifier/check.py`'s `form-feature-usage` diagnostic. The act:
+inert forms are never counted as active coverage; promotions and
+pricing state move visibly with every round's accounting.
+
+**Literal-negation-only diffs.** A round that adds only literal
+negation strings (`0` recall phrases and `0` newly bound forms)
+trims surface false positives without expanding recall or binding
+the inert inventory. The measure: every candidate diff reports
+new recall phrases, newly bound forms, and literal negations
+separately. The act: flag literal-negation-only diffs in the
+round's accounting and pivot toward recall/binding leverage
+rather than serial negation trimming.
+
+**Dead or silent no-op features.** Declared schema features that
+compile without runtime effect give the appearance of expressiveness
+while changing zero decisions. The measure: `classifier/check.py`'s
+non-breaking `form-feature-usage` diagnostic reports live counts
+of `fy_window` set with `legs: []`, active uses of `sections`,
+`scope: "section"`, `slots`, `dictionary`, and `DEDESIGNATED`,
+live counts for `near_chain`, `between`, `boilerplate`, and
+`temporal` (`classifier/SCHEMA.md` §§14–15), and whether
+`classifier/sections.py`'s `section_spans` preserves
+`table`/`prose` block kind labels. The act: any silent no-op or
+unused-primitive count is surfaced as a warning in the check output
+and tracked as a structural cure rather than assumed active.
+
+**Unverified legacy candidate seeds.** Legacy rule sets such as
+`acct-CIK` are old and flawed (true in some places, wrong in
+others), whereas `generator2` templates and rules are backed by
+fixtures and eras (`classifier/SCHEMA.md` §15.4). The measure:
+form provenance names whether a pattern originated from a
+fixture-and-era-backed source or an unverified legacy seed. The act:
+any pattern mined from `acct-CIK` enters strictly as an unverified
+candidate seed and must be priced and tested against the
+fixture-and-era-backed gold set before adoption — never treated as
+authoritative ground truth.
+
+**Per-class control agreement alongside locked subsets.** Aggregate
+control pass rates hide a single class regressing inside the
+blind-control pool. The measure: every round reports per-class
+control agreement rates alongside the locked control subset
+denominators and per-class certifying-direction disagreements
+(`classifier/SCHEMA.md` §9). The act: a round reports per-class
+agreement and certifying disagreements together with its locked
+subset counts — never an aggregate-only control headline.
+
+**Non-vacuous diagnostic gates.** A check that runs without
+inspecting its standing input can report green while coverage is
+empty. The measure: structural diagnostics emit the live counts
+they inspected on every run. The act: verify counts are non-zero
+or explicitly flagged as warnings whenever a surface stands empty.
+
 ## Async probes
 
 **Heartbeat freshness is read from the run record.** A probe's

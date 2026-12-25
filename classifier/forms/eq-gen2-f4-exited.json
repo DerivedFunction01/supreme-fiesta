@@ -10,8 +10,80 @@
  ],
  "state_claim": "EXITED_YE",
  "pattern": {
-  "form": "exited position",
-  "content": "EXITED kind and exit frames; the exit forms are F14."
+  "form": "anchored near_chain EXITED_YE (eq): equity + terminated + {fy} w=5 prose",
+  "content": "EXITED kind and exit frames; the exit forms are F14.",
+  "leaf": {
+   "legs": [
+    {
+     "near_chain": [
+      "equity",
+      "terminated",
+      "{fy}"
+     ],
+     "widths": [
+      5,
+      5
+     ],
+     "ordered": false
+    }
+   ],
+   "sentence": {
+    "fy_window": 3
+   },
+   "sections": [
+    "prose"
+   ],
+   "negations": [
+    {
+     "legs": [
+      {
+       "phrase": "no longer"
+      }
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "event of default"
+      }
+     ],
+     "scope": "section"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "could be terminated"
+      }
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "may be terminated"
+      }
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "equity plan"
+      }
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "incentive plan"
+      }
+     ],
+     "scope": "sentence"
+    }
+   ]
+  }
  },
  "tags": [
   {
@@ -26,7 +98,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F4 (census/generator2-coverage.md \u00a73)",
+ "source": "generator2 family F4 (census/generator2-coverage.md \u00a73); leaf binding from fork round-020-near-chain-between-and-batch-bind (reconciled tree 1ca2612) (round price: 1 TP gained, 0 FP added, 1 FN removed, fork frame)",
  "price": {},
  "status": "loose",
  "caveats": [

@@ -9,10 +9,13 @@ the lifecycle states and their semantics), `docs/INDEX.md`
 (the standing documents, each with its present role),
 `docs/SPEC.md` (the disposition and pricing rules), then
 `docs/CHECKLIST.md` (the measured entries and the binding query
-procedure). The classifier apparatus — `classifier/SCHEMA.md`,
-`classifier/RULES.md`, and `classifier/LOOP_GUARDS.md` (with the
-async job contract under `classifier/jobs/`) — is the home an
-executor runs from.
+procedure). The classifier apparatus — `classifier/SCHEMA.md` (including
+§§14–15: `ENearChain`/`near_chain`, `EBetween`/`between`,
+reusable boilerplate sentence-class tagging in
+`classifier/boilerplate.py`, and duration-vs-time checks in
+`classifier/temporal.py`), `classifier/RULES.md`, and
+`classifier/LOOP_GUARDS.md` (with the async job contract under
+`classifier/jobs/`) — is the home an executor runs from.
 The register's own documents state the register's form; the
 goal and plan records live outside the tree. The archived
 system stands in `archive/` as record, under
@@ -37,7 +40,10 @@ never live routing.
 
 ## The gate
 
-- `classifier/check.py` is the validation home, governed by
+- `classifier/check.py` is the validation home (including the
+  non-breaking `form-feature-usage` diagnostic covering
+  `near_chain`, `between`, `boilerplate`, and `temporal` live
+  counts alongside bound/inert ratios), governed by
   `classifier/RULES.md` and `classifier/SCHEMA.md`: a registry
   of named checks, each owned by a step; built checks run, and
   an unbuilt check reports by name, never as a pass. A red is

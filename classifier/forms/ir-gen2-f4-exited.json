@@ -10,8 +10,81 @@
  ],
  "state_claim": "EXITED_YE",
  "pattern": {
-  "form": "exited position prose",
-  "content": "EXITED kind and exit frames: interest-rate position exited before the anchor"
+  "form": "exited position co-occurrence (ir): terminated + instrument + {fy}",
+  "content": "Bound co-occurrence EXITED_YE leaf for ir: termination/exit leg paired with class instrument in same sentence within fy_window=3.",
+  "leaf": {
+   "legs": [
+    {
+     "token": "terminated"
+    },
+    {
+     "token": "{fy}"
+    }
+   ],
+   "or_series": [
+    "interest rate swap",
+    "interest rate swaps",
+    "interest rate cap",
+    "interest rate caps",
+    "interest rate floor",
+    "interest rate floors",
+    "interest rate collar",
+    "interest rate collars",
+    "interest rate derivative",
+    "interest rate derivatives",
+    "interest rate contract",
+    "interest rate contracts",
+    "interest rate hedge",
+    "interest rate hedges",
+    "swaption",
+    "swaptions"
+   ],
+   "sentence": {
+    "fy_window": 3
+   },
+   "negations": [
+    {
+     "legs": [
+      {
+       "phrase": "no longer"
+      }
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "not terminated"
+      }
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "could be terminated"
+      }
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "may be terminated"
+      }
+     ],
+     "scope": "sentence"
+    },
+    {
+     "legs": [
+      {
+       "phrase": "event of default"
+      }
+     ],
+     "scope": "section"
+    }
+   ]
+  }
  },
  "tags": [
   {
@@ -26,7 +99,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family FF4 (census/generator2-coverage.md §3)",
+ "source": "generator2 family FF4 (census/generator2-coverage.md §3); leaf binding from fork round-019-bind-ir-f4-exited-batch-price (reconciled tree 1ca2612) (round price: 1 TP gained, 0 FP added, 1 FN removed, fork frame)",
  "price": {},
  "status": "loose",
  "caveats": [

@@ -64,3 +64,14 @@
 - A census reported from a delta run, or a delta zero
   reported as a tree zero.
 - A builder's own audit run offered as the adoption proof.
+- Repo-specific structural anti-regression checks skipped or
+  masked: review `classifier/LOOP_GUARDS.md` (bound vs. inert
+  form ratio, literal-negation-only diffs, dead/silent no-op
+  features, and per-class control agreement with locked subsets)
+  and the non-breaking `form-feature-usage` diagnostic output
+  from `python3 -m classifier.check` on every audit pass.
+  (Spec-specific / cross-project audit-gate patterns — such as
+  non-vacuous diagnostic counts, active-vs-inert surface ratios,
+  and per-class agreement alongside locked subsets — are flagged
+  for routing through `spec-driven-starter` rather than folded
+  silently into repo-only skills.)
