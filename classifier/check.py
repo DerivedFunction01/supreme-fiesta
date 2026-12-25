@@ -1179,7 +1179,14 @@ def check_jobs_contract() -> list[str]:
     the contract manifest into its own form against a fixture
     executable; and the ledger's job provenance block validates
     both ways — present in form, absent standing, malformed
-    refused by name."""
+    refused by name; and the batch pricing mode prices a fixture
+    batch in one combined evaluation — per-leaf marginals equal
+    to the leaves' standalone prices, an overlapping pair in the
+    conflict set with its non-additivity priced, the lexicon
+    channel moving a claim-free cell while the batch certifies
+    nothing, and the batch identity binding the frozen manifest
+    (a post-freeze edit moving the batch id, a candidate
+    colliding with the baseline refused by name)."""
     import tempfile
     import time
 
@@ -1403,6 +1410,289 @@ def check_jobs_contract() -> list[str]:
         problems.append("a job block with a non-string run identity is not refused")
     if not any("job missing key: form_set_version" in p for p in bad_problems):
         problems.append("a job block missing its form-set version is not refused")
+
+    # -- the batch pricing mode (§12): a baseline and a candidate
+    # batch priced in one combined evaluation per filing, with
+    # per-leaf marginals equal to the leaves' standalone prices,
+    # an overlapping pair landing in the conflict set with its
+    # non-additivity priced, the lexicon channel moving a
+    # claim-free cell while the batch certifies nothing, and the
+    # batch identity binding the frozen manifest.
+    from classifier.core import classify_filing
+    from classifier.formset import compile_form_set
+    from classifier.index_builder import build_filing_index
+    from classifier.jobs.batch_pricing import (
+        candidate_batch_id,
+        form_batch_job,
+        freeze_manifest,
+        run_batch,
+    )
+    from classifier.rounds_ledger import price_round as _price_round
+
+    def _batch_form(fid, cls, claim, phrase, instrument):
+        return {
+            "id": fid,
+            "class": cls,
+            "era_branches": list(_FIXTURE_ERAS),
+            "state_claim": claim,
+            "pattern": {
+                "form": "leaf",
+                "leaf": {"legs": [{"phrase": phrase}], "or_series": []},
+            },
+            "tags": [
+                {"kind": "instrument", "value": instrument},
+                {"kind": "state", "value": claim},
+            ],
+            "dictionary": None,
+            "slots": None,
+            "specimens": [],
+            "source": "the jobs check's batch fixture forms",
+            "price": {},
+            "status": "loose",
+        }
+
+    batch_baseline = [
+        _batch_form(
+            "batch-base-ir-swaps", "ir", "ACTIVE_YE",
+            "interest rate swap", "interest rate swap",
+        )
+    ]
+    batch_candidates = [
+        _batch_form(
+            "batch-cand-fx-forwards", "fx", "ACTIVE_YE",
+            "foreign currency forwards", "foreign currency forwards",
+        ),
+        _batch_form(
+            "batch-cand-ir-notional", "ir", "ACTIVE_YE",
+            "notional amount", "notional amount",
+        ),
+        _batch_form(
+            "batch-cand-ir-options", "ir", "ACTIVE_YE",
+            "currency option", "currency option",
+        ),
+        _batch_form(
+            "batch-cand-gen-portfolio", "gen", "EXPLICIT_NONE",
+            "intergalactic treasury notes", "swaps portfolio",
+        ),
+    ]
+    batch_texts = {
+        "1000020_2021": (
+            "The company enters into interest rate swap agreements "
+            "to hedge variable rate debt."
+        ),
+        "1000021_2019": (
+            "The company enters into foreign currency forwards to "
+            "manage transaction exposure."
+        ),
+        "1000022_1998": (
+            "The company holds currency option contracts and reports "
+            "a notional amount of 40 million."
+        ),
+        "1000023_2020": "The company reviews its swaps portfolio quarterly.",
+    }
+    batch_records = [
+        build_filing_index(
+            key,
+            "000" + key.replace("_", "") + "000001",
+            [{"role": "primary", "name": "p.txt", "text": text}],
+        )
+        for key, text in batch_texts.items()
+    ]
+    batch_gold = {
+        ("1000020_2021", "ir"): "ACTIVE_YE",
+        ("1000021_2019", "fx"): "ACTIVE_YE",
+        ("1000022_1998", "ir"): "ACTIVE_YE",
+        ("1000023_2020", "ir"): "NON_MENTION",
+    }
+    batch_run_id = "fixture-batch-check"
+    report = run_batch(
+        batch_records, batch_baseline, batch_candidates, batch_gold, batch_run_id
+    )
+    leaves = {leaf["form_id"]: leaf for leaf in report["leaves"]}
+
+    def _marginal_total(leaf, field):
+        return sum(
+            cell[field]
+            for eras in leaf["marginal"].values()
+            for splits in eras.values()
+            for cell in splits.values()
+        )
+
+    def _price_diff(base_prices, side_prices):
+        diff = {}
+        for cls in set(base_prices) | set(side_prices):
+            eras = set(base_prices.get(cls, {})) | set(side_prices.get(cls, {}))
+            for era in eras:
+                for split in ("dev", "oos"):
+                    base_cell = (
+                        base_prices.get(cls, {}).get(era, {}).get(split, {})
+                    )
+                    side_cell = (
+                        side_prices.get(cls, {}).get(era, {}).get(split, {})
+                    )
+                    cell = {
+                        f: side_cell.get(f, 0) - base_cell.get(f, 0)
+                        for f in ("tp", "fp", "fn")
+                    }
+                    if any(cell.values()):
+                        diff[(cls, era, split)] = cell
+        return diff
+
+    def _marginal_cells(leaf):
+        cells = {}
+        for cls, eras in leaf["marginal"].items():
+            for era, splits in eras.items():
+                for split, cell in splits.items():
+                    if any(cell.values()):
+                        cells[(cls, era, split)] = cell
+        return cells
+
+    base_set = compile_form_set(batch_baseline)
+    base_decisions = [
+        d
+        for rec in batch_records
+        for d in classify_filing(rec, base_set, batch_run_id)
+    ]
+    base_prices = _price_round(base_decisions, batch_gold)["prices"]
+    if report["baseline"]["prices"] != base_prices:
+        problems.append("the batch's baseline price is not the standalone price")
+    for fid in ("batch-cand-fx-forwards", "batch-cand-ir-options"):
+        record = next(c for c in batch_candidates if c["id"] == fid)
+        side_set = compile_form_set([*batch_baseline, record])
+        side_decisions = [
+            d
+            for rec in batch_records
+            for d in classify_filing(rec, side_set, batch_run_id)
+        ]
+        standalone = _price_diff(
+            base_prices, _price_round(side_decisions, batch_gold)["prices"]
+        )
+        if _marginal_cells(leaves[fid]) != standalone:
+            problems.append(
+                f"the batch marginal for {fid} is not its standalone price"
+            )
+    fx_leaf = leaves["batch-cand-fx-forwards"]
+    if (
+        _marginal_total(fx_leaf, "tp") != 1
+        or _marginal_total(fx_leaf, "fn") != -1
+        or _marginal_total(fx_leaf, "fp") != 0
+    ):
+        problems.append("the independent leaf's marginal is not its flip")
+    if [
+        (c["key"], c["class"]) for c in fx_leaf["flipped_cells"]
+    ] != [("1000021_2019", "fx")]:
+        problems.append("the independent leaf's flipped cell is not its claim")
+
+    options_leaf = leaves["batch-cand-ir-options"]
+    notional_leaf = leaves["batch-cand-ir-notional"]
+    for leaf in (options_leaf, notional_leaf):
+        if [
+            (c["key"], c["class"]) for c in leaf["flipped_cells"]
+        ] != [("1000022_1998", "ir")]:
+            problems.append("a conflicted leaf's flipped cell is not the shared claim")
+    if len(report["conflict_set"]) != 1:
+        problems.append("the batch's conflict set does not name the shared claim")
+    else:
+        conflict = report["conflict_set"][0]
+        if set(conflict["leaves"]) != {
+            "batch-cand-ir-options",
+            "batch-cand-ir-notional",
+        } or conflict["cells"] != [{"key": "1000022_1998", "class": "ir"}]:
+            problems.append("the conflict set names the wrong pair or cell")
+    joint_set = compile_form_set(
+        [
+            *batch_baseline,
+            next(c for c in batch_candidates if c["id"] == "batch-cand-ir-options"),
+            next(c for c in batch_candidates if c["id"] == "batch-cand-ir-notional"),
+        ]
+    )
+    joint_decisions = [
+        d
+        for rec in batch_records
+        for d in classify_filing(rec, joint_set, batch_run_id)
+    ]
+    joint = _price_diff(
+        base_prices, _price_round(joint_decisions, batch_gold)["prices"]
+    )
+    joint_tp = sum(cell["tp"] for cell in joint.values())
+    marginal_tp = _marginal_total(options_leaf, "tp") + _marginal_total(
+        notional_leaf, "tp"
+    )
+    if joint_tp != 1 or marginal_tp != 2:
+        problems.append(
+            "the conflicted pair's marginals sum past its joint price unnamed"
+        )
+    if not report["additivity"]:
+        problems.append("the batch result does not state its additivity bound")
+
+    record_d = next(r for r in batch_records if r["key"] == "1000023_2020")
+    combined_set = compile_form_set([*batch_baseline, *batch_candidates])
+    alone = {d["class"]: d for d in classify_filing(record_d, base_set, batch_run_id)}
+    combined = {
+        d["class"]: d for d in classify_filing(record_d, combined_set, batch_run_id)
+    }
+    if (
+        alone["ir"]["state"] != "UNSPLIT_MENTION"
+        or combined["ir"]["state"] != "NON_MENTION"
+    ):
+        problems.append("the lexicon channel does not move the claim-free cell")
+    gen_leaf = leaves["batch-cand-gen-portfolio"]
+    if any(
+        _marginal_total(gen_leaf, field) for field in ("tp", "fp", "fn")
+    ) or gen_leaf["flipped_cells"]:
+        problems.append("the lexicon-channel leaf prices a claim it does not make")
+    if any(
+        c["key"] == "1000023_2020"
+        for leaf in leaves.values()
+        for c in leaf["flipped_cells"]
+    ):
+        problems.append("the batch reports the moved mention cell as a flip")
+    if "controls" in report or not report["certification_exclusion"]:
+        problems.append("the batch result does not state its certification exclusion")
+
+    manifest = freeze_manifest(batch_candidates)
+    if candidate_batch_id(manifest) != report["candidate_batch_id"]:
+        problems.append("the batch result does not carry its frozen batch id")
+    edited = [
+        dict(batch_candidates[0], price={"screen": "moved"}),
+        *batch_candidates[1:],
+    ]
+    if candidate_batch_id(freeze_manifest(edited)) == candidate_batch_id(manifest):
+        problems.append("a candidate edit after the freeze does not move the batch id")
+    frame_declaration = {
+        "run_id": "fixture-batch",
+        "source": "the fictional fixture roster standing in this check",
+        "selection": {"kind": "keys", "keys": sorted(batch_texts)},
+        "counts": {"frame_filings": {"value": 4, "read": "the fixture roster"}},
+        "form_set": base_set.version,
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        runs_root = Path(tmp) / "batch-runs"
+        job_a = form_batch_job(
+            "fixtureparent0001", "index-builder/1", base_set,
+            frame_declaration, manifest, runs_root=runs_root,
+        )
+        job_b = form_batch_job(
+            "fixtureparent0001", "index-builder/1", base_set,
+            frame_declaration, freeze_manifest(edited), runs_root=runs_root,
+        )
+    if not job_a["job_id"].startswith("batch-price-"):
+        problems.append("the batch job does not carry the batch-price kind")
+    if job_a["job_id"] == job_b["job_id"]:
+        problems.append("a moved freeze does not move the batch job identity")
+    if job_a["snapshot"]["form_set_version"] != base_set.version:
+        problems.append("the batch snapshot does not bind the baseline version")
+    try:
+        run_batch(
+            batch_records,
+            batch_baseline,
+            [dict(batch_candidates[0], id="batch-base-ir-swaps")],
+            batch_gold,
+            batch_run_id,
+        )
+        problems.append("a candidate colliding with a baseline id is not refused")
+    except ValueError:
+        pass
     return problems
 
 

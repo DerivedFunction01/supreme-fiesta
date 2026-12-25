@@ -363,6 +363,35 @@ the backend's machinery is the binding's own.
   standing — and the refusal is recorded in the round's
   dispositions (§11): the result stands as evidence and does
   not fold, and never overwrites the newer set's numbers.
+- Batch pricing. A batch of pre-authored candidate forms
+  prices against a standing baseline as one job of kind
+  `batch-price`: the snapshot binds the baseline form set's
+  version, and the frame declaration carries the batch
+  manifest — each candidate form id with its record digest —
+  and the `candidate_batch_id`, the digest over the manifest's
+  canonical form; a candidate record edited after the freeze
+  composes a different batch, and the stale rule applies to
+  batch results unchanged. The batch evaluates baseline and
+  candidates in one combined pass per filing, preserving every
+  form's firings, and prices each leaf's marginal by re-running
+  the decision layer over the firing record — baseline alone
+  against baseline plus the leaf — with both sides priced by
+  the ledger's pricing (§11). Its result, standing in the run
+  home as the job's price accounting (§7), reports per-leaf
+  marginal TP/FP/FN by class × era branch × DEV/OOS as
+  screening prices, each leaf's flipped-cell set, and the
+  batch's conflict set — the leaf pairs whose flipped-cell
+  sets intersect. Marginals over conflicted cells do not sum
+  to the promoted set's joint price; adoption prices the
+  combination. A batch reports no control price and no
+  NON_MENTION certification: the combined run's mention
+  lexicons compile from baseline and candidates together, so
+  its mention path certifies nothing — controls and
+  certifications are read at the composed price of the adopted
+  set. A round folding batch-screened winners names the batch
+  id in its job block (§11) and carries the winners'
+  combination price as its own price; marginals never enter
+  the ledger as prices.
 
 Binding note (this side's binding, not the contract): this side
 binds the interface to its venue job machinery — submit is that

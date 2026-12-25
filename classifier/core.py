@@ -455,6 +455,79 @@ def classify_filing(index_record: dict, form_set: FormSet, run_id: str) -> list[
     return decisions
 
 
+@dataclass
+class FiringCapture:
+    """One filing's evaluation over a form set, captured once:
+    the filing read, the mention scan's standing hits, and every
+    form's matches preserved per form id. decide() re-runs the
+    decision layer over the capture for any admitted subset of
+    the set's forms — the subset's decisions are the ones
+    classify_filing would decide for a set of exactly those
+    forms, claim for claim, because forms evaluate independently
+    and the decision layer is per-cell algebra over the matches
+    it is handed. The one channel that is not subset-stable is
+    the mention scan: the lexicons compile from the whole set the
+    capture was taken over, so a subset decision's mention-path
+    states (UNSPLIT_MENTION, NON_MENTION) are the capture set's,
+    not the subset's own. Decisions read off a capture are
+    pricing inputs; a NON_MENTION standing among them certifies
+    nothing, and certification is read only from a run of the
+    decided set itself (classifier/jobs/batch_pricing.py states
+    the exclusion where it prices from captures)."""
+
+    filing: _Filing
+    form_set: FormSet
+    run_id: str
+    hits: dict
+    matches_by_form: dict
+
+    def decide(self, form_ids) -> list[dict]:
+        """Decide the filing's cells over the capture, admitting
+        only the named forms' matches — the decision layer's own
+        re-run, no form re-evaluates."""
+        admitted = set(form_ids)
+        matches = [
+            match
+            for form in self.form_set.forms
+            if form.id in admitted
+            for match in self.matches_by_form.get(form.id, ())
+        ]
+        decisions = []
+        for cls in CELLS:
+            decision = _decide_cell(
+                self.filing,
+                self.form_set,
+                cls,
+                [m for m in matches if m.cls == cls],
+                self.hits[cls],
+                self.run_id,
+            )
+            if decision is not None:
+                decisions.append(decision)
+        return decisions
+
+
+def capture_firings(index_record: dict, form_set: FormSet, run_id: str) -> FiringCapture:
+    """Evaluate one filing once over a form set, preserving every
+    form's matches per form id, beside classify_filing: the same
+    filing read, the same mention scan, the same per-form
+    evaluation — with the firing record retained so the decision
+    layer can be re-run over subsets of the set without
+    re-evaluating any form."""
+    filing = _Filing(index_record)
+    hits = _mention_scan(filing, form_set)
+    matches_by_form = {
+        form.id: _evaluate_form(filing, form) for form in form_set.forms
+    }
+    return FiringCapture(
+        filing=filing,
+        form_set=form_set,
+        run_id=run_id,
+        hits=hits,
+        matches_by_form=matches_by_form,
+    )
+
+
 def price_controls(decisions: list[dict], control_states: dict) -> dict:
     """Price a run's decisions against the control set's decided
     states (classifier/SCHEMA.md §9): per class, the agreement

@@ -315,15 +315,16 @@ def _compile_lexicons(forms: list[CompiledForm]) -> dict[str, tuple[LexiconEntry
     return lexicons
 
 
-def load_form_set(forms_dir: Path) -> FormSet:
-    """Compile the form records under forms_dir into the form-set
-    artifact. Census files (the census reconciliation and its
-    exclusions) stand beside the records and are not forms."""
+def compile_form_set(records: list[dict]) -> FormSet:
+    """Compile form records (their §3 dict form) into the form-set
+    artifact. This is the compile every set is built by: the
+    standing set reads its records from its directory
+    (load_form_set), and a composed set — a baseline with a
+    candidate batch frozen over it — compiles from the records in
+    hand by the same path, so a composed set's version is read on
+    the same terms as a standing set's."""
     forms: list[CompiledForm] = []
-    for path in sorted(forms_dir.glob("*.json")):
-        if path.name == "census.json" or path.name.startswith("census-exclusions"):
-            continue
-        record = json.loads(path.read_text(encoding="utf-8"))
+    for record in records:
         binding, disposition = _bind_pattern(record.get("pattern"))
         forms.append(
             CompiledForm(
@@ -374,3 +375,15 @@ def load_form_set(forms_dir: Path) -> FormSet:
         lexicons=lexicons,
         artifact=artifact,
     )
+
+
+def load_form_set(forms_dir: Path) -> FormSet:
+    """Compile the form records under forms_dir into the form-set
+    artifact. Census files (the census reconciliation and its
+    exclusions) stand beside the records and are not forms."""
+    records = []
+    for path in sorted(forms_dir.glob("*.json")):
+        if path.name == "census.json" or path.name.startswith("census-exclusions"):
+            continue
+        records.append(json.loads(path.read_text(encoding="utf-8")))
+    return compile_form_set(records)
