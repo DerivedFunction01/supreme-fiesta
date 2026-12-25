@@ -81,10 +81,20 @@ BOILERPLATE_CLASSES: dict[str, tuple[tuple[str, ...], ...]] = {
         ("this", "update", "clarifies"),
         ("not", "subject", "to", "asu"),
         ("disclosure", "requirements", "for", "derivative", "instruments"),
+        ("addresses", "whether", "fas", "133"),
+        ("dig", "b36", "addresses"),
     ),
     "fair_value_input_hierarchy": (
         ("observable", "inputs", "include"),
         ("quoted", "market", "prices", "from", "active", "markets"),
+    ),
+    "stock_comp_net_share": (
+        ("net", "share", "settlement", "of"),
+        ("related", "to", "net", "share"),
+        ("to", "net", "share", "settlement"),
+    ),
+    "debt_discount_amort": (
+        ("of", "debt", "discount", "and"),
     ),
 }
 
