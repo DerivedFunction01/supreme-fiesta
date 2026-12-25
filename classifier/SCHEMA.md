@@ -283,7 +283,12 @@ per round, appended by the round itself. A round's entry carries:
   (boilerplate and context prose; false-friend prose; residue
   shapes; carriage error; scope error) and false negatives by
   miss family (vocabulary gap; scope miss; section miss;
-  table-form miss; unpromoted seed);
+  table-form miss; unpromoted seed). A miss the round cannot
+  classify stands in the census's unclassified bucket, never
+  dropped. Each family's bucket counts reconcile with the
+  round's prices at the grain the census carries — per class
+  and era branch where it carries them, and in total — and an
+  entry whose buckets do not reconcile does not stand;
 - `fold_ins` — each change folded on the round, with its adoption
   price; each change recorded reverted or priced-not-adopted,
   with its price;

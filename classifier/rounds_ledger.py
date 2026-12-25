@@ -18,6 +18,18 @@ negative. Precision is stated before recall in every price cell.
 Era branches and control pricing are classifier.core's (era_branch,
 price_controls); this module composes them, never redefines them.
 Gen records are counted beside the class cells, never inside them.
+
+The error census is populated, never left to stand empty against
+the counts it must account for: fn_census emits the FN bucket
+census skeleton from a round's own misses — every missed gold
+positive in exactly one named miss bucket, or in the unclassified
+bucket when the round carries no classification for the miss — and
+price_round returns that skeleton with its prices. validate_entry
+reconciles each family's bucket counts against the round's prices
+at the grain the census carries (per class and era branch where
+it carries them, and in total) and refuses an entry whose buckets
+do not reconcile: an entry with false negatives standing and
+fn_buckets empty is refused by name.
 """
 
 from __future__ import annotations
@@ -63,6 +75,12 @@ FN_MISS_BUCKETS = (
     "unpromoted_seed",
 )
 
+# The census's residue bucket: a miss the round carries no
+# classification for stands here, counted and named, never dropped.
+# It is not one of §11's miss families; it is where a miss waits
+# for the round's census pass to name its family.
+UNCLASSIFIED_FN_BUCKET = "unclassified_miss"
+
 _POSITIVE_STATES = ("ACTIVE_YE", "EXITED_YE")
 
 _PRICE_CELL_KEYS = ("precision", "recall", "tp", "fp", "fn")
@@ -87,6 +105,64 @@ def _pr_from_counts(tp: int, fp: int, fn: int) -> dict:
     }
 
 
+def fn_census(
+    decisions: list[dict],
+    gold_states: dict[tuple[str, str], str],
+    classifications: dict[tuple[str, str], str] | None = None,
+) -> dict:
+    """The round's FN bucket census skeleton, per class x era branch.
+
+    Every missed gold positive in the round — a gold positive the
+    round claimed with a non-positive decision, or did not decide
+    at all — stands in exactly one bucket: the miss family a
+    classification names for it, or the unclassified bucket when
+    the round carries no classification for the miss. A miss is
+    never dropped: the census's counts reconcile with the FN counts
+    price_round states over the same records, and validate_entry
+    refuses an entry whose buckets do not reconcile with its
+    prices. classifications maps (key, class) to a bucket name; a
+    name outside §11's miss families raises ValueError naming it.
+    A decision record carrying an unknown class, or missing a key
+    it must carry, raises ValueError naming it, as in price_round.
+    """
+    classifications = classifications or {}
+    for cell_key, bucket in classifications.items():
+        if bucket not in FN_MISS_BUCKETS:
+            raise ValueError(
+                f"FN classification for {cell_key} names an unknown "
+                f"miss bucket: {bucket}"
+            )
+    decided: dict[tuple[str, str], dict] = {}
+    for record in decisions:
+        for field in ("key", "class", "state"):
+            if field not in record:
+                raise ValueError(f"decision record missing key: {field}")
+        cls = record["class"]
+        if cls == "gen":
+            continue
+        if cls not in CLASSES:
+            raise ValueError(f"decision record carries unknown class: {cls}")
+        decided[(record["key"], cls)] = record
+    census: dict[str, dict[str, dict[str, int]]] = {}
+    for (key, cls), want in gold_states.items():
+        if cls not in CLASSES or want not in _POSITIVE_STATES:
+            continue
+        record = decided.get((key, cls))
+        if record is not None and record["state"] in _POSITIVE_STATES:
+            continue
+        bucket = classifications.get((key, cls), UNCLASSIFIED_FN_BUCKET)
+        fy = int(str(key).rsplit("_", 1)[1])
+        cell = census.setdefault(cls, {}).setdefault(era_branch(fy), {})
+        cell[bucket] = cell.get(bucket, 0) + 1
+    return {
+        cls: {
+            era: dict(sorted(cell.items()))
+            for era, cell in sorted(eras.items())
+        }
+        for cls, eras in sorted(census.items())
+    }
+
+
 def price_round(
     decisions: list[dict],
     gold_states: dict[tuple[str, str], str],
@@ -98,11 +174,14 @@ def price_round(
     maps (key, class) to the gold state on the drawn face;
     control_states maps (key, class) to the control set's decided
     states and may be omitted. Returns the ledger entry's prices
-    and controls, plus the round's counts: decided class cells and
-    gen records, counted beside the cells, so the entry reconciles
-    against its frame (SCHEMA.md §11). A decision record carrying
-    an unknown class, or missing a key it must carry, raises
-    ValueError naming it — a record is never silently skipped.
+    and controls, plus the round's counts — decided class cells
+    and gen records, counted beside the cells, so the entry
+    reconciles against its frame (SCHEMA.md §11) — and the round's
+    FN bucket census skeleton (fn_census over the same records,
+    unclassified where the round carries no classification). A
+    decision record carrying an unknown class, or missing a key
+    it must carry, raises ValueError naming it — a record is never
+    silently skipped.
     """
     buckets: dict[str, dict[str, dict[str, dict[str, int]]]] = {}
     decided_cells = 0
@@ -161,6 +240,7 @@ def price_round(
         "prices": prices,
         "controls": price_controls(decisions, control_states or {}),
         "counts": {"decided_cells": decided_cells, "gen_records": gen_records},
+        "fn_census": fn_census(decisions, gold_states),
     }
 
 
@@ -250,7 +330,7 @@ def _validate_errors(errors: object) -> list[str]:
         return ["errors must be a JSON object"]
     families = (
         (("fp_buckets", "fp"), FP_BOUNDARY_BUCKETS, "fp"),
-        (("fn_buckets", "fn"), FN_MISS_BUCKETS, "fn"),
+        (("fn_buckets", "fn"), FN_MISS_BUCKETS + (UNCLASSIFIED_FN_BUCKET,), "fn"),
     )
     for root_keys, named, label in families:
         for root_key in root_keys:
@@ -271,6 +351,96 @@ def _validate_errors(errors: object) -> list[str]:
                 elif isinstance(node, (int, float)) and node < 0:
                     problems.append(f"errors {label} bucket counts must be non-negative")
                     break
+    return problems
+
+
+def _bucket_leaf_sum(node: object) -> int:
+    if isinstance(node, dict):
+        return sum(_bucket_leaf_sum(value) for value in node.values())
+    if isinstance(node, int) and not isinstance(node, bool):
+        return node
+    return 0
+
+
+def _price_totals(prices: dict, field: str):
+    """Per-class and per-(class, era) totals of one count field
+    (fp or fn) over a prices object, at the census's grain: splits
+    summed, classes and era branches outside the named sets left
+    to _validate_prices to refuse."""
+    per_class: dict[str, int] = {}
+    per_era: dict[tuple[str, str], int] = {}
+    for cls, eras in prices.items():
+        if cls not in CLASSES or not isinstance(eras, dict):
+            continue
+        class_total = 0
+        for era, splits in eras.items():
+            if era not in ERA_BRANCHES or not isinstance(splits, dict):
+                continue
+            era_total = 0
+            for cell in splits.values():
+                if isinstance(cell, dict) and _is_count(cell.get(field)):
+                    era_total += cell[field]
+            per_era[(cls, era)] = era_total
+            class_total += era_total
+        per_class[cls] = class_total
+    return per_class, per_era
+
+
+def _validate_census_reconciliation(errors: object, prices: object) -> list[str]:
+    """The error census reconciles with the prices it stands
+    beside: each family's bucket counts sum to the family's total
+    in the prices, and at every grain the census carries — per
+    class, and per era branch within a class — its sums equal the
+    prices' counts at that grain. A family whose prices stand
+    above zero with its buckets absent or empty does not
+    reconcile, and is refused by name."""
+    problems: list[str] = []
+    if not isinstance(errors, dict) or not isinstance(prices, dict):
+        return problems
+    for buckets_key, field in (("fp_buckets", "fp"), ("fn_buckets", "fn")):
+        per_class, per_era = _price_totals(prices, field)
+        total = sum(per_class.values())
+        if buckets_key not in errors:
+            if total > 0:
+                problems.append(
+                    f"errors is missing {buckets_key} while the prices "
+                    f"state {field} {total}"
+                )
+            continue
+        buckets = errors[buckets_key]
+        bucket_total = _bucket_leaf_sum(buckets)
+        if bucket_total != total:
+            problems.append(
+                f"errors {buckets_key} counts sum to {bucket_total}, "
+                f"not the {total} {field} the prices state"
+            )
+        if not isinstance(buckets, dict):
+            continue
+        if not any(key in CLASSES for key in buckets):
+            continue
+        for cls, cls_total in per_class.items():
+            got = _bucket_leaf_sum(buckets.get(cls, {}))
+            if got != cls_total:
+                problems.append(
+                    f"errors {buckets_key}.{cls} counts sum to {got}, "
+                    f"not the {cls_total} {field} the prices state "
+                    f"for {cls}"
+                )
+            node = buckets.get(cls)
+            if not isinstance(node, dict):
+                continue
+            if not any(key in ERA_BRANCHES for key in node):
+                continue
+            for era in ERA_BRANCHES:
+                if (cls, era) not in per_era:
+                    continue
+                got_era = _bucket_leaf_sum(node.get(era, {}))
+                if got_era != per_era[(cls, era)]:
+                    problems.append(
+                        f"errors {buckets_key}.{cls}.{era} counts sum "
+                        f"to {got_era}, not the {per_era[(cls, era)]} "
+                        f"{field} the prices state for {cls} {era}"
+                    )
     return problems
 
 
@@ -301,6 +471,10 @@ def validate_entry(entry: dict) -> list[str]:
         problems.extend(_validate_controls(entry["controls"]))
     if "errors" in entry:
         problems.extend(_validate_errors(entry["errors"]))
+        if "prices" in entry:
+            problems.extend(
+                _validate_census_reconciliation(entry["errors"], entry["prices"])
+            )
     for list_key in ("fold_ins", "dispositions"):
         if list_key in entry and not isinstance(entry[list_key], list):
             problems.append(f"{list_key} must be a list")
