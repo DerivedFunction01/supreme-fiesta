@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "evidence-tag co-occurrence (M22)",
-  "content": "Patterns AS_YEAR, FVY, NVY, MAT_FUT, ACT_YEAR, CONT_USE: instrument NEAR value/date/maturity/transaction anchor at sentence widths."
+  "content": "Patterns AS_YEAR, FVY, NVY, MAT_FUT, ACT_YEAR, CONT_USE: instrument NEAR value/date/maturity/transaction anchor at sentence widths.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "notional",
+      "amount",
+      "equity"
+     ],
+     "max_width": 8
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -31,7 +47,7 @@
   }
  ],
  "specimens": [],
- "source": "generator2 prose-type A6 (census/generator2-prose-type-inventory.md)",
+ "source": "generator2 prose-type A6 (census/generator2-prose-type-inventory.md); bound in fork round-037-bind-12-gen2-prose-between-forms (EBetween(['notional', 'amount', 'equity'], max_width=8); 3 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

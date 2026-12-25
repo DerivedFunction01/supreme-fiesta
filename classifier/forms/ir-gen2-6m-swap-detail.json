@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "mined construction (6m irforms)",
-  "content": "swap detail: per-swap detail table with floating index, fixed rate, and balance-sheet location per row"
+  "content": "swap detail: per-swap detail table with floating index, fixed rate, and balance-sheet location per row",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "receive",
+      "fixed",
+      "pay"
+     ],
+     "max_width": 8
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -26,7 +42,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 6m mined constructions, irforms (census/generator2-coverage.md §6; census/generator2-prose-type-inventory.md §I)",
+ "source": "generator2 6m mined constructions, irforms (census/generator2-coverage.md §6; census/generator2-prose-type-inventory.md §I); bound in fork round-038-bind-8-gen2-between-forms (EBetween(['receive', 'fixed', 'pay'], max_width=8); 135 TP / 11 FP / 3 OTH / P=0.925, fork frame FULL_8160 live)",
  "price": {},
  "status": "loose",
  "caveats": [

@@ -1,35 +1,51 @@
 {
-  "id": "cp-6m-physical-book-short",
-  "class": "cp",
-  "era_branches": [
-    "pre133",
-    "fas133",
-    "fas161",
-    "offsetting",
-    "asu2017"
-  ],
-  "state_claim": "ACTIVE_YE",
-  "pattern": {
-    "form": "mined construction (6m commodity)",
-    "content": "physical book in the short stance: a short physical position (an obligation to deliver, e.g. into a pool, not covered by generation assets) stated as the position hedged / exposed; stance is the filer's own as a party (R-B11)"
-  },
-  "tags": [
+ "id": "cp-6m-physical-book-short",
+ "class": "cp",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "ACTIVE_YE",
+ "pattern": {
+  "form": "mined construction (6m commodity)",
+  "content": "physical book in the short stance: a short physical position (an obligation to deliver, e.g. into a pool, not covered by generation assets) stated as the position hedged / exposed; stance is the filer's own as a party (R-B11)",
+  "leaf": {
+   "legs": [
     {
-      "kind": "carriage",
-      "value": "cp"
-    },
-    {
-      "kind": "state",
-      "value": "ACTIVE_YE"
+     "between": [
+      "physical",
+      "forward",
+      "sales"
+     ],
+     "max_width": 8
     }
-  ],
-  "dictionary": null,
-  "slots": null,
-  "specimens": [],
-  "source": "generator2 6m mined constructions, commodity (census/generator2-coverage.md §6; census/generator2-prose-type-inventory.md §I)",
-  "price": {},
-  "status": "loose",
-  "caveats": [
-    "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it."
-  ]
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "cp"
+  },
+  {
+   "kind": "state",
+   "value": "ACTIVE_YE"
+  }
+ ],
+ "dictionary": null,
+ "slots": null,
+ "specimens": [],
+ "source": "generator2 6m mined constructions, commodity (census/generator2-coverage.md §6; census/generator2-prose-type-inventory.md §I); bound in fork round-038-bind-8-gen2-between-forms (EBetween(['physical', 'forward', 'sales'], max_width=8); 15 TP / 0 FP / 0 OTH / P=1.000, fork frame FULL_8160 live)",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it."
+ ]
 }

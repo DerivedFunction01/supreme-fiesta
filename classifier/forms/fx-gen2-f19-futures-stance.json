@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "generator2 family F19 construction (fx)",
-  "content": "Futures stance, fx (CP/IR/FX x all four gen4 eras, 12 cells): a futures instrument carrying LONG or SHORT stance."
+  "content": "Futures stance, fx (CP/IR/FX x all four gen4 eras, 12 cells): a futures instrument carrying LONG or SHORT stance.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "currency",
+      "futures",
+      "contracts"
+     ],
+     "max_width": 6
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -30,7 +46,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F19 (census/generator2-coverage.md §3)",
+ "source": "generator2 family F19 (census/generator2-coverage.md §3); bound in fork round-038-bind-8-gen2-between-forms (EBetween(['currency', 'futures', 'contracts'], max_width=6); 84 TP / 11 FP / 5 OTH / P=0.884, fork frame FULL_8160 live)",
  "price": {},
  "status": "loose",
  "caveats": [

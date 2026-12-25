@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "futures stance prose",
-  "content": "futures stance (CP/IR/FX, 12 cells): a futures instrument position stated with the filer's LONG or SHORT stance (R-B11)"
+  "content": "futures stance (CP/IR/FX, 12 cells): a futures instrument position stated with the filer's LONG or SHORT stance (R-B11)",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "eurodollar",
+      "futures",
+      "contracts"
+     ],
+     "max_width": 6
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -30,7 +46,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family FF19 (census/generator2-coverage.md §3)",
+ "source": "generator2 family FF19 (census/generator2-coverage.md §3); bound in fork round-038-bind-8-gen2-between-forms (EBetween(['eurodollar', 'futures', 'contracts'], max_width=6); 30 TP / 0 FP / 0 OTH / P=1.000, fork frame FULL_8160 live)",
  "price": {},
  "status": "loose",
  "caveats": [

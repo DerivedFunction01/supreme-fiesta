@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "multi-class conjunction / cross-class split",
-  "content": "generate's per-class sections and the compose conjunction/split patterns: one filing's prose grounding two or more classes in coordinated sections, CR among them."
+  "content": "generate's per-class sections and the compose conjunction/split patterns: one filing's prose grounding two or more classes in coordinated sections, CR among them.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "purchased",
+      "credit",
+      "protection"
+     ],
+     "max_width": 8
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -26,7 +42,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F10 (census/generator2-coverage.md §3)",
+ "source": "generator2 family F10 (census/generator2-coverage.md §3); bound in fork round-038-bind-8-gen2-between-forms (EBetween(['purchased', 'credit', 'protection'], max_width=8); 37 TP / 1 FP / 2 OTH / P=0.974, fork frame FULL_8160 live)",
  "price": {},
  "status": "loose",
  "caveats": [

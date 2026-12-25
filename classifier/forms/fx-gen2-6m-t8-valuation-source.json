@@ -7,7 +7,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "mined FX construction (6m fxforms)",
-  "content": "T8 valuation_source_specimen: held forwards against firm foreign contracts, fair value estimated by obtaining quotes from banks, with a quantified sensitivity denial."
+  "content": "T8 valuation_source_specimen: held forwards against firm foreign contracts, fair value estimated by obtaining quotes from banks, with a quantified sensitivity denial.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "fair",
+      "value",
+      "forwards"
+     ],
+     "max_width": 8
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -35,7 +51,7 @@
   }
  ],
  "specimens": [],
- "source": "generator2 6m mined construction fxforms (census/generator2-coverage.md §6; census/mined-templates-fx.md)",
+ "source": "generator2 6m mined construction fxforms (census/generator2-coverage.md §6; census/mined-templates-fx.md); bound in fork round-037-bind-12-gen2-prose-between-forms (EBetween(['fair', 'value', 'forwards'], max_width=8); 6 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

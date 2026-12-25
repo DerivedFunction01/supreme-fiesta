@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "instrument-menu (M19)",
-  "content": "A disclosure sentence listing one class's instrument nouns closed by a position term; state proves the listed instruments as a set."
+  "content": "A disclosure sentence listing one class's instrument nouns closed by a position term; state proves the listed instruments as a set.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "equity",
+      "derivative",
+      "instruments"
+     ],
+     "max_width": 6
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -26,7 +42,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 prose-type A7 (census/generator2-prose-type-inventory.md)",
+ "source": "generator2 prose-type A7 (census/generator2-prose-type-inventory.md); bound in fork round-037-bind-12-gen2-prose-between-forms (EBetween(['equity', 'derivative', 'instruments'], max_width=6); 17 TP / 2 FP / P=0.895, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

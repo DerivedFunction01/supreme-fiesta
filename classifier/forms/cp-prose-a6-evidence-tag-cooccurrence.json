@@ -1,35 +1,51 @@
 {
-  "id": "cp-prose-a6-evidence-tag-cooccurrence",
-  "class": "cp",
-  "era_branches": [
-    "pre133",
-    "fas133",
-    "fas161",
-    "offsetting",
-    "asu2017"
-  ],
-  "state_claim": "ACTIVE_YE",
-  "pattern": {
-    "form": "evidence-tag co-occurrence (A6 / M22)",
-    "content": "patterns AS_YEAR, FVY, NVY, MAT_FUT, ACT_YEAR, CONT_USE: instrument NEAR value/date/maturity/transaction anchor at sentence widths"
-  },
-  "tags": [
+ "id": "cp-prose-a6-evidence-tag-cooccurrence",
+ "class": "cp",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "ACTIVE_YE",
+ "pattern": {
+  "form": "evidence-tag co-occurrence (A6 / M22)",
+  "content": "patterns AS_YEAR, FVY, NVY, MAT_FUT, ACT_YEAR, CONT_USE: instrument NEAR value/date/maturity/transaction anchor at sentence widths",
+  "leaf": {
+   "legs": [
     {
-      "kind": "carriage",
-      "value": "cp"
-    },
-    {
-      "kind": "state",
-      "value": "ACTIVE_YE"
+     "between": [
+      "commodity",
+      "derivative",
+      "contracts"
+     ],
+     "max_width": 6
     }
-  ],
-  "dictionary": null,
-  "slots": null,
-  "specimens": [],
-  "source": "generator2 prose-type inventory, prose-type-only construction (census/generator2-prose-type-inventory.md)",
-  "price": {},
-  "status": "loose",
-  "caveats": [
-    "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it."
-  ]
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "cp"
+  },
+  {
+   "kind": "state",
+   "value": "ACTIVE_YE"
+  }
+ ],
+ "dictionary": null,
+ "slots": null,
+ "specimens": [],
+ "source": "generator2 prose-type inventory, prose-type-only construction (census/generator2-prose-type-inventory.md); bound in fork round-037-bind-12-gen2-prose-between-forms (EBetween(['commodity', 'derivative', 'contracts'], max_width=6); 75 TP / 9 FP / P=0.893, fork frame FULL_8326 cached sentences)",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it."
+ ]
 }

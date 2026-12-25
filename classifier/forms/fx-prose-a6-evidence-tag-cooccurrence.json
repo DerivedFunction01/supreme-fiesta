@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "prose-type-only construction A6 (fx)",
-  "content": "Evidence-tag co-occurrence (M22): patterns AS_YEAR, FVY, NVY, MAT_FUT, ACT_YEAR, CONT_USE - FX instrument NEAR value/date/maturity/transaction anchor at sentence widths."
+  "content": "Evidence-tag co-occurrence (M22): patterns AS_YEAR, FVY, NVY, MAT_FUT, ACT_YEAR, CONT_USE - FX instrument NEAR value/date/maturity/transaction anchor at sentence widths.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "net",
+      "investment",
+      "hedges"
+     ],
+     "max_width": 6
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -35,7 +51,7 @@
   }
  ],
  "specimens": [],
- "source": "generator2 prose-type inventory, type A6 (census/generator2-prose-type-inventory.md)",
+ "source": "generator2 prose-type inventory, type A6 (census/generator2-prose-type-inventory.md); bound in fork round-037-bind-12-gen2-prose-between-forms (EBetween(['net', 'investment', 'hedges'], max_width=6); 24 TP / 1 FP / P=0.960, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

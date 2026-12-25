@@ -1,35 +1,51 @@
 {
-  "id": "cp-gen2-f10",
-  "class": "cp",
-  "era_branches": [
-    "pre133",
-    "fas133",
-    "fas161",
-    "offsetting",
-    "asu2017"
-  ],
-  "state_claim": "ACTIVE_YE",
-  "pattern": {
-    "form": "multi-class conjunction / cross-class split",
-    "content": "generate per-class sections and compose conjunction/split patterns; realized all cells"
-  },
-  "tags": [
+ "id": "cp-gen2-f10",
+ "class": "cp",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "ACTIVE_YE",
+ "pattern": {
+  "form": "multi-class conjunction / cross-class split",
+  "content": "generate per-class sections and compose conjunction/split patterns; realized all cells",
+  "leaf": {
+   "legs": [
     {
-      "kind": "carriage",
-      "value": "cp"
-    },
-    {
-      "kind": "state",
-      "value": "ACTIVE_YE"
+     "between": [
+      "natural",
+      "gas",
+      "swaps"
+     ],
+     "max_width": 6
     }
-  ],
-  "dictionary": null,
-  "slots": null,
-  "specimens": [],
-  "source": "generator2 family F10 (census/generator2-coverage.md §3)",
-  "price": {},
-  "status": "loose",
-  "caveats": [
-    "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it."
-  ]
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "cp"
+  },
+  {
+   "kind": "state",
+   "value": "ACTIVE_YE"
+  }
+ ],
+ "dictionary": null,
+ "slots": null,
+ "specimens": [],
+ "source": "generator2 family F10 (census/generator2-coverage.md §3); bound in fork round-038-bind-8-gen2-between-forms (EBetween(['natural', 'gas', 'swaps'], max_width=6); 185 TP / 8 FP / 3 OTH / P=0.959, fork frame FULL_8160 live)",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it."
+ ]
 }
