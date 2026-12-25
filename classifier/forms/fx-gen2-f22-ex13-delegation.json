@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "generator2 family F22 construction (fx)",
-  "content": "EX-13 delegation, fx (FX 2 cells): the position proved at document-set level from the exhibit document alone; the primary document carries nothing (R-B4, evidence_document = ex13)."
+  "content": "EX-13 delegation, fx (FX 2 cells): the position proved at document-set level from the exhibit document alone; the primary document carries nothing (R-B4, evidence_document = ex13).",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "currency",
+      "swap",
+      "agreements"
+     ],
+     "max_width": 6
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -26,7 +42,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F22 (census/generator2-coverage.md §3)",
+ "source": "generator2 family F22 (census/generator2-coverage.md §3); bound in fork round-042-bind-8-unique-between-100-milestone (EBetween(['currency', 'swap', 'agreements'], max_width=6)); 82 TP / 12 FP / P=0.872, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

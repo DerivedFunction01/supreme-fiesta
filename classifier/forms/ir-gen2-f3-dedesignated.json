@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "dedesignation event prose",
-  "content": "dedesignate and discontinue frames and the compose action-plan flag; IR flag counts 24/17/29/2 across fas133/fas161/offsetting_asu/pre2001"
+  "content": "dedesignate and discontinue frames and the compose action-plan flag; IR flag counts 24/17/29/2 across fas133/fas161/offsetting_asu/pre2001",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "discontinued",
+      "interest",
+      "rate"
+     ],
+     "max_width": 10
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -30,7 +46,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family FF3 (census/generator2-coverage.md §3); amended in fork round-033-dedesignated-tags-and-non-use (tags gain {'kind': 'flag', 'value': 'DEDESIGNATED'} preserving state_claim='ACTIVE_YE'; DEDESIGNATED tags 0->5, fork frame; round-wide 9 unique FP docs dropped over 6 CIKs by the non_use_statement class-table extension, 0 DEV/OOS TP lost)",
+ "source": "generator2 family FF3 (census/generator2-coverage.md §3); amended in fork round-033-dedesignated-tags-and-non-use (tags gain {'kind': 'flag', 'value': 'DEDESIGNATED'} preserving state_claim='ACTIVE_YE'; DEDESIGNATED tags 0->5, fork frame; round-wide 9 unique FP docs dropped over 6 CIKs by the non_use_statement class-table extension, 0 DEV/OOS TP lost); bound in fork round-042-bind-8-unique-between-100-milestone (EBetween(['discontinued', 'interest', 'rate'], max_width=10)); 5 TP / 1 FP / P=0.833, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

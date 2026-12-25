@@ -7,7 +7,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "mined FX construction (6m fxforms)",
-  "content": "T11 parent_on_behalf_specimen: a parent executing FX contracts for subsidiaries' forecasted remittance exposures, percent-of-exposure hedged, buy/sell notional split, stated horizon, offsetting-contract close-out practice."
+  "content": "T11 parent_on_behalf_specimen: a parent executing FX contracts for subsidiaries' forecasted remittance exposures, percent-of-exposure hedged, buy/sell notional split, stated horizon, offsetting-contract close-out practice.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "forward",
+      "contracts",
+      "used"
+     ],
+     "max_width": 6
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -31,7 +47,7 @@
   }
  ],
  "specimens": [],
- "source": "generator2 6m mined construction fxforms (census/generator2-coverage.md §6; census/mined-templates-fx.md)",
+ "source": "generator2 6m mined construction fxforms (census/generator2-coverage.md §6; census/mined-templates-fx.md); bound in fork round-043-bind-10-unique-between-p100-cr-active-ye-zero (EBetween(['forward', 'contracts', 'used'], max_width=6)); 23 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

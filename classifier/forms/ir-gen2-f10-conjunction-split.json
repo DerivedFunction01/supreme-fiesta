@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "multi-class conjunction / cross-class split",
-  "content": "generate's per-class sections and the compose conjunction/split patterns: one filing's prose grounding IR in coordinated sections, including cross-class splits"
+  "content": "generate's per-class sections and the compose conjunction/split patterns: one filing's prose grounding IR in coordinated sections, including cross-class splits",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "swaps",
+      "futures",
+      "forwards"
+     ],
+     "max_width": 6
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -26,7 +42,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family FF10 (census/generator2-coverage.md §3)",
+ "source": "generator2 family FF10 (census/generator2-coverage.md §3); bound in fork round-043-bind-10-unique-between-p100-cr-active-ye-zero (EBetween(['swaps', 'futures', 'forwards'], max_width=6)); 19 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

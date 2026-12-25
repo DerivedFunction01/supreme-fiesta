@@ -7,7 +7,23 @@
   "state_claim": "ACTIVE_YE",
   "pattern": {
     "form": "crypto instrument position",
-    "content": "crypto compositions in their attested era's CP pool (CP 1 cell, offsetting_asu register)"
+    "content": "crypto compositions in their attested era's CP pool (CP 1 cell, offsetting_asu register)",
+    "leaf": {
+      "legs": [
+        {
+          "between": [
+            "commodity",
+            "option",
+            "contracts"
+          ],
+          "max_width": 6
+        }
+      ],
+      "sentence": {
+        "fy_window": 2
+      },
+      "negations": []
+    }
   },
   "tags": [
     {
@@ -22,7 +38,7 @@
   "dictionary": null,
   "slots": null,
   "specimens": [],
-  "source": "generator2 family F21 (census/generator2-coverage.md §3)",
+  "source": "generator2 family F21 (census/generator2-coverage.md §3); bound in fork round-042-bind-8-unique-between-100-milestone (EBetween(['commodity', 'option', 'contracts'], max_width=6)); 55 TP / 5 FP / P=0.917, fork frame FULL_8326 cached sentences)",
   "price": {},
   "status": "loose",
   "caveats": [
