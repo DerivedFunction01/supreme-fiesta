@@ -10,7 +10,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "combined-filing branches B1/B2",
-  "content": "Combined filings realize in both branches with per-registrant attribution; 3 cells per class, fas133 and later."
+  "content": "Combined filings realize in both branches with per-registrant attribution; 3 cells per class, fas133 and later.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "equity",
+      "derivative",
+      "contracts"
+     ],
+     "max_width": 6
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -25,7 +41,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F23 (census/generator2-coverage.md \u00a73)",
+ "source": "generator2 family F23 (census/generator2-coverage.md \u00a73); bound in fork round-040-bind-11-gen2-between-forms (EBetween(['equity', 'derivative', 'contracts'], max_width=6); 15 TP / 2 FP / P=0.882, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

@@ -11,7 +11,23 @@
   "state_claim": "ACTIVE_YE",
   "pattern": {
     "form": "doc-scoped conjunction (EFTSRule)",
-    "content": "doc-scoped conjunction in EFTSRule source form: positive legs \u2014 phrase 'convertible notes'; token 'amortizable'; token 'brokerage'; year token {fy} \u2014 every leg present in the document, with at least one or_series term present (equity | equities | share | shares | stock | warrant | warrants | option | options | convertible | derivative | derivatives); min_hits 2; tier strong; era_max none (admitted in every era branch); no negation guards"
+    "content": "doc-scoped conjunction in EFTSRule source form: positive legs \u2014 phrase 'convertible notes'; token 'amortizable'; token 'brokerage'; year token {fy} \u2014 every leg present in the document, with at least one or_series term present (equity | equities | share | shares | stock | warrant | warrants | option | options | convertible | derivative | derivatives); min_hits 2; tier strong; era_max none (admitted in every era branch); no negation guards",
+    "leaf": {
+      "legs": [
+        {
+          "between": [
+            "equity",
+            "swap",
+            "contracts"
+          ],
+          "max_width": 6
+        }
+      ],
+      "sentence": {
+        "fy_window": 2
+      },
+      "negations": []
+    }
   },
   "tags": [
     {
@@ -35,7 +51,7 @@
     }
   ],
   "specimens": [],
-  "source": "production face rule inventory: archive/production/rules/eq/core.py rule eq_v494_ep_conv_amor_brok (EFTSRule, post-excision standing face)",
+  "source": "production face rule inventory: archive/production/rules/eq/core.py rule eq_v494_ep_conv_amor_brok (EFTSRule, post-excision standing face); bound in fork round-041-bind-10-gen2-v-between-forms (EBetween(['equity', 'swap', 'contracts'], max_width=6); 10 TP / 1 FP / P=0.909, fork frame FULL_8326 cached sentences)",
   "price": {},
   "status": "loose",
   "caveats": [

@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "generator2 family F9 construction (fx)",
-  "content": "NEAR pairs: FX instrument NEAR anchor at the priced widths 6, 8, 10, 15, 20, 35 (widths are the family's own priced content). Realization through compose with pairs proved from state; generate refuses NEAR by design."
+  "content": "NEAR pairs: FX instrument NEAR anchor at the priced widths 6, 8, 10, 15, 20, 35 (widths are the family's own priced content). Realization through compose with pairs proved from state; generate refuses NEAR by design.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "currency",
+      "swap",
+      "contracts"
+     ],
+     "max_width": 6
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -26,7 +42,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F9 (census/generator2-coverage.md §3)",
+ "source": "generator2 family F9 (census/generator2-coverage.md §3); bound in fork round-040-bind-11-gen2-between-forms (EBetween(['currency', 'swap', 'contracts'], max_width=6); 75 TP / 8 FP / P=0.904, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

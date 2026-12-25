@@ -9,7 +9,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "mined construction (6m irforms)",
-  "content": "location tables: balance-sheet location and fair value tables split designated / not designated (irforms.location_tables_specimen)"
+  "content": "location tables: balance-sheet location and fair value tables split designated / not designated (irforms.location_tables_specimen)",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "notional",
+      "interest",
+      "rate"
+     ],
+     "max_width": 8
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -24,7 +40,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 6m mined constructions, irforms (census/generator2-coverage.md §6; census/generator2-prose-type-inventory.md §I)",
+ "source": "generator2 6m mined constructions, irforms (census/generator2-coverage.md §6; census/generator2-prose-type-inventory.md §I); bound in fork round-041-bind-10-gen2-v-between-forms (EBetween(['notional', 'interest', 'rate'], max_width=8); 132 TP / 10 FP / P=0.930, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

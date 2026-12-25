@@ -9,7 +9,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "table set",
-  "content": "table set: the engine's kind set - derivative tables, year-over-year, notional-versus-fair-value, maturity, AOCI reconciliation, three-year comparative, AOCI reclassification, FX exposure, asset/liability fair value, fair-value hierarchy, derivative impact, and the location_fair_value kind - with era placement discipline"
+  "content": "table set: the engine's kind set - derivative tables, year-over-year, notional-versus-fair-value, maturity, AOCI reconciliation, three-year comparative, AOCI reclassification, FX exposure, asset/liability fair value, fair-value hierarchy, derivative impact, and the location_fair_value kind - with era placement discipline",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "interest",
+      "rate",
+      "liabilities"
+     ],
+     "max_width": 10
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -28,7 +44,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family FF25 (census/generator2-coverage.md §3)",
+ "source": "generator2 family FF25 (census/generator2-coverage.md §3); bound in fork round-040-bind-11-gen2-between-forms (EBetween(['interest', 'rate', 'liabilities'], max_width=10); 74 TP / 4 FP / P=0.949, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

@@ -9,7 +9,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "table set",
-  "content": "Engine kind set: derivative tables, YoY, notional-vs-FV, maturity, AOCI reconciliation, three-year comparative, AOCI reclassification, FX exposure, asset/liability FV, FV hierarchy, derivative impact; the location_fair_value kind realizes fas161 and offsetting_asu only."
+  "content": "Engine kind set: derivative tables, YoY, notional-vs-FV, maturity, AOCI reconciliation, three-year comparative, AOCI reclassification, FX exposure, asset/liability FV, FV hierarchy, derivative impact; the location_fair_value kind realizes fas161 and offsetting_asu only.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "equity",
+      "derivative",
+      "assets"
+     ],
+     "max_width": 8
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -24,7 +40,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F25 (census/generator2-coverage.md \u00a73)",
+ "source": "generator2 family F25 (census/generator2-coverage.md \u00a73); bound in fork round-040-bind-11-gen2-between-forms (EBetween(['equity', 'derivative', 'assets'], max_width=8); 4 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

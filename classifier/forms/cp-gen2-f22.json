@@ -11,7 +11,23 @@
   "state_claim": "ACTIVE_YE",
   "pattern": {
     "form": "EX-13 delegation",
-    "content": "document-set assembly proves the position at set level from the exhibit document alone; the primary document carries nothing (CP 3 cells)"
+    "content": "document-set assembly proves the position at set level from the exhibit document alone; the primary document carries nothing (CP 3 cells)",
+    "leaf": {
+      "legs": [
+        {
+          "between": [
+            "commodity",
+            "swap",
+            "agreements"
+          ],
+          "max_width": 6
+        }
+      ],
+      "sentence": {
+        "fy_window": 2
+      },
+      "negations": []
+    }
   },
   "tags": [
     {
@@ -26,7 +42,7 @@
   "dictionary": null,
   "slots": null,
   "specimens": [],
-  "source": "generator2 family F22 (census/generator2-coverage.md §3)",
+  "source": "generator2 family F22 (census/generator2-coverage.md §3); bound in fork round-040-bind-11-gen2-between-forms (EBetween(['commodity', 'swap', 'agreements'], max_width=6); 48 TP / 5 FP / P=0.906, fork frame FULL_8326 cached sentences)",
   "price": {},
   "status": "loose",
   "caveats": [

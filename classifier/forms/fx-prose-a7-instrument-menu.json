@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "prose-type-only construction A7 (fx)",
-  "content": "Instrument-menu prose (M19): a disclosure sentence listing the fx class's instrument nouns (forward, option, swap, cross-currency swap) closed by a position term; state proves the listed instruments as a set."
+  "content": "Instrument-menu prose (M19): a disclosure sentence listing the fx class's instrument nouns (forward, option, swap, cross-currency swap) closed by a position term; state proves the listed instruments as a set.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "foreign",
+      "currency",
+      "swaps"
+     ],
+     "max_width": 6
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -26,7 +42,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 prose-type inventory, type A7 (census/generator2-prose-type-inventory.md)",
+ "source": "generator2 prose-type inventory, type A7 (census/generator2-prose-type-inventory.md); bound in fork round-041-bind-10-gen2-v-between-forms (EBetween(['foreign', 'currency', 'swaps'], max_width=6); 137 TP / 19 FP / P=0.878, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [
