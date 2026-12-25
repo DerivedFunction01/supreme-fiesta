@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "NEAR pair composition",
-  "content": "Instrument NEAR anchor at the priced widths 6, 8, 10, 15, 20, 35; realized through compose with pairs proved from state (generate refuses NEAR by design)."
+  "content": "Instrument NEAR anchor at the priced widths 6, 8, 10, 15, 20, 35; realized through compose with pairs proved from state (generate refuses NEAR by design).",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "total",
+      "return",
+      "equity"
+     ],
+     "max_width": 8
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -26,7 +42,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F9 (census/generator2-coverage.md \u00a73)",
+ "source": "generator2 family F9 (census/generator2-coverage.md §3); bound in fork round-039-bind-8-gen2-between-forms (EBetween(['total', 'return', 'equity'], max_width=8); 10 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

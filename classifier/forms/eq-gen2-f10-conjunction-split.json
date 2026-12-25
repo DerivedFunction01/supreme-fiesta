@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "multi-class conjunction / cross-class split",
-  "content": "generate's per-class sections and the compose conjunction/split patterns; one filing's prose grounding two or more classes in coordinated sections."
+  "content": "generate's per-class sections and the compose conjunction/split patterns; one filing's prose grounding two or more classes in coordinated sections.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "interest",
+      "rate",
+      "equity"
+     ],
+     "max_width": 12
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -26,7 +42,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F10 (census/generator2-coverage.md \u00a73)",
+ "source": "generator2 family F10 (census/generator2-coverage.md §3); bound in fork round-039-bind-8-gen2-between-forms (EBetween(['interest', 'rate', 'equity'], max_width=12); 60 TP / 8 FP / P=0.882, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

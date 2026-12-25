@@ -1,34 +1,50 @@
 {
-  "id": "cp-gen2-f23",
-  "class": "cp",
-  "era_branches": [
-    "fas133",
-    "fas161",
-    "offsetting",
-    "asu2017"
-  ],
-  "state_claim": "ACTIVE_YE",
-  "pattern": {
-    "form": "combined-filing docform branches B1/B2",
-    "content": "combined filings realize in both branches with per-registrant attribution (3 cells per class, fas133 and later)"
-  },
-  "tags": [
+ "id": "cp-gen2-f23",
+ "class": "cp",
+ "era_branches": [
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "ACTIVE_YE",
+ "pattern": {
+  "form": "combined-filing docform branches B1/B2",
+  "content": "combined filings realize in both branches with per-registrant attribution (3 cells per class, fas133 and later)",
+  "leaf": {
+   "legs": [
     {
-      "kind": "carriage",
-      "value": "cp"
-    },
-    {
-      "kind": "state",
-      "value": "ACTIVE_YE"
+     "between": [
+      "crude",
+      "oil",
+      "options"
+     ],
+     "max_width": 6
     }
-  ],
-  "dictionary": null,
-  "slots": null,
-  "specimens": [],
-  "source": "generator2 family F23 (census/generator2-coverage.md §3)",
-  "price": {},
-  "status": "loose",
-  "caveats": [
-    "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it."
-  ]
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "cp"
+  },
+  {
+   "kind": "state",
+   "value": "ACTIVE_YE"
+  }
+ ],
+ "dictionary": null,
+ "slots": null,
+ "specimens": [],
+ "source": "generator2 family F23 (census/generator2-coverage.md §3); bound in fork round-039-bind-8-gen2-between-forms (EBetween(['crude', 'oil', 'options'], max_width=6); 13 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences)",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it."
+ ]
 }

@@ -9,7 +9,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "table set",
-  "content": "Table kind set: derivative tables, year-over-year, notional-vs-fair-value, maturity, AOCI reconciliation, three-year comparative, AOCI reclassification, FX exposure, asset/liability fair value, fair-value hierarchy, derivative impact, and the location_fair_value kind. The location_fair_value kind's era discipline: realized in fas161 and offsetting_asu only, refused in pre2001 and fas133."
+  "content": "Table kind set: derivative tables, year-over-year, notional-vs-fair-value, maturity, AOCI reconciliation, three-year comparative, AOCI reclassification, FX exposure, asset/liability fair value, fair-value hierarchy, derivative impact, and the location_fair_value kind. The location_fair_value kind's era discipline: realized in fas161 and offsetting_asu only, refused in pre2001 and fas133.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "notional",
+      "amount",
+      "credit"
+     ],
+     "max_width": 10
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -36,7 +52,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F25 (census/generator2-coverage.md §3)",
+ "source": "generator2 family F25 (census/generator2-coverage.md §3); bound in fork round-039-bind-8-gen2-between-forms (EBetween(['notional', 'amount', 'credit'], max_width=10); 3 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [
