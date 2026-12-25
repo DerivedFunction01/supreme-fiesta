@@ -885,6 +885,24 @@ def check_rounds_ledger_schema() -> list[str]:
             problems.append("an unpopulated-FN entry appends without refusal")
         except ValueError:
             pass
+        try:
+            append_entry(entry, ledger)
+            problems.append(
+                "an entry whose round_id already stands appends without refusal"
+            )
+        except ValueError:
+            pass
+        dup = Path(tmp) / "dup.jsonl"
+        dup.write_text(
+            json.dumps(entry) + "\n" + json.dumps(entry) + "\n",
+            encoding="utf-8",
+        )
+        if not any(
+            "duplicate round_id" in p for p in validate_ledger_file(dup)
+        ):
+            problems.append(
+                "a ledger carrying a duplicate round_id is not refused by name"
+            )
     return problems
 
 
