@@ -7,18 +7,18 @@ Scratch standing does not mean disposable. The repo tracks every file that is a 
 - **The docs set** — `docs/`: the adopted specs (STRATEGY-SPEC.md, SPEC.md, CHECKLIST.md, SUPPLY-SPEC.md), the plan document CSV-RUN-PLAN.md, and the index and this inventory (INDEX.md, TRACKING.md). Every lane's work cites them. The EFTS-service plan documents (QUERY-TREE-PLAN.md, DISAMBIGUATION-PLAN.md, PHRASE-LOCK-PLAN.md) stand in the archive at `archive/docs/`, with the machinery they governed.
 - **The register's in-repo faces** — `register/`: PUBLISHED.md (the gold register's published face), counts.csv (hit counts deposited per adjudicated filing), gold_catalog.py (the catalog wrapper over the published register), knowns-catalog.json (the knowns catalog manifest). The register's store itself is an external home (below).
 - **The harvest leaf list** — `archive/harvest/leaves.json`: the leaf list of record the harvest and the counts tranches fire from; it stands in the archive with the harvest payload.
-- **The programme code** — `derivative_user/`: the engine, domain, foundation, and infra packages, and the apps (generator2 with its stock, data, and surfaces). The consolidated machine lives here.
-- **The research partition** — `research/`: the per-class catalog, detection, and fireable sets (catalog/by-class, detection, fireable/by-class) with their verification faces and manifests.
-- **The tooling** — `tools/`: the battery gate, the oracle converter, the gold-staging fire scripts, and the scanner modules the repo gate runs.
-- **The tests** — `tests/`: the suites over the code and tooling.
+- **The programme code** — `archive/derivative_user/`: the engine, domain, foundation, and infra packages, and the apps (generator2 with its stock, data, and surfaces). The consolidated machine stands in the archive there.
+- **The research partition** — `archive/research/`: the per-class catalog, detection, and fireable sets (catalog/by-class, detection, fireable/by-class) with their verification faces and manifests.
+- **The tooling** — `archive/tools/`: the battery gate, the oracle converter, the gold-staging fire scripts, and the scanner modules the repo gate runs.
+- **The tests** — `archive/tests/`: the suites over the code and tooling.
 - **The skills** — `skills/`: the programme's skill set.
-- **The gate and the branch model** — `check.py` (the repo gate), `pyproject.toml`, `pkg-manifest.json`, `README.md`, `AGENTS.md` (the branch and landing discipline of record).
+- **The gate and the branch model** — `archive/check.py` (the repo gate), `archive/pyproject.toml`, `archive/pkg-manifest.json`, `archive/README.md`, `AGENTS.md` (the branch and landing discipline of record).
 
 ## External homes (pointers, not copies)
 
 - **The gold register store** — the programme's gold-register bucket on Hugging Face: the register's published relations and catalog. Pointer: `register/PUBLISHED.md`, which names the bucket.
 - **The knowns parts and the lane-03 packet binaries** — the programme's bridge bucket on Hugging Face: the knowns base and delta parts ride the catalog there, and the packet binaries are archived there. Pointer: `register/knowns-catalog.json`, which names the bucket.
-- **The oracle panel** — the imported reference panel inside the seed library (`main/derivatives_data.csv` in the supplier repo): the 20-hit lineage the programme validates against. This tree carries no copy; `tools/convert_oracle.py` is its conversion path.
+- **The oracle panel** — the imported reference panel inside the seed library (`main/derivatives_data.csv` in the supplier repo): the 20-hit lineage the programme validates against. This tree carries no copy; `archive/tools/convert_oracle.py` is its conversion path.
 - **Fixture copies** — the supplier-platform fixture bodies live in the supplier repo's artifact store; this repo references them, never copies them in.
 
 ## Untracked (regenerable)
