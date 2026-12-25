@@ -707,9 +707,14 @@ def check_rounds_ledger_schema() -> list[str]:
     """Step 6: the rounds ledger stands in SCHEMA §11's form — the
     standing ledger file validates; a fictional-fixture entry
     validates and appends to a fixture ledger; a malformed entry
-    is refused by name, on validation and on append; and a fixture
+    is refused by name, on validation and on append; a fixture
     round prices to its hand-computed values under the standing
-    split and campaign counting."""
+    split and campaign counting; the round's misses populate the
+    FN bucket census skeleton (classified where the round carries
+    a classification, unclassified otherwise); and an entry whose
+    error buckets do not reconcile with its prices — fn_buckets
+    empty against false negatives standing, or sums off at any
+    grain — is refused by name, on validation and on append."""
     import tempfile
 
     root = str(HOME.parent)
@@ -800,8 +805,15 @@ def check_rounds_ledger_schema() -> list[str]:
         "prices": priced["prices"],
         "controls": priced["controls"],
         "errors": {
-            "fp_buckets": {"carriage_error": 1},
-            "fn_buckets": {"ir": {"pre133": {"vocabulary_gap": 2}}},
+            "fp_buckets": {
+                "fx": {"pre133": {"false_friend_prose": 1}},
+                "cp": {"offsetting": {"carriage_error": 1}},
+                "cr": {"offsetting": {"scope_error": 1}},
+            },
+            "fn_buckets": {
+                "ir": {"fas133": {"vocabulary_gap": 1}},
+                "fx": {"fas133": {"scope_miss": 1}},
+            },
         },
         "fold_ins": [],
         "dispositions": [],
@@ -809,6 +821,47 @@ def check_rounds_ledger_schema() -> list[str]:
     entry_problems = validate_entry(entry)
     if entry_problems:
         problems.append(f"the fixture entry does not validate: {entry_problems}")
+
+    from classifier.rounds_ledger import UNCLASSIFIED_FN_BUCKET, fn_census
+
+    expected_skeleton = {
+        "fx": {"fas133": {UNCLASSIFIED_FN_BUCKET: 1}},
+        "ir": {"fas133": {UNCLASSIFIED_FN_BUCKET: 1}},
+    }
+    if fn_census(decisions, gold) != expected_skeleton:
+        problems.append(
+            f"the fixture round's FN census skeleton is off: {fn_census(decisions, gold)}"
+        )
+    if priced["fn_census"] != expected_skeleton:
+        problems.append("price_round does not emit the FN census skeleton")
+    classified = fn_census(decisions, gold, {("1000002_2005", "ir"): "vocabulary_gap"})
+    if classified.get("ir", {}).get("fas133") != {"vocabulary_gap": 1}:
+        problems.append(f"a classified miss does not take its bucket: {classified}")
+    try:
+        fn_census(decisions, gold, {("1000002_2005", "ir"): "not_a_bucket"})
+        problems.append("an FN classification naming an unnamed bucket prices silently")
+    except ValueError:
+        pass
+
+    unpopulated = dict(
+        entry,
+        errors={"fp_buckets": entry["errors"]["fp_buckets"], "fn_buckets": {}},
+    )
+    if not any("fn_buckets" in p for p in validate_entry(unpopulated)):
+        problems.append(
+            "an entry with false negatives standing and fn_buckets empty is not refused"
+        )
+    mismatched = dict(
+        entry,
+        errors={
+            "fp_buckets": entry["errors"]["fp_buckets"],
+            "fn_buckets": {"ir": {"fas133": {"vocabulary_gap": 5}}},
+        },
+    )
+    if not any("fn_buckets" in p for p in validate_entry(mismatched)):
+        problems.append(
+            "an entry whose fn_buckets do not reconcile with its prices is not refused"
+        )
 
     malformed = {k: v for k, v in entry.items() if k != "prices"}
     if "missing required key: prices" not in validate_entry(malformed):
@@ -825,6 +878,11 @@ def check_rounds_ledger_schema() -> list[str]:
         try:
             append_entry(malformed, ledger)
             problems.append("a malformed entry appends without refusal")
+        except ValueError:
+            pass
+        try:
+            append_entry(unpopulated, ledger)
+            problems.append("an unpopulated-FN entry appends without refusal")
         except ValueError:
             pass
     return problems

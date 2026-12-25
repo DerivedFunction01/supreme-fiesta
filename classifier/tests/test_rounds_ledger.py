@@ -8,8 +8,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from classifier.rounds_ledger import (
+    UNCLASSIFIED_FN_BUCKET,
     append_entry,
     dev_oos_split,
+    fn_census,
     price_round,
     validate_entry,
     validate_ledger_file,
@@ -50,8 +52,15 @@ def _entry(priced):
         "prices": priced["prices"],
         "controls": priced["controls"],
         "errors": {
-            "fp_buckets": {"carriage_error": 1},
-            "fn_buckets": {"ir": {"pre133": {"vocabulary_gap": 2}}},
+            "fp_buckets": {
+                "fx": {"pre133": {"false_friend_prose": 1}},
+                "cp": {"offsetting": {"carriage_error": 1}},
+                "cr": {"offsetting": {"scope_error": 1}},
+            },
+            "fn_buckets": {
+                "ir": {"fas133": {"vocabulary_gap": 1}},
+                "fx": {"fas133": {"scope_miss": 1}},
+            },
         },
         "fold_ins": [],
         "dispositions": [],
@@ -73,6 +82,52 @@ def test_price_round_hand_computed():
     # a claim absent from gold is a false positive
     assert priced["prices"]["cr"]["offsetting"]["dev"]["fp"] == 1
     assert priced["counts"] == {"decided_cells": 7, "gen_records": 1}
+
+
+def test_fn_census_populates_every_miss():
+    skeleton = fn_census(DECISIONS, GOLD)
+    assert skeleton == {
+        "fx": {"fas133": {UNCLASSIFIED_FN_BUCKET: 1}},
+        "ir": {"fas133": {UNCLASSIFIED_FN_BUCKET: 1}},
+    }
+    # price_round emits the same skeleton with its prices
+    assert price_round(DECISIONS, GOLD)["fn_census"] == skeleton
+    classified = fn_census(DECISIONS, GOLD, {("1000002_2005", "ir"): "vocabulary_gap"})
+    assert classified["ir"]["fas133"] == {"vocabulary_gap": 1}
+    assert classified["fx"]["fas133"] == {UNCLASSIFIED_FN_BUCKET: 1}
+    try:
+        fn_census(DECISIONS, GOLD, {("1000002_2005", "ir"): "not_a_bucket"})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("an unnamed miss bucket classified silently")
+
+
+def test_unreconciled_fn_buckets_refused(tmp_path=None):
+    import tempfile
+
+    priced = price_round(DECISIONS, GOLD)
+    entry = _entry(priced)
+    empty = dict(
+        entry,
+        errors={"fp_buckets": entry["errors"]["fp_buckets"], "fn_buckets": {}},
+    )
+    assert any("fn_buckets" in p for p in validate_entry(empty))
+    mismatched = dict(
+        entry,
+        errors={
+            "fp_buckets": entry["errors"]["fp_buckets"],
+            "fn_buckets": {"ir": {"fas133": {"vocabulary_gap": 5}}},
+        },
+    )
+    assert any("fn_buckets" in p for p in validate_entry(mismatched))
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            append_entry(empty, Path(tmp) / "ledger.jsonl")
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("an unpopulated-FN entry appended without refusal")
 
 
 def test_entry_validates_appends_and_refuses(tmp_path=None):
@@ -98,5 +153,7 @@ def test_entry_validates_appends_and_refuses(tmp_path=None):
 if __name__ == "__main__":
     test_standing_split()
     test_price_round_hand_computed()
+    test_fn_census_populates_every_miss()
+    test_unreconciled_fn_buckets_refused()
     test_entry_validates_appends_and_refuses()
     print("test_rounds_ledger: all passed")
