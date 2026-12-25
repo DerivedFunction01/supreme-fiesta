@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "mined credit construction: direction variants",
-  "content": "Credit constructions varying protection direction (bought / sold protection) over credit derivative positions."
+  "content": "Credit constructions varying protection direction (bought / sold protection) over credit derivative positions.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "sold",
+      "credit",
+      "protection"
+     ],
+     "max_width": 8
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -30,7 +46,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 expansion 6m mined constructions, credit (census/generator2-coverage.md §6; census/generator2-prose-type-inventory.md §I)",
+ "source": "generator2 expansion 6m mined constructions, credit (census/generator2-coverage.md §6; census/generator2-prose-type-inventory.md §I); bound in fork round-034-bind-cr-between-zero-warns (EBetween(['sold', 'credit', 'protection'], max_width=8); 5 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

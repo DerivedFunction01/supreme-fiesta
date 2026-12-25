@@ -11,7 +11,23 @@
  "state_claim": "ACTIVE_YE",
  "pattern": {
   "form": "mined credit construction: underlying variants",
-  "content": "Credit constructions varying the underlying (reference entity / obligation / index) of the credit position."
+  "content": "Credit constructions varying the underlying (reference entity / obligation / index) of the credit position.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "written",
+      "credit",
+      "default"
+     ],
+     "max_width": 8
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": []
+  }
  },
  "tags": [
   {
@@ -30,7 +46,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 expansion 6m mined constructions, credit (census/generator2-coverage.md §6; census/generator2-prose-type-inventory.md §I)",
+ "source": "generator2 expansion 6m mined constructions, credit (census/generator2-coverage.md §6; census/generator2-prose-type-inventory.md §I); bound in fork round-035-bind-3-gen2-between-forms (EBetween(['written', 'credit', 'default'], max_width=8); 8 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

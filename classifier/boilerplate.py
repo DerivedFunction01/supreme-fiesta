@@ -129,6 +129,8 @@ BOILERPLATE_CLASSES: dict[str, tuple[tuple[str, ...], ...]] = {
         ("the", "complaint", "relates", "to"),
         ("in", "the", "litigation"),
         ("class", "action", "lawsuit"),
+        ("damages", "equitable", "relief", "fees"),
+        ("were", "of", "poor", "quality"),
     ),
     "credit_agreement_definition": (
         ("shall", "mean", "all", "obligations"),
@@ -146,6 +148,8 @@ BOILERPLATE_CLASSES: dict[str, tuple[tuple[str, ...], ...]] = {
         ("does", "not", "expect", "to", "engage"),
         ("have", "any", "outstanding", "derivative"),
         ("other", "foreign", "hedging", "arrangements"),
+        ("have", "not", "entered", "into"),
+        ('had', 'no', 'interest', 'rate'),
     ),
     "speculative_trading_disclaimer": (
         ("trading", "or", "other", "speculative", "purposes"),
@@ -165,6 +169,14 @@ BOILERPLATE_CLASSES: dict[str, tuple[tuple[str, ...], ...]] = {
     "derivative_accounting_note": (
         ("for", "derivative", "accounting", "under"),
         ("derivative", "accounting", "under", "asc"),
+    ),
+    "non_gaap_reconciliation": (
+        ("acquisition", "and", "integration", "costs"),
+        ("amortization", "of", "prepaid", "lease"),
+        ("gains", "losses", "on", "retirement"),
+    ),
+    "aoci_balance_sheet_line": (
+        ("accumulated", "other", "comprehensive", "loss"),
     ),
 }
 

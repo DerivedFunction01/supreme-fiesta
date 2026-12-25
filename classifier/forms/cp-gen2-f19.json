@@ -11,7 +11,23 @@
   "state_claim": "ACTIVE_YE",
   "pattern": {
     "form": "futures stance",
-    "content": "futures instrument with LONG or SHORT stance as a position instrument (CP/IR/FX, 12 cells, all four gen4 eras)"
+    "content": "futures instrument with LONG or SHORT stance as a position instrument (CP/IR/FX, 12 cells, all four gen4 eras)",
+    "leaf": {
+      "legs": [
+        {
+          "between": [
+            "physical",
+            "delivery",
+            "commodity"
+          ],
+          "max_width": 8
+        }
+      ],
+      "sentence": {
+        "fy_window": 2
+      },
+      "negations": []
+    }
   },
   "tags": [
     {
@@ -26,7 +42,7 @@
   "dictionary": null,
   "slots": null,
   "specimens": [],
-  "source": "generator2 family F19 (census/generator2-coverage.md §3)",
+  "source": "generator2 family F19 (census/generator2-coverage.md §3); bound in fork round-035-bind-3-gen2-between-forms (EBetween(['physical', 'delivery', 'commodity'], max_width=8); 12 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences)",
   "price": {},
   "status": "loose",
   "caveats": [
