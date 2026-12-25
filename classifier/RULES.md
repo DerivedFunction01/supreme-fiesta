@@ -178,3 +178,38 @@ of record, named in `classifier/SCHEMA.md` §10.
     `classifier/LOOP_GUARDS.md`. The guards sit beside these
     rules and override none of them; where a guard duplicates
     a rule, the guard points at the rule and the rule governs.
+
+## Verdict revival
+
+26. A verdict binds only what its price measured. Verdicts
+    stand in three classes by what bound them. A verdict taken
+    on read evidence — a register read, a re-adjudication
+    control, a manual read — priced the idea itself; it is
+    engine-independent and stands as-is, directly reusable. A
+    verdict taken through an EFTS approximation priced the
+    approximation, not the idea: a slack document-level NEAR
+    price binds neither exact NEAR nor multi-phrase NEAR; a
+    flat whole-document negation conviction does not bind
+    span-scoped negation; a document-level score does not bind
+    a section-scoped or a sentence-scoped form. A verdict in
+    this class stands against the approximation alone; the
+    form it never priced prices on its own evidence. An idea
+    discarded on expressibility alone took no price and
+    carries no verdict: section-scoped forms, sentence-scope
+    composition, table-span forms, era-partitioned variants,
+    single-pass trie matching, and typed-slot forms
+    (instrument and dictionary tries, `{fy}` slots) enter as
+    unpromoted seeds under rule 5, awaiting a first price. No
+    exhaustion claim stands until the discarded set is swept:
+    every experiment or idea previously discarded under an
+    EFTS limit stands either re-entered loose and priced under
+    this apparatus — in combination against the incumbent set
+    under rule 22, on the DEV/OOS split, with blind controls,
+    at the standing bar — or carried explicitly as unpriced,
+    its missing act named. The discarded set's sources are the
+    seed census (`classifier/forms/census.json`, its named
+    gaps and its grounded exclusions), the archive's held
+    machinery (the archive transfer census's HOLD items, the
+    trie matcher and the table stage among them), the
+    capability matrix's missing-anchor rows, and the forms
+    priced only at document level.
