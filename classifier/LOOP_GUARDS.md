@@ -177,3 +177,38 @@ source. The measure: a handoff artifact carries code and
 records; anything regenerable is named by its regeneration
 source instead. The act: regenerable content found in a handoff
 is removed and replaced by its source pointer.
+
+## Async probes
+
+**Heartbeat freshness is read from the run record.** A probe's
+liveness kept in a second heartbeat the classifier maintains
+beside the backend's run record gives the loop two faces for one
+fact, and they drift: the probe reads alive on the stale face
+while its run has settled, or dead while it advances. The
+measure: freshness is the run record's own evidence stamps —
+its heartbeat and progress face, read through the runner's poll
+(`classifier/SCHEMA.md` §12) — and no other artifact is consulted
+for the fact. The act: a liveness claim sourced anywhere else
+does not stand; the poll is re-read.
+
+**An unevidenced probe reads UNKNOWN.** A probe with neither
+fresh evidence nor a terminal record carried as in flight holds
+the loop's accounting open on a run that may never settle, and
+its results are awaited as if they were coming. The measure:
+the poll's state — no fresh evidence stamp and no terminal
+record is UNKNOWN by the contract's form (§12). The act: an
+UNKNOWN probe is decided on the backend's liveness window, by
+its machinery's verdict; it is never carried as in flight past
+that window, and its run home is read for a terminal record
+before any re-fire is framed.
+
+**A stale result is refused at the fold.** A probe's prices,
+honestly computed against the form set and tip it fired on,
+fold into a round declaring a newer set, and the round's numbers
+silently mix two sets. The measure: the stale check at the fold
+(`classifier/SCHEMA.md` §12) — the result manifest's snapshot
+against the standing compiled version, the active tip, and the
+round's declared frame. The act: a mismatch refuses the fold by
+name and the refusal is recorded in the round's dispositions
+(§11); the result stands as evidence, is never folded on its
+prices alone, and never overwrites the newer set's numbers.

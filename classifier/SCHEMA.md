@@ -294,6 +294,83 @@ per round, appended by the round itself. A round's entry carries:
   with its price;
 - `dispositions` — the round's priced dispositions over any probe
   space it closed.
+- `job` — optional: the job provenance block, the run that
+  produced the round's numbers: its `job_id` and the backend's
+  run identity (`run_id`), the `parent_commit` and
+  `form_set_version` it ran against, and its `submitted_at` /
+  `completed_at` stamps. Written by the probe runner's collect
+  (§12), never by hand; validated for shape and vocabulary when
+  present, and entries without the block stand as they are — the
+  block is additive, never required retroactively.
 
 The ledger reconciles: a round's decisions equal its frame's
 filings × classes, its gen records counted beside, never inside.
+
+## 12. The async job contract
+
+A probe — an index build over a frame (§7, §8) plus pricing over
+a form set — runs as a job against an execution backend. The
+contract binds the probe's identity, its outputs, and its fold;
+the backend's machinery is the binding's own.
+
+- Identity. A job is identified by what it runs, never by an
+  author-chosen name: its snapshot block — the parent commit,
+  the compiled form set's version (§3), the index builder's
+  version (§2) — digested in canonical form, composed with the
+  hash of its frame declaration (§8, its content; the
+  declaration's run_id is a name and binds nothing) and the job
+  kind into a deterministic job id. The same inputs resolve to
+  the same job: a submission whose snapshot and frame already
+  stand in a run home returns the standing job instead of firing
+  a duplicate. Different inputs never collide into one run home.
+- The backend interface. A backend satisfies three obligations.
+  Submit fires the job the manifest declares, non-blocking, and
+  returns the backend's run identity at once; the run executes
+  against the job's snapshot, keeps a run record carrying
+  evidence stamps — a heartbeat and a monotonic progress face —
+  and writes a terminal record on every exit path. Poll is one
+  bounded read of that record, returned in the contract's record
+  form (state, last evidence stamp, progress) — no sleeping loop.
+  Collect lands the run's declared outputs in its run home,
+  verified by the backend's own integrity form where it has one.
+  A run with neither fresh evidence nor a terminal record reads
+  UNKNOWN, never as in flight; its disposition is the backend's
+  liveness machinery's, on its window. Every bound the interface
+  carries — timeout, cadence, shard count — is a declaration in
+  the job manifest at fire time, never an apparatus literal.
+- The job record. A job's own record stands in its run home
+  (§7) beside its frame: the job id, the kind, the snapshot
+  block, the frame hash, the backend's run identity, its state
+  as read from the run record, and its submitted/completed
+  stamps.
+- The output manifest. A run's semantic outputs — its shard
+  result files (§7) and its build ledger — are bound by an
+  output manifest standing in the run home: per output, its
+  name, bytes, and SHA-256; over the file, the job's snapshot
+  block and frame hash. The manifest is written at collect and
+  re-validatable at any later read; a result file standing in
+  the home unlisted by the manifest, or listed at a digest it no
+  longer carries, does not verify. Index records carry no entry:
+  they are already content-addressed (§2).
+- Provenance. The round a job's results fold into carries the
+  job's provenance block (§11), written by collect from the job
+  record.
+- The stale rule. Before a result folds, its manifest's
+  snapshot is compared against the standing compiled form-set
+  version, the active tip, and the frame the round declares. A
+  mismatch refuses the fold by name — each mismatched field
+  named with the value the job ran against and the value
+  standing — and the refusal is recorded in the round's
+  dispositions (§11): the result stands as evidence and does
+  not fold, and never overwrites the newer set's numbers.
+
+Binding note (this side's binding, not the contract): this side
+binds the interface to its venue job machinery — submit is that
+machinery's daemonized fire, which returns its run id at once
+(the job record's run identity on this side), poll is its
+bounded run-record read, and collect is its hash-verified pull.
+A second binding stands in the apparatus as the conformance
+example: a local subprocess binding satisfying the interface
+with no job machinery at all (`classifier/jobs/runner.py`). The
+pricing of record for the delta this section states stands at
+`~/workspace/ir99-research/async-probe-pricing-20261225.md`.
