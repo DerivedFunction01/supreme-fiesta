@@ -16,6 +16,7 @@ classifier/tests/ and are fictional in construction.
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -252,12 +253,169 @@ def check_fixture_index_build() -> list[str]:
     return problems
 
 
+FIXTURE_C_PRIMARY = (
+    "Fictional registrant three is named in the frame so its fetch "
+    "can fail standing in the ledger; its text is never read."
+)
+FIXTURE_ROSTER = [
+    {"key": "1000001_2021", "accession": "0001000001-21-000001",
+     "cik": "1000001", "fiscal_year": 2021},
+    {"key": "1000002_2019", "accession": "0001000002-19-000002",
+     "cik": "1000002", "fiscal_year": 2019},
+    {"key": "1000003_2020", "accession": "0001000003-20-000003",
+     "cik": "1000003", "fiscal_year": 2020},
+]
+FIXTURE_DOCS = {
+    "1000001_2021": [
+        {"role": "primary", "name": "a-primary.txt", "text": FIXTURE_A_PRIMARY},
+        {"role": "ex13", "name": "a-ex13.txt", "text": FIXTURE_A_EX13},
+    ],
+    "1000002_2019": [
+        {"role": "primary", "name": "b-primary.txt", "text": FIXTURE_B_PRIMARY},
+    ],
+    "1000003_2020": [
+        {"role": "primary", "name": "c-primary.txt", "text": FIXTURE_C_PRIMARY},
+    ],
+}
+
+
+def _fixture_frame_source(declaration):
+    from classifier.build_run import apply_selection
+
+    frame = apply_selection(FIXTURE_ROSTER, declaration["selection"])
+    counts = {
+        "fixture_roster": {
+            "value": len(FIXTURE_ROSTER),
+            "read": "the fictional fixture roster standing in this check",
+        },
+        "frame_filings": {
+            "value": len(frame),
+            "read": "the frame declaration's selection rule applied "
+            "to the fixture roster",
+        },
+    }
+    return frame, counts
+
+
+def _fixture_fetcher(filing):
+    if filing["key"] == "1000003_2020":
+        raise RuntimeError("fixture fetch failure")
+    return FIXTURE_DOCS[filing["key"]]
+
+
+def check_index_build_verify() -> list[str]:
+    """Step 4: the index build's run form, exercised on fictional
+    fixtures — a frame declaration produces one verified index per
+    built filing under the run's home, each index verified against
+    SCHEMA §2 from its filing's own texts, and a filing whose fetch
+    fails stands named in the build ledger, never silently absent."""
+    problems = []
+    root = str(HOME.parent)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    import tempfile
+
+    from classifier.build_run import run_build
+    from classifier.index_builder import (
+        BUILDER_VERSION,
+        build_filing_index,
+        index_address,
+        load_index,
+        tokenize_alnum,
+    )
+
+    declaration = {
+        "run_id": "fixture-index-build-verify",
+        "source": "fictional fixture roster (classifier/check.py)",
+        "selection": {"kind": "keys", "keys": [f["key"] for f in FIXTURE_ROSTER]},
+        "form_set": "fixture",
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        runs_root = Path(tmp) / "runs"
+        ledger = run_build(
+            declaration, _fixture_frame_source, _fixture_fetcher, runs_root
+        )
+        run_home = runs_root / declaration["run_id"]
+        frame = json.loads((run_home / "frame.json").read_text(encoding="utf-8"))
+        if frame["counts"]["frame_filings"]["value"] != len(FIXTURE_ROSTER):
+            problems.append("the frame's counts are not read from its source")
+        if frame["selection"] != declaration["selection"]:
+            problems.append("the frame declaration does not carry its selection")
+
+        entries = {e["key"]: e for e in ledger["entries"]}
+        if set(entries) != {f["key"] for f in FIXTURE_ROSTER}:
+            problems.append("the build ledger does not name every frame filing")
+        if ledger["totals"] != {
+            "frame": len(FIXTURE_ROSTER),
+            "built": len(FIXTURE_ROSTER) - 1,
+            "failed": 1,
+        }:
+            problems.append("the build ledger's totals do not reconcile")
+        failed = entries.get("1000003_2020", {})
+        if failed.get("status") != "failed" or "fixture fetch failure" not in (
+            failed.get("error") or ""
+        ):
+            problems.append("the failed filing does not stand named with its error")
+        if "address" in failed:
+            problems.append("the failed filing carries an index address")
+
+        for filing in FIXTURE_ROSTER[:2]:
+            key = filing["key"]
+            entry = entries[key]
+            if entry.get("status") != "built":
+                problems.append(f"{key} did not build")
+                continue
+            path = run_home / "indexes" / f"{entry['address']}.json"
+            if not path.is_file():
+                problems.append(f"{key}'s index is not stored at its address")
+                continue
+            record = load_index(path)
+            docs = FIXTURE_DOCS[key]
+            total = sum(len(tokenize_alnum(d["text"])) for d in docs)
+            positions = sorted(
+                pos for ps in record["postings"].values() for pos in ps
+            )
+            if positions != list(range(total)):
+                problems.append(f"{key}: postings do not cover the stream exactly")
+            ends = list(record["sentence_ends"])
+            if not ends or ends[-1] != total or any(
+                b <= a for a, b in zip(ends, ends[1:])
+            ):
+                problems.append(f"{key}: sentence ends do not close on the stream")
+            spans = record["section_spans"]
+            if (
+                not spans
+                or spans[0]["start"] != 0
+                or spans[-1]["end"] != total
+                or any(a["end"] != b["start"] for a, b in zip(spans, spans[1:]))
+                or len({s["section_key"] for s in spans}) != len(spans)
+            ):
+                problems.append(f"{key}: section spans do not partition the stream")
+            rebuilt = build_filing_index(key, filing["accession"], docs)
+            if index_address(rebuilt) != entry["address"]:
+                problems.append(f"{key}: the content address is not stable")
+            if index_address(record) != entry["address"]:
+                problems.append(f"{key}: the stored record is not at its address")
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            payload["builder_version"] = "index-builder/0"
+            foreign = run_home / "indexes" / "foreign-version.json"
+            foreign.write_text(json.dumps(payload), encoding="utf-8")
+            try:
+                load_index(foreign)
+                problems.append(f"{key}: an index from another builder version loads")
+            except ValueError:
+                pass
+            if record["builder_version"] != BUILDER_VERSION:
+                problems.append(f"{key}: the record does not carry its builder version")
+    return problems
+
+
 # name, owning step, callable or None (None = registered, unbuilt)
 CHECKS = [
     ("apparatus-sections", 1, check_apparatus_sections),
     ("apparatus-cross-references", 1, check_cross_references),
     ("fixture-index-build", 2, check_fixture_index_build),
-    ("index-build-verify", 4, None),
+    ("index-build-verify", 4, check_index_build_verify),
     ("core-fixture-decisions", 5, None),
 ]
 
