@@ -50,6 +50,7 @@ from __future__ import annotations
 from bisect import bisect_right
 from dataclasses import dataclass
 
+from classifier.boilerplate import boilerplate_sentence_indices
 from classifier.formset import CELLS, CLASSES, FormSet, LexiconEntry
 from classifier.leaves import EToken, LeafEvaluator
 
@@ -335,6 +336,14 @@ def _evaluate_form(filing: _Filing, form) -> list[Match]:
                 or str(filing.section_of(p).get("kind", "")) in binding.sections
             )
         ]
+    if binding.exclude_boilerplate:
+        bp_excluded = boilerplate_sentence_indices(
+            filing.record, labels=binding.exclude_boilerplate
+        )
+        if bp_excluded:
+            anchors = [
+                p for p in anchors if filing.sentence_index(p) not in bp_excluded
+            ]
     for negation in binding.negations:
         if not evaluator.eval_query(negation.query):
             continue

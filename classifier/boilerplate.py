@@ -73,6 +73,19 @@ BOILERPLATE_CLASSES: dict[str, tuple[tuple[str, ...], ...]] = {
         ("immaterial", "notional"),
         ("not", "material", "to", "our", "financial"),
     ),
+    "accounting_standard_summary": (
+        ("this", "fsp", "requires"),
+        ("objective", "of", "the", "fsp"),
+        ("fsp", "is", "to", "expand"),
+        ("is", "intended", "to", "improve", "financial", "reporting"),
+        ("this", "update", "clarifies"),
+        ("not", "subject", "to", "asu"),
+        ("disclosure", "requirements", "for", "derivative", "instruments"),
+    ),
+    "fair_value_input_hierarchy": (
+        ("observable", "inputs", "include"),
+        ("quoted", "market", "prices", "from", "active", "markets"),
+    ),
 }
 
 

@@ -46,6 +46,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from classifier.boilerplate import BOILERPLATE_CLASSES
 from classifier.index_builder import tokenize_alnum
 from classifier.leaves import (
     ENear,
@@ -105,6 +106,7 @@ class BoundPattern:
     sentence_query: ESentenceQuery | None
     negations: tuple[NegationBinding, ...] = ()
     sections: tuple[str, ...] | None = None
+    exclude_boilerplate: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -212,6 +214,11 @@ def _bind_pattern(pattern: object) -> tuple[BoundPattern | None, str]:
     )
     sections = leaf.get("sections")
     bound_sections = tuple(str(s) for s in sections) if sections else None
+    raw_bp = leaf.get("exclude_boilerplate") or ()
+    bound_bp = tuple(str(label) for label in raw_bp)
+    unknown_bp = [label for label in bound_bp if label not in BOILERPLATE_CLASSES]
+    if unknown_bp:
+        raise ValueError(f"unknown boilerplate class(es): {unknown_bp!r}")
     sentence = leaf.get("sentence")
     if sentence is not None:
         fy_window = sentence.get("fy_window") if isinstance(sentence, dict) else None
@@ -225,12 +232,14 @@ def _bind_pattern(pattern: object) -> tuple[BoundPattern | None, str]:
             ),
             negations=negations,
             sections=bound_sections,
+            exclude_boilerplate=bound_bp,
         ), "bound"
     return BoundPattern(
         query=_query(leaf),
         sentence_query=None,
         negations=negations,
         sections=bound_sections,
+        exclude_boilerplate=bound_bp,
     ), "bound"
 
 
@@ -294,6 +303,8 @@ def _binding_form(binding: BoundPattern | None) -> dict | None:
             else None
         ),
     }
+    if binding.exclude_boilerplate:
+        form["exclude_boilerplate"] = [str(label) for label in binding.exclude_boilerplate]
     if binding.sentence_query is not None:
         sentence = binding.sentence_query
         form["sentence_query"] = {
