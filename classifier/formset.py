@@ -4,10 +4,15 @@ The form records stand under classifier/forms/ in the form of
 classifier/SCHEMA.md §3. Compilation (SCHEMA.md §3, §10) reads them
 at load and produces one form-set artifact: its header carries the
 form-set version every decision cites, each form's price record as
-it stands, and the per-class mention lexicons the index-side
-certification scans. The artifact's version is the hash of its
-canonical form, as the index record's content address is the hash
-of its own (classifier/index_builder.py).
+it stands, each form's compiled binding in canonical form, and the
+per-class mention lexicons the index-side certification scans. The
+artifact's version is the hash of its canonical form, as the index
+record's content address is the hash of its own
+(classifier/index_builder.py) — and because the binding stands in
+the artifact, the version identifies the compiled set entire: an
+edit to any part of a binding (a query leg, a sentence window, a
+negation, a section scope) compiles to a different version, so a
+decision's cited version names the set that produced it.
 
 A form is bound when its pattern stands in the leaf form below —
 the pattern form over the leaf classes that SCHEMA.md §3 names:
@@ -205,6 +210,66 @@ def _bind_pattern(pattern: object) -> tuple[BoundPattern | None, str]:
     ), "bound"
 
 
+def _leg_form(leg) -> dict:
+    """The canonical artifact form of one compiled leaf leg: the
+    inverse of _leg, naming the leg in the leaf spec form it was
+    compiled from."""
+    if isinstance(leg, EToken):
+        return {"token": leg.token}
+    if isinstance(leg, EPhrase):
+        return {"phrase": leg.text}
+    if isinstance(leg, ENear):
+        return {"near": [leg.left, leg.right, leg.width], "ordered": leg.ordered}
+    if isinstance(leg, ENearPhrase):
+        return {
+            "near_phrase": [leg.left, leg.right, leg.width],
+            "ordered": leg.ordered,
+        }
+    raise ValueError(f"a compiled leg names no leaf class: {leg!r}")
+
+
+def _query_form(legs, or_series) -> dict:
+    return {
+        "legs": [_leg_form(leg) for leg in legs],
+        "or_series": [str(item) for item in or_series],
+    }
+
+
+def _binding_form(binding: BoundPattern | None) -> dict | None:
+    """The canonical artifact form of a form's compiled binding:
+    its query or sentence query entire (legs, or_series, and the
+    sentence query's fiscal-year window), its span-scoped
+    negations with their scopes, and its section scope. The
+    version hashes the artifact, so the binding stands in it —
+    a version that omitted the binding would not identify the
+    set that produced a decision."""
+    if binding is None:
+        return None
+    form: dict = {
+        "negations": [
+            {
+                "query": _query_form(neg.query.legs, neg.query.or_series),
+                "scope": neg.scope,
+            }
+            for neg in binding.negations
+        ],
+        "sections": (
+            [str(s) for s in binding.sections]
+            if binding.sections is not None
+            else None
+        ),
+    }
+    if binding.sentence_query is not None:
+        sentence = binding.sentence_query
+        form["sentence_query"] = {
+            **_query_form(sentence.legs, sentence.or_series),
+            "fy_window": sentence.fy_window,
+        }
+    else:
+        form["query"] = _query_form(binding.query.legs, binding.query.or_series)
+    return form
+
+
 def _compile_lexicons(forms: list[CompiledForm]) -> dict[str, tuple[LexiconEntry, ...]]:
     # (tokens, cls) -> [sources, bare]
     merged: dict[tuple[tuple[str, ...], str], list] = {}
@@ -288,6 +353,7 @@ def load_form_set(forms_dir: Path) -> FormSet:
                 "price": f.price,
                 "status": f.status,
                 "disposition": f.disposition,
+                "binding": _binding_form(f.binding),
             }
             for f in forms
         ],
