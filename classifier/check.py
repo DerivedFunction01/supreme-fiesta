@@ -108,6 +108,32 @@ FIXTURE_TAGGED_PRIMARY = (
     "The company leases its principal offices under agreements that "
     "expire in stages through the next decade."
 )
+FIXTURE_IXBRL_PRIMARY = (
+    '<html xmlns:ix="http://www.xbrl.org/2013/inlineXBRL">\n'
+    "<head><title>Fictional Form 10-K</title>\n"
+    '<style type="text/css">.hdr { font-family: Arial; }</style>\n'
+    '<script type="text/javascript">var tracker = 1;</script></head>\n'
+    "<body>\n"
+    '<div style="display:none"><ix:header><ix:resources>'
+    '<ix:context id="c1"><ix:entity><ix:identifier '
+    'scheme="http://www.sec.gov/CIK">0001000005</ix:identifier>'
+    "</ix:entity></ix:context>"
+    '<ix:unit id="u1"><ix:measure>iso4217:USD</ix:measure></ix:unit>'
+    "</ix:resources></ix:header></div>\n"
+    "<p>The company enters into "
+    '<ix:nonNumeric name="us-gaap:DerivativeNotionalAmount" '
+    'contextRef="c1" unitRef="u1" decimals="-6">interest rate '
+    "swaps</ix:nonNumeric> to hedge variable rate debt &amp; other "
+    "exposures&#8212;all under master netting agreements.</p>\n"
+    "<table>\n"
+    '<tr><td colspan="2">December 31, 2021</td></tr>\n'
+    "<tr><td>Interest rate swaps</td><td>250</td></tr>\n"
+    "<tr><td>Currency forwards</td><td>75</td></tr>\n"
+    "</table>\n"
+    "<p>The company does not use foreign currency futures.&nbsp;"
+    "See Note 4.</p>\n"
+    "</body></html>\n"
+)
 
 
 def check_fixture_index_build() -> list[str]:
@@ -129,6 +155,8 @@ def check_fixture_index_build() -> list[str]:
         load_index,
         tokenize_alnum,
     )
+    from classifier.sections import strip_markup
+
     from classifier.leaves import (
         ENear,
         ENearPhrase,
@@ -205,7 +233,7 @@ def check_fixture_index_build() -> list[str]:
         ):
             problems.append("no section span stands in the EX-13 document")
 
-    tagged_tokens = tokenize_alnum(FIXTURE_TAGGED_PRIMARY)
+    tagged_tokens = tokenize_alnum(strip_markup(FIXTURE_TAGGED_PRIMARY))
     tagged_spans = rec_tagged["section_spans"]
     if not tagged_spans:
         problems.append("the tag-stripped fixture build emits no section spans")
@@ -222,6 +250,56 @@ def check_fixture_index_build() -> list[str]:
         prose_at = tagged_tokens.index("uses") - 2
         if not any(s["start"] == prose_at for s in tagged_spans):
             problems.append("the tag-split block does not start at its prose")
+
+    for plain in (FIXTURE_A_PRIMARY, FIXTURE_A_EX13, FIXTURE_B_PRIMARY):
+        if strip_markup(plain) != plain:
+            problems.append("the markup strip is not identity on plain text")
+
+    rec_ix = build_filing_index(
+        "1000005_2021",
+        "000100000521000005",
+        [
+            {
+                "role": "primary",
+                "name": "ix-primary.htm",
+                "text": FIXTURE_IXBRL_PRIMARY,
+            }
+        ],
+    )
+    ix_tokens = tokenize_alnum(strip_markup(FIXTURE_IXBRL_PRIMARY))
+    ix_positions = sorted(
+        pos for ps in rec_ix["postings"].values() for pos in ps
+    )
+    if ix_positions != list(range(len(ix_tokens))):
+        problems.append("the markup build's postings are not its stripped stream")
+    if not rec_ix["sentence_ends"] or rec_ix["sentence_ends"][-1] != len(ix_tokens):
+        problems.append("the markup build's sentence ends do not close on its stream")
+    markup_tokens = {
+        "ix", "nonnumeric", "contextref", "unitref", "decimals",
+        "amp", "nbsp", "8212", "tracker", "arial",
+        "xmlns", "inlinexbrl", "schemaref",
+    }
+    leaked = markup_tokens & set(rec_ix["postings"])
+    if leaked:
+        problems.append(f"markup tokens enter the postings: {sorted(leaked)}")
+    if "swaps" not in rec_ix["postings"] or "250" not in rec_ix["postings"]:
+        problems.append("the markup build loses prose or table tokens")
+    ix_spans = rec_ix["section_spans"]
+    if not ix_spans:
+        problems.append("the markup build emits no section spans")
+    else:
+        if ix_spans[0]["start"] != 0 or ix_spans[-1]["end"] != len(ix_tokens):
+            problems.append("the markup build's spans do not partition its stream")
+        for prev, nxt in zip(ix_spans, ix_spans[1:]):
+            if prev["end"] != nxt["start"]:
+                problems.append("the markup build's spans are not contiguous")
+                break
+        if not any(
+            "250" in ix_tokens[s["start"] : s["end"]]
+            and "swaps" in ix_tokens[s["start"] : s["end"]]
+            for s in ix_spans
+        ):
+            problems.append("no section span carries the markup table's row")
 
     if index_address(rec_a) != index_address(
         build_filing_index("1000001_2021", "000100000121000001", docs_a)

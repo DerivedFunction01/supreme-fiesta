@@ -22,6 +22,29 @@ from html.parser import HTMLParser
 _WS_RE = re.compile(r"\s+")
 _TAG_RE = re.compile(r"<[^>]+>")
 _SEP_CELL_RE = re.compile(r"[-:\s]+")
+_SCRIPT_STYLE_RE = re.compile(r"<(script|style)\b[^>]*>.*?</\1>", re.I | re.S)
+_BLOCK_END_RE = re.compile(
+    r"</?(?:p|div|tr|br|li|h[1-6]|hr|blockquote)\b[^>]*>", re.I
+)
+
+
+def strip_markup(text: str) -> str:
+    """The document text with its HTML/iXBRL markup removed: script
+    and style bodies dropped entire, block-level tags turned into
+    line breaks, every remaining tag into a space, and character
+    entities decoded. The index builder tokenizes this form, so a
+    filing's postings, sentence ends, and blocks all derive from
+    one markup-free text and no tag name, attribute, taxonomy
+    fragment, or entity leftover enters the token stream as a
+    spurious token. A text carrying neither '<' nor '&' is
+    returned unchanged, so a plain-text filing's build is
+    untouched."""
+    if "<" not in text and "&" not in text:
+        return text
+    cleaned = html.unescape(text)
+    cleaned = _SCRIPT_STYLE_RE.sub(" ", cleaned)
+    cleaned = _BLOCK_END_RE.sub("\n", cleaned)
+    return _TAG_RE.sub(" ", cleaned)
 
 SCALE_FACTORS: tuple[tuple[re.Pattern, float], ...] = (
     (re.compile(r"\bin\s+billions\b", re.I), 1e9),

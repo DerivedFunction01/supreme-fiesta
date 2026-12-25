@@ -9,7 +9,11 @@ documents; here each build is one filing's document set (primary
 plus EX-13, per classifier/SCHEMA.md §1), positions are token
 ordinals over the whole document set in document order, sentence
 ends stand over the same stream, and the section spans come from
-the restored splitter (classifier/sections.py). The record the
+the restored splitter (classifier/sections.py). Each document's
+text is stripped of its HTML/iXBRL markup first
+(classifier/sections.py strip_markup), so the tokens, the
+sentence ends, and the blocks all derive from one markup-free
+text. The record the
 build emits is the per-filing index record of classifier/SCHEMA.md
 §2; its canonical form's hash is its content address under the
 run's home.
@@ -25,7 +29,11 @@ import json
 from array import array
 from pathlib import Path
 
-from classifier.sections import section_spans, split_sections_and_blocks
+from classifier.sections import (
+    section_spans,
+    split_sections_and_blocks,
+    strip_markup,
+)
 
 BUILDER_VERSION = "index-builder/1"
 
@@ -114,7 +122,7 @@ def build_filing_index(
     doc_records: list[dict] = []
     offset = 0
     for doc in documents:
-        text = str(doc["text"])
+        text = strip_markup(str(doc["text"]))
         name = str(doc["name"])
         tokens = tokenize_alnum(text)
         for pos, tok in enumerate(tokens):
