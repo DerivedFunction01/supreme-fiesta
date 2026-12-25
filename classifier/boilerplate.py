@@ -130,6 +130,42 @@ BOILERPLATE_CLASSES: dict[str, tuple[tuple[str, ...], ...]] = {
         ("in", "the", "litigation"),
         ("class", "action", "lawsuit"),
     ),
+    "credit_agreement_definition": (
+        ("shall", "mean", "all", "obligations"),
+        ("derivatives", "obligations", "of", "any", "person"),
+        ("swap", "agreement", "means"),
+        ("hedging", "agreement", "means"),
+        ("rate", "protection", "agreement", "means"),
+    ),
+    "non_use_statement": (
+        ("do", "not", "include", "the", "use", "of", "derivative"),
+        ("did", "not", "hold", "any", "derivative"),
+        ("had", "no", "open", "foreign", "exchange"),
+        ("has", "no", "forward", "exchange", "contracts"),
+        ("no", "derivative", "instruments", "outstanding"),
+        ("does", "not", "expect", "to", "engage"),
+        ("have", "any", "outstanding", "derivative"),
+        ("other", "foreign", "hedging", "arrangements"),
+    ),
+    "speculative_trading_disclaimer": (
+        ("trading", "or", "other", "speculative", "purposes"),
+        ("commodity", "futures", "trading", "or", "hedging"),
+        ("instrument", "transactions", "for", "trading"),
+    ),
+    "cva_dva_valuation_adjustment": (
+        ("counterparty", "credit", "risk", "adjustments"),
+        ("observed", "in", "the", "credit", "default"),
+        ("futures", "contracts", "variation", "margin"),
+    ),
+    "no_fx_hedging_policy": (
+        ("manage", "this", "risk", "due"),
+        ("forward", "contracts", "or", "into", "foreign", "currency"),
+        ("contracts", "or", "other", "foreign", "hedging"),
+    ),
+    "derivative_accounting_note": (
+        ("for", "derivative", "accounting", "under"),
+        ("derivative", "accounting", "under", "asc"),
+    ),
 }
 
 
