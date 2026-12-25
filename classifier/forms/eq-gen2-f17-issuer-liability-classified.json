@@ -1,78 +1,87 @@
 {
- "id": "eq-gen2-f17-issuer-liability-classified",
- "class": "eq",
- "era_branches": [
-  "pre133",
-  "fas133",
-  "fas161",
-  "offsetting",
-  "asu2017"
- ],
- "state_claim": "ACTIVE_YE",
- "pattern": {
-  "form": "issuer instrument, liability-classified",
-  "content": "A liability-classified issued warrant grounds the EQ position (side and classification facts, R-B2 v4 + R-B10). EQ 4 cells.",
-  "leaf": {
-   "legs": [
-    {
-     "token": "{fy}"
+  "id": "eq-gen2-f17-issuer-liability-classified",
+  "class": "eq",
+  "era_branches": [
+    "pre133",
+    "fas133",
+    "fas161",
+    "offsetting",
+    "asu2017"
+  ],
+  "state_claim": "ACTIVE_YE",
+  "pattern": {
+    "form": "issuer instrument, liability-classified",
+    "content": "A liability-classified issued warrant grounds the EQ position (side and classification facts, R-B2 v4 + R-B10). EQ 4 cells.",
+    "leaf": {
+      "legs": [
+        {
+          "token": "{fy}"
+        }
+      ],
+      "or_series": [
+        "warrant liability",
+        "warrant liabilities",
+        "derivative warrant",
+        "derivative warrants",
+        "private placement warrants",
+        "public warrants",
+        "liability classified warrant",
+        "liability classified warrants",
+        "pre funded common stock purchase warrant"
+      ],
+      "sentence": {
+        "fy_window": 2
+      },
+      "negations": [
+        {
+          "legs": [
+            {
+              "phrase": "no warrant liabilities"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "no derivative warrants"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "recorded no change in fair value of warrant liability"
+            }
+          ],
+          "scope": "sentence"
+        }
+      ]
     }
-   ],
-   "or_series": [
-    "warrant liability",
-    "warrant liabilities",
-    "derivative warrant",
-    "derivative warrants",
-    "private placement warrants",
-    "public warrants",
-    "liability classified warrant",
-    "liability classified warrants"
-   ],
-   "sentence": {
-    "fy_window": 2
-   },
-   "negations": [
+  },
+  "tags": [
     {
-     "legs": [
-      {
-       "phrase": "no warrant liabilities"
-      }
-     ],
-     "scope": "sentence"
+      "kind": "carriage",
+      "value": "eq"
     },
     {
-     "legs": [
-      {
-       "phrase": "no derivative warrants"
-      }
-     ],
-     "scope": "sentence"
+      "kind": "state",
+      "value": "ACTIVE_YE"
+    },
+    {
+      "kind": "instrument",
+      "value": "warrant"
     }
-   ]
-  }
- },
- "tags": [
-  {
-   "kind": "carriage",
-   "value": "eq"
-  },
-  {
-   "kind": "state",
-   "value": "ACTIVE_YE"
-  },
-  {
-   "kind": "instrument",
-   "value": "warrant"
-  }
- ],
- "dictionary": null,
- "slots": null,
- "specimens": [],
- "source": "generator2 family F17 (census/generator2-coverage.md \u00a73); leaf binding from fork round-002-two-era-probe (reconciled tree 2861f89)",
- "price": {},
- "status": "loose",
- "caveats": [
-  "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it.",
-  "PRIDES units are the hard form (senior note + freestanding forward purchase contract + express not-a-derivative statement)."
- ]
+  ],
+  "dictionary": null,
+  "slots": null,
+  "specimens": [],
+  "source": "generator2 family F17 (census/generator2-coverage.md §3); leaf binding from fork round-002-two-era-probe (reconciled tree 2861f89); tightened in fork round-006-loan-floors-and-precision-tightening (19 sentence negations added round-wide; 8 FP removed, 0 FP added, 0 DEV TP lost, 0 OOS TP lost, fork frame); amended in fork round-007-eq-warrant-recall-and-precision (6 EQ held-warrant recall phrases and 8 precision negations added round-wide; 2 FP removed, 0 FP added, 0 DEV TP lost, fork frame)",
+  "price": {},
+  "status": "loose",
+  "caveats": [
+    "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it.",
+    "PRIDES units are the hard form (senior note + freestanding forward purchase contract + express not-a-derivative statement)."
+  ]
 }

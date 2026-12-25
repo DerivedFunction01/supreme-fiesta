@@ -1,64 +1,72 @@
 {
- "id": "eq-gen2-6m-eqprograms-asr-plain",
- "class": "eq",
- "era_branches": [
-  "fas133",
-  "fas161",
-  "offsetting",
-  "asu2017"
- ],
- "state_claim": "ACTIVE_YE",
- "pattern": {
-  "form": "accelerated share repurchase programme, plain",
-  "content": "ASR plain constructor, one of the eqprograms set (10/10 entries over 8 constructors). Own-share forward in ASR form: shares delivered up front, price trued up against the counterparty's open-market purchases.",
-  "leaf": {
-   "legs": [
-    {
-     "token": "{fy}"
+  "id": "eq-gen2-6m-eqprograms-asr-plain",
+  "class": "eq",
+  "era_branches": [
+    "fas133",
+    "fas161",
+    "offsetting",
+    "asu2017"
+  ],
+  "state_claim": "ACTIVE_YE",
+  "pattern": {
+    "form": "accelerated share repurchase programme, plain",
+    "content": "ASR plain constructor, one of the eqprograms set (10/10 entries over 8 constructors). Own-share forward in ASR form: shares delivered up front, price trued up against the counterparty's open-market purchases.",
+    "leaf": {
+      "legs": [
+        {
+          "token": "{fy}"
+        }
+      ],
+      "or_series": [
+        "accelerated share repurchase",
+        "accelerated stock repurchase",
+        "share repurchase agreement"
+      ],
+      "sentence": {
+        "fy_window": 2
+      },
+      "negations": [
+        {
+          "legs": [
+            {
+              "phrase": "no accelerated share"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "such repurchases may occur"
+            }
+          ],
+          "scope": "sentence"
+        }
+      ]
     }
-   ],
-   "or_series": [
-    "accelerated share repurchase",
-    "accelerated stock repurchase",
-    "share repurchase agreement"
-   ],
-   "sentence": {
-    "fy_window": 2
-   },
-   "negations": [
+  },
+  "tags": [
     {
-     "legs": [
-      {
-       "phrase": "no accelerated share"
-      }
-     ],
-     "scope": "sentence"
+      "kind": "carriage",
+      "value": "eq"
+    },
+    {
+      "kind": "state",
+      "value": "ACTIVE_YE"
+    },
+    {
+      "kind": "instrument",
+      "value": "forward"
     }
-   ]
-  }
- },
- "tags": [
-  {
-   "kind": "carriage",
-   "value": "eq"
-  },
-  {
-   "kind": "state",
-   "value": "ACTIVE_YE"
-  },
-  {
-   "kind": "instrument",
-   "value": "forward"
-  }
- ],
- "dictionary": null,
- "slots": null,
- "specimens": [],
- "source": "generator2 6m mined constructions (census/generator2-coverage.md \u00a76); leaf binding from fork round-002-two-era-probe (reconciled tree 2861f89)",
- "price": {},
- "status": "loose",
- "caveats": [
-  "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it.",
-  "Boundary table: a stated share-repurchase or accelerated-repurchase programme with no executed contract is programme-without-use, mention unsplit; this record is the executed-contract construction. The mined captures carry no ASR form pre2001."
- ]
+  ],
+  "dictionary": null,
+  "slots": null,
+  "specimens": [],
+  "source": "generator2 6m mined constructions (census/generator2-coverage.md §6); leaf binding from fork round-002-two-era-probe (reconciled tree 2861f89); amended in fork round-005-reconciled-47b49dd-four-era (round price: 12 FP removed, 7 FN removed, 3 DEV TP gained, 0 DEV TP lost, fork frame)",
+  "price": {},
+  "status": "loose",
+  "caveats": [
+    "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it.",
+    "Boundary table: a stated share-repurchase or accelerated-repurchase programme with no executed contract is programme-without-use, mention unsplit; this record is the executed-contract construction. The mined captures carry no ASR form pre2001."
+  ]
 }

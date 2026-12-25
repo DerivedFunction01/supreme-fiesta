@@ -1,355 +1,507 @@
 {
- "id": "ir-gen2-f1-held",
- "class": "ir",
- "era_branches": [
-  "pre133",
-  "fas133",
-  "fas161",
-  "offsetting",
-  "asu2017"
- ],
- "state_claim": "ACTIVE_YE",
- "pattern": {
-  "form": "held position prose",
-  "content": "generate HELD kind, compose, positive_single arm: interest-rate position prose (swap, cap, floor, collar, swaption, treasury rate lock, basis swap, forward-starting swap)",
-  "leaf": {
-   "legs": [],
-   "or_series": [
-    "interest rate swap",
-    "interest rate swaps",
-    "interest rate cap",
-    "interest rate caps",
-    "interest rate floor",
-    "interest rate floors",
-    "interest rate collar",
-    "interest rate collars",
-    "swaption",
-    "swaptions",
-    "treasury rate lock",
-    "basis swap",
-    "forward starting swap"
-   ],
-   "sentence": {
-    "fy_window": 2
-   },
-   "negations": [
-    {
-     "legs": [
-      {
-       "phrase": "do not use"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
-    },
-    {
-     "legs": [
-      {
-       "phrase": "did not use"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
-    },
-    {
-     "legs": [
-      {
-       "phrase": "does not use"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
-    },
-    {
-     "legs": [
-      {
-       "phrase": "do not hold"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
-    },
-    {
-     "legs": [
-      {
-       "phrase": "did not hold"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
-    },
-    {
-     "legs": [
-      {
-       "phrase": "does not hold"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
-    },
-    {
-     "legs": [
-      {
-       "phrase": "not a party"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
-    },
-    {
-     "legs": [
-      {
-       "phrase": "no outstanding"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
-    },
-    {
-     "legs": [
-      {
-       "phrase": "no derivative"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
-    },
-    {
-     "legs": [
-      {
-       "phrase": "may enter into"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
-    },
-    {
-     "legs": [
-      {
-       "phrase": "may use"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
-    },
-    {
-     "legs": [
-      {
-       "phrase": "not entered into"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate caps",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
-    },
-    {
-     "legs": [
-      {
-       "phrase": "have not entered"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate caps",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
-    },
-    {
-     "legs": [
-      {
-       "phrase": "has not entered"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate caps",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
-    },
-    {
-     "legs": [
-      {
-       "phrase": "retain the flexibility"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate caps",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
-    },
-    {
-     "legs": [
-      {
-       "phrase": "career accomplishments"
-      }
-     ],
-     "or_series": [
-      "interest rate swap",
-      "interest rate swaps",
-      "interest rate cap",
-      "interest rate caps",
-      "interest rate floor",
-      "interest rate collar",
-      "interest rate",
-      "swaps"
-     ],
-     "scope": "sentence"
+  "id": "ir-gen2-f1-held",
+  "class": "ir",
+  "era_branches": [
+    "pre133",
+    "fas133",
+    "fas161",
+    "offsetting",
+    "asu2017"
+  ],
+  "state_claim": "ACTIVE_YE",
+  "pattern": {
+    "form": "held position prose",
+    "content": "generate HELD kind, compose, positive_single arm: interest-rate position prose (swap, cap, floor, collar, swaption, treasury rate lock, basis swap, forward-starting swap)",
+    "leaf": {
+      "legs": [],
+      "or_series": [
+        "interest rate swap",
+        "interest rate swaps",
+        "interest rate cap",
+        "interest rate caps",
+        "interest rate floor",
+        "interest rate floors",
+        "interest rate collar",
+        "interest rate collars",
+        "swaption",
+        "swaptions",
+        "treasury rate lock",
+        "basis swap",
+        "forward starting swap"
+      ],
+      "sentence": {
+        "fy_window": 2
+      },
+      "negations": [
+        {
+          "legs": [
+            {
+              "phrase": "do not use"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "did not use"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "does not use"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "do not hold"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "did not hold"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "does not hold"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "not a party"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "no outstanding"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "no derivative"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "may enter into"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "may use"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "not entered into"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate caps",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "have not entered"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate caps",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "has not entered"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate caps",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "retain the flexibility"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate caps",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "career accomplishments"
+            }
+          ],
+          "or_series": [
+            "interest rate swap",
+            "interest rate swaps",
+            "interest rate cap",
+            "interest rate caps",
+            "interest rate floor",
+            "interest rate collar",
+            "interest rate",
+            "swaps"
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "would principally be used"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "interest rate agreement any"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "indebtedness means"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "contractual minimum interest rate"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "unless offset by interest rate floors"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "we had no interest rate swaps"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "we may utilize instruments"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "we may borrow under"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "if any will be valued"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "early withdrawal penalties"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "floating rates subject to interest rate floors"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "loans in our portfolio have interest rate floors"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "floating rate investments in our portfolio had an interest rate floor"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "certain securities are subject to an interest rate floor"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "subject to an interest rate floor plus a margin"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "based on their respective interest rate floors"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "based on an interest rate floor"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "many of our investments are subject to interest rate floors"
+            }
+          ],
+          "scope": "sentence"
+        },
+        {
+          "legs": [
+            {
+              "phrase": "annual impact on net investment income excluding"
+            }
+          ],
+          "scope": "sentence"
+        }
+      ]
     }
-   ]
-  }
- },
- "tags": [
-  {
-   "kind": "carriage",
-   "value": "ir"
   },
-  {
-   "kind": "state",
-   "value": "ACTIVE_YE"
-  },
-  {
-   "kind": "instrument",
-   "value": "interest rate swap"
-  },
-  {
-   "kind": "instrument",
-   "value": "cap"
-  },
-  {
-   "kind": "instrument",
-   "value": "floor"
-  },
-  {
-   "kind": "instrument",
-   "value": "collar"
-  },
-  {
-   "kind": "instrument",
-   "value": "swaption"
-  }
- ],
- "dictionary": null,
- "slots": null,
- "specimens": [],
- "source": "generator2 family FF1 (census/generator2-coverage.md §3); leaf binding from fork round-001-pre133-probe (reconciled tree 2861f89); tightened in fork round-003-precision-and-markup-cure (14 FP removed, 0 DEV TP lost, fork frame)",
- "price": {},
- "status": "loose",
- "caveats": [
-  "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it."
- ]
+  "tags": [
+    {
+      "kind": "carriage",
+      "value": "ir"
+    },
+    {
+      "kind": "state",
+      "value": "ACTIVE_YE"
+    },
+    {
+      "kind": "instrument",
+      "value": "interest rate swap"
+    },
+    {
+      "kind": "instrument",
+      "value": "cap"
+    },
+    {
+      "kind": "instrument",
+      "value": "floor"
+    },
+    {
+      "kind": "instrument",
+      "value": "collar"
+    },
+    {
+      "kind": "instrument",
+      "value": "swaption"
+    }
+  ],
+  "dictionary": null,
+  "slots": null,
+  "specimens": [],
+  "source": "generator2 family FF1 (census/generator2-coverage.md §3); leaf binding from fork round-001-pre133-probe (reconciled tree 2861f89); tightened in fork round-003-precision-and-markup-cure (14 FP removed, 0 DEV TP lost, fork frame); amended in fork round-005-reconciled-47b49dd-four-era (round price: 12 FP removed, 7 FN removed, 3 DEV TP gained, 0 DEV TP lost, fork frame); tightened in fork round-006-loan-floors-and-precision-tightening (19 sentence negations added round-wide; 8 FP removed, 0 FP added, 0 DEV TP lost, 0 OOS TP lost, fork frame); amended in fork round-007-eq-warrant-recall-and-precision (6 EQ held-warrant recall phrases and 8 precision negations added round-wide; 2 FP removed, 0 FP added, 0 DEV TP lost, fork frame)",
+  "price": {},
+  "status": "loose",
+  "caveats": [
+    "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it."
+  ]
 }
