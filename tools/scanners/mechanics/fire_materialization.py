@@ -44,33 +44,6 @@ EXCLUDED_FILES = {
         "the templates family home: specimen-scale template "
         "matching, not a corpus fire path"
     ),
-    "derivative_user/engine/families/partitions.py": (
-        "the per-body partition builder: its collections are "
-        "bounded by one body's blocks and rows, never by the corpus"
-    ),
-    "derivative_user/engine/families/stagea.py": (
-        "the lowering compiler: its collections are bounded by "
-        "the battery and template inventory it lowers, never by "
-        "the corpus"
-    ),
-    "derivative_user/engine/families/stagea_nodes.py": (
-        "the TemplateIR lowering: its collections are bounded by "
-        "the template inventory and one template's node tree"
-    ),
-    "derivative_user/engine/families/proof/proof.py": (
-        "the step-5 proof harness: batch-bounded campaign "
-        "evaluation over held bodies (the priced specimen frame), "
-        "not a corpus fire path"
-    ),
-    "derivative_user/engine/families/proof/proofchains.py": (
-        "the step-5 detector chains: chain expressions and the "
-        "leaf translator, bounded by the detection matrix's "
-        "families and one compiled leaf"
-    ),
-    "derivative_user/engine/families/proof/proofplan.py": (
-        "the step-5 plan adapter: its collections are bounded by "
-        "the firing-plan artifact it joins, never by the corpus"
-    ),
 }
 EXCLUDED_PREFIXES = (
     # The provider-client subsystem: no corpus fire path runs
@@ -102,12 +75,6 @@ _SANCTIONED = {
         "the supplied slot sets in Python lists during evaluation; "
         "cure is the Phase 3 conversion line (evaluation rides "
         "the store's DuckDB form)"
-    ),
-    "derivative_user/engine/families/stageb.py": (
-        "the firing plan's runner materializes each fired leaf's "
-        "document set in Python lists during plan and chain "
-        "evaluation; cure is the Phase 3 conversion line "
-        "(evaluation rides the store's DuckDB form)"
     ),
 }
 

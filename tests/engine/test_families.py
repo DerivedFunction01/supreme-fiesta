@@ -1,5 +1,6 @@
 """Family seam proofs: claim, deposit, body-read, spans, battery,
-harvest, templates, bootstrap — each over its shared seam."""
+templates, bootstrap — each over its shared seam. The harvest
+client seam's proof stands with that seam in the archive."""
 
 from __future__ import annotations
 
@@ -21,7 +22,6 @@ from derivative_user.engine.families.battery import (
 from derivative_user.engine.families.bodyread import html_to_text, spans_for
 from derivative_user.engine.families.claim import ClaimRunner
 from derivative_user.engine.families.deposit import deposit_results
-from derivative_user.engine.families.harvest import HITS_SPEC, HarvestClient
 from derivative_user.engine.families.spans import build_spans, strip_furniture
 from derivative_user.engine.families.templates import TemplateEngine
 from derivative_user.foundation.bootstrap import (
@@ -247,22 +247,6 @@ class BatteryLeavesTest(unittest.TestCase):
             self.assertEqual(lists["eq.regex"], ["alpha", "beta"])
             self.assertEqual(lists["top"], ["gamma"])
             self.assertEqual(extract.data["eq"]["n"], 2)
-
-
-class HarvestTest(unittest.TestCase):
-    def test_harvest_deposits_hits(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp) / "store"
-            client = HarvestClient(
-                lambda q: [{"key": "hit-1", "form": "F1", "snippet": "s"}]
-            )
-            tip = client.harvest("derivatives", store_root=root)
-            catalog = Catalog(root, specs={"hits": HITS_SPEC})
-            self.assertEqual(catalog.tip(), tip)
-            row = catalog.fetch("hits", "hit-1")
-            self.assertEqual(row["form"], "F1")
-            prov = catalog.provenance()
-            self.assertEqual(prov[0]["origin"], "harvest")
 
 
 class TemplateTest(unittest.TestCase):

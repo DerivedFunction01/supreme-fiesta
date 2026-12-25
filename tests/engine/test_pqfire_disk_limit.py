@@ -245,16 +245,6 @@ def test_hitcache_supplied_term_caps_its_temp_face(tmp_path):
         cache.close()
 
 
-def test_proof_build_batch_caps_its_store_from_the_term():
-    from derivative_user.engine.families.proof import proof
-
-    store = proof.build_batch([], {}, disk_limit="1GiB")
-    try:
-        assert _temp_cap(store.cache._con) == (1 << 30) // SQL_TEMP_FRACTION
-    finally:
-        store.close()
-
-
 def test_bakeoff_requires_and_applies_the_disk_term(tmp_path):
     from derivative_user.infra.stores.bakeoff import run_bakeoff
 

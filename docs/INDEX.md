@@ -34,16 +34,20 @@ in the tree; they stand in the preservation archive outside it.
   accession join, the decision pipeline and its trigger, the fleet
   shape and single-instrument form, the budget tiers, and
   production-scale verification.
-- [QUERY-TREE-PLAN.md](QUERY-TREE-PLAN.md): the boolean query-tree
-  plan — the tree over EFTS hit sets, its node types and passes, and
-  the cascade discipline.
-- [DISAMBIGUATION-PLAN.md](DISAMBIGUATION-PLAN.md): the
-  disambiguation plan — the anchor-attribute layer over the stored
-  harvest, the ≥20 approximation against the reference panel, and the
-  knowns register's schema.
-- [PHRASE-LOCK-PLAN.md](PHRASE-LOCK-PLAN.md): the phrase-lock plan —
-  high-precision phrase sets for the activity boolean: the leaf
-  grammar, the lock composition, and the remove-and-recover levels.
+- [QUERY-TREE-PLAN.md](../archive/docs/QUERY-TREE-PLAN.md): the
+  boolean query-tree plan — the tree over EFTS hit sets, its node
+  types and passes, and the cascade discipline. Stands in the
+  archive with the EFTS-service machinery it governed.
+- [DISAMBIGUATION-PLAN.md](../archive/docs/DISAMBIGUATION-PLAN.md):
+  the disambiguation plan — the anchor-attribute layer over the
+  stored harvest, the ≥20 approximation against the reference
+  panel, and the knowns register's schema. Stands in the archive
+  with the harvest it governed.
+- [PHRASE-LOCK-PLAN.md](../archive/docs/PHRASE-LOCK-PLAN.md): the
+  phrase-lock plan — high-precision phrase sets for the activity
+  boolean: the leaf grammar, the lock composition, and the
+  remove-and-recover levels. Stands in the archive with the
+  EFTS-service machinery it governed.
 - [TRACKING.md](TRACKING.md): what this repo tracks, and why — the
   tracked sources of record against the actual tree, the untracked
   regenerable classes, and the external homes.

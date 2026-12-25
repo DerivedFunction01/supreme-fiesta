@@ -266,5 +266,4 @@ def test_fire_materialization_real_tree_sanctioned_only() -> None:
         "derivative_user/engine/families/chainspec.py",
         "derivative_user/engine/families/harvest.py",
         "derivative_user/engine/families/hitcache.py",
-        "derivative_user/engine/families/stageb.py",
     }

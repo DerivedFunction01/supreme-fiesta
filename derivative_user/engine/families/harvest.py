@@ -1,76 +1,19 @@
-"""The harvest client seam: injected transport plus deposit.
-Transport is a callable from query text to hit rows; endpoint and
-credentials are untracked call-site configuration, never in-package.
-Hits deposit via the deposit family as a DAG node with provenance.
-"""
+"""The hit-cache ingest legs: harvested shards and regex leaves
+into the local hit cache. Module side only: no network or file
+walking; rows and bodies arrive as parameters and land in posting
+form. The harvest client seam stands in the archive."""
 
 from __future__ import annotations
 
 import re
 from bisect import bisect_left, bisect_right
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Iterable, Mapping
 from datetime import datetime
-from pathlib import Path
 from typing import Any
 
-import pyarrow as pa
-
-from derivative_user.engine.families.deposit import deposit_results
 from derivative_user.infra.stores.hitcache import HitCache
-from derivative_user.infra.stores.relations import RelationSpec
-
-HITS_SCHEMA = pa.schema(
-    [("key", pa.string()), ("form", pa.string()), ("snippet", pa.string())]
-)
-HITS_SPEC = RelationSpec(name="hits", key_column="key", schema=HITS_SCHEMA)
-
-Transport = Callable[[str], list[Mapping[str, str]]]
-
 
 _TOKEN_RE = re.compile(r"\S+")
-
-
-class HarvestClient:
-    def __init__(self, transport: Transport) -> None:
-        self._transport = transport
-
-    def harvest(
-        self,
-        query: str,
-        *,
-        store_root: Path | str,
-        branch: str = "main",
-    ) -> str:
-        """Run one query and deposit its hits; returns the snapshot id."""
-        hits = self._transport(query)
-        table = pa.Table.from_pylist(
-            [
-                {
-                    "key": str(h["key"]),
-                    "form": str(h.get("form", "")),
-                    "snippet": str(h.get("snippet", "")),
-                }
-                for h in hits
-            ],
-            schema=HITS_SCHEMA,
-        )
-        provenance = [
-            {
-                "relation": "hits",
-                "record_key": str(h["key"]),
-                "origin": "harvest",
-                "note": f"query: {query}",
-            }
-            for h in hits
-        ]
-        return deposit_results(
-            store_root,
-            relations={"hits": table},
-            specs={"hits": HITS_SPEC},
-            provenance=provenance,
-            branch=branch,
-        )
-
 
 # -- Hit-cache ingest legs ----------------------------------------------
 # Module side only: no network or file walking; rows and bodies arrive

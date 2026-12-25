@@ -4,9 +4,9 @@ Scratch standing does not mean disposable. The repo tracks every file that is a 
 
 ## Tracked (sources of record)
 
-- **The docs set** — `docs/`: the adopted specs (STRATEGY-SPEC.md, SPEC.md, CHECKLIST.md, SUPPLY-SPEC.md), the plan documents (CSV-RUN-PLAN.md, QUERY-TREE-PLAN.md, DISAMBIGUATION-PLAN.md, PHRASE-LOCK-PLAN.md), and the index and this inventory (INDEX.md, TRACKING.md). Every lane's work cites them.
+- **The docs set** — `docs/`: the adopted specs (STRATEGY-SPEC.md, SPEC.md, CHECKLIST.md, SUPPLY-SPEC.md), the plan document CSV-RUN-PLAN.md, and the index and this inventory (INDEX.md, TRACKING.md). Every lane's work cites them. The EFTS-service plan documents (QUERY-TREE-PLAN.md, DISAMBIGUATION-PLAN.md, PHRASE-LOCK-PLAN.md) stand in the archive at `archive/docs/`, with the machinery they governed.
 - **The register's in-repo faces** — `register/`: PUBLISHED.md (the gold register's published face), counts.csv (hit counts deposited per adjudicated filing), gold_catalog.py (the catalog wrapper over the published register), knowns-catalog.json (the knowns catalog manifest). The register's store itself is an external home (below).
-- **The harvest leaf list** — `harvest/leaves.json`: the leaf list of record the harvest and the counts tranches fire from.
+- **The harvest leaf list** — `archive/harvest/leaves.json`: the leaf list of record the harvest and the counts tranches fire from; it stands in the archive with the harvest payload.
 - **The programme code** — `derivative_user/`: the engine, domain, foundation, and infra packages, and the apps (generator2 with its stock, data, and surfaces). The consolidated machine lives here.
 - **The research partition** — `research/`: the per-class catalog, detection, and fireable sets (catalog/by-class, detection, fireable/by-class) with their verification faces and manifests.
 - **The tooling** — `tools/`: the battery gate, the oracle converter, the gold-staging fire scripts, and the scanner modules the repo gate runs.

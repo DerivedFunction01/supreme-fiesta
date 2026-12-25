@@ -56,7 +56,7 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "kind": "the gate harness's own repo-root derivation",
     },
     {
-        "path": "harvest/harvest_efts.py",
+        "path": "archive/harvest/harvest_efts.py",
         "kind": "a planted venue script's self-location: the plant "
         "carries no package, and its input and default state "
         "home stand beside it",
