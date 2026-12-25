@@ -1,0 +1,50 @@
+{
+ "id": "defs-shared-trading-entities",
+ "class": "gen",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "context dictionary",
+  "content": "TRADING_ENTITIES = DERIVATIVE_EXCHANGES + DERIVATIVE_ENTITIES + [dynamic_exchange(), dynamic_clearing()] (constructed in source, not a literal list)"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "gen"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  }
+ ],
+ "dictionary": {
+  "source": "defs/shared_context.TRADING_ENTITIES",
+  "terms": [
+   "\\bCFTC\\b",
+   "\\bCommodity\\s+Futures\\s+Trading\\s+Commission\\b",
+   "\\bISDA\\b",
+   "\\bInternational\\s+Swaps\\s+(?:[Aa]nd|&)\\s+Derivatives\\s+Association\\b",
+   "\\bNFA\\b",
+   "\\bNational\\s+Futures\\s+Association\\b",
+   "\\bFIA\\b",
+   "\\bFutures\\s+Industry\\s+Association\\b",
+   "\\bOptions\\s+Clearing\\s+Corporation\\b",
+   "\\bSIFMA\\b",
+   "\\bSecurities\\s+Industry\\s+and\\s+Financial\\s+Markets\\s+Association\\b",
+   "\\bLCH\\b",
+   "\\bLondon\\s+Clearing\\s+House\\b"
+  ]
+ },
+ "slots": null,
+ "specimens": [],
+ "source": "defs/shared_context.py TRADING_ENTITIES",
+ "price": {},
+ "status": "loose",
+ "caveats": []
+}

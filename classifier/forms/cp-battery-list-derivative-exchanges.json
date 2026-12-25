@@ -1,0 +1,43 @@
+{
+  "id": "cp-battery-list-derivative-exchanges",
+  "class": "cp",
+  "era_branches": [
+    "pre133",
+    "fas133",
+    "fas161",
+    "offsetting",
+    "asu2017"
+  ],
+  "state_claim": "UNSPLIT_MENTION",
+  "pattern": {
+    "form": "context dictionary",
+    "content": "named list DERIVATIVE_EXCHANGES: 6 terms"
+  },
+  "tags": [
+    {
+      "kind": "carriage",
+      "value": "cp"
+    },
+    {
+      "kind": "state",
+      "value": "UNSPLIT_MENTION"
+    }
+  ],
+  "dictionary": {
+    "source": "battery/cp.json named_lists.DERIVATIVE_EXCHANGES / defs.cp_regex.DERIVATIVE_EXCHANGES",
+    "terms": [
+      "(?:BIFFEX|NYMEX|COMEX|NYBOT|LIFFE|TOCOM|Eurex|CBOT|CBOE|KCBT|MGEX|BM&F|CME|ICE|LME|DME|MX)",
+      "(?:London\\s+International\\s+Financial\\s+Futures\\s+and\\s+Options|Chicago\\s+Board\\s+Options|New\\s+York\\s+Mercantile|Chicago\\s+Mercantile|Minneapolis\\s+Grain|Dubai\\s+Mercantile|Tokyo\\s+Commodity|Intercontinental|London\\s+Metal|Montreal|Baltic)\\s+Exchange",
+      "(?:Kansas\\s+City|New\\s+York|Chicago)\\s+Board\\s+of\\s+Trade",
+      "ICE\\s+Futures",
+      "[Dd]erivative\\s+[Mm]arkets?",
+      "Commodity\\s+Exchange(?!\\s+Act)"
+    ]
+  },
+  "slots": null,
+  "specimens": [],
+  "source": "battery/cp.json named_lists.DERIVATIVE_EXCHANGES",
+  "price": {},
+  "status": "loose",
+  "caveats": []
+}

@@ -1,0 +1,48 @@
+{
+ "id": "cr-battery-instrument-loose",
+ "class": "cr",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "instrument pattern (generated regex family, prefix x base x suffix)",
+  "content": "\\b(?:(?:credit|basket|first[- ]to[ -])[- ](?:default|linked|based|protection)[- ](?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|liabilit(?:ies|y)|activit(?:ies|y)|hedg(?:es?|ing)|arrangements?|transactions?|instruments?|derivatives?|commitments?|agreements?|contracts?|positions?|swaptions?|strangles?|straddles?|holdings?|options?|collars?|floors?|assets?|futures|swaps?|locks?|calls?|caps?|puts?)|credit(?:[- ]default)? (?:swaps?(?![- ]rates?)|derivatives?)|credit[- ]linked\\s+(?:debts?|loans?|borrowings?|bonds?|senior\\s+notes?|notes?|debentures?))\\b"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "cr"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  },
+  {
+   "kind": "instrument",
+   "value": "credit default swap"
+  },
+  {
+   "kind": "instrument",
+   "value": "credit-linked notes/debt"
+  },
+  {
+   "kind": "instrument",
+   "value": "basket / first-to-default credit instruments"
+  }
+ ],
+ "dictionary": null,
+ "slots": null,
+ "specimens": [],
+ "source": "battery/cr.json instrument_patterns.loose (defs.cr_regex.build_cr_regex()[2])",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "CR carries no plain held core in the old2 stock and no named lists (battery/cr.json named_lists is empty); CR realization is built on the tagger's vocabulary (defs/cr_regex). Battery records are era-blind in their source.",
+  "acct-cik instruments are generated pattern families, not literal phrase lists: top_level_branches are the builder's alternation parts; expanded_branches unwrap one further level. Each branch is itself a regex fragment (prefix x base x suffix)."
+ ]
+}

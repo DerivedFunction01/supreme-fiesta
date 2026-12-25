@@ -1,0 +1,56 @@
+{
+ "id": "ir-battery-context-strict",
+ "class": "ir",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "context dictionary",
+  "content": "strict context-term list from defs.ir_regex.IR_STRICT_TERMS (19 terms)"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "ir"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  }
+ ],
+ "dictionary": {
+  "source": "defs.ir_regex.IR_STRICT_TERMS",
+  "terms": [
+   "(?<!foreign[- ])(?:forward(?:[- ]starting)?\\s)?interest[- ]rate\\s+(?:variabilit(?:y|ies)|volatilit(?:y|ies)|increas(?:ing|es?)|decreas(?:ing|es?)|fluctuations?|transactions?|managements?|exposures?|movements?|changes?|prices?|falling|risks?|costs?|rising)",
+   "(?:pay|receive)[- ](?:fixed|variable|floating)",
+   "fed(?:eral)?\\s+funds\\s+rates?",
+   "forward[- ]starting",
+   "SOFR",
+   "SONIA",
+   "LIBOR",
+   "EURIBOR",
+   "ESTR",
+   "EONIA",
+   "TONAR",
+   "BBSW",
+   "CIBOR",
+   "STIBOR",
+   "HIBOR",
+   "TIBOR",
+   "PRIBOR",
+   "MOSPRIME",
+   "euro(?:\\s|\\-)?dollars?"
+  ]
+ },
+ "slots": null,
+ "specimens": [],
+ "source": "battery/ir.json context_terms.strict (defs.ir_regex.IR_STRICT_TERMS)",
+ "price": {},
+ "status": "loose",
+ "caveats": []
+}

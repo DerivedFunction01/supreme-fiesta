@@ -1,0 +1,522 @@
+{
+ "census": "Step 3 seed census \u2014 fan-in account (Lane CLS-3)",
+ "plan": ".plans/2026-12-24-per-filing-classifier.md Step 3",
+ "form_set": "every record stands loose (status loose, price {}), in the form of classifier/SCHEMA.md \u00a73; no record claims NON_MENTION",
+ "records_total": 356,
+ "records_by_class": {
+  "ir": 57,
+  "fx": 55,
+  "cp": 61,
+  "cr": 40,
+  "eq": 55,
+  "gen": 88
+ },
+ "records_by_claim": {
+  "ACTIVE_YE": 96,
+  "EXITED_YE": 26,
+  "EXPLICIT_NONE": 29,
+  "UNSPLIT_MENTION": 205
+ },
+ "records_by_source": {
+  "battery (incl. crypto under cp, gen battery, core rule records)": 83,
+  "generator2 families F1-F28 and G1, incl. 6j class-group records and the 6k catalog": 123,
+  "generator2 6m mined constructions": 40,
+  "prose-type-only constructions (no family counterpart)": 57,
+  "defs/ residue": 41,
+  "non-use seeds authored from the register's read evidence": 12
+ },
+ "reconciliation": {
+  "battery": "Checked against battery/_counts.json at the granularity the plan's verify names (lists and pattern objects): every context-term list and named list in the battery stands recorded whole in exactly one form record as its dictionary content (term counts verified against source on samples across lanes: ir ALL_TERM_TERMS 57 of 57, fx all_currencies 39 of 39, ir context strict 19 and soft 73, fx context soft 339); every instrument-pattern tier object stands as one record carrying its pattern_source (byte-verified against source by the ir and cr lanes). The extractor's headline count of backing entries is its own counting rule over nested branch expansions and is not the census's unit; the census's units are the lists, pattern objects, and rule records _counts.json enumerates. The core enumerations stand excluded by count: 45 base/suffix components, 273 BASE x SUFFIX and 91 SPEC_BASE x SUFFIX cross-products (the recorded generation rule's closure, compiled at form-set compile time), and the 327 entries of core's shared_context_lists copies (recorded once at their defs/shared_context home). battery/misc.json and battery/trading.json stand excluded whole, with grounds.",
+  "generator2": "Checked against census/generator2-coverage.md's family account (394 attested class x era family cells on the standing basis): every family attested for a class stands as a record for that class, or as a named exclusion where the family is unattested for that class, is class-restricted away from it, or is not a state-claiming form (F26, F27, the 6n registry, the FP control offices). The three partial families carry their unbuilt pieces on their records or exclusions (F20 host-book integration, on the cr record; F26's unconsumed compound contexts, excluded; F27's era gating, excluded). The 24-cell account-form re-derivation balance rides the F7 records' caveats. Prose types (census/generator2-prose-type-inventory.md) map onto the family records they name, or stand as their own records where they name a construction with no family counterpart (57 records).",
+  "defs_residue": "The modules the battery extraction left out (battery README's named list) stand recorded by named unit: verb_core's families and negation/denial apparatus, verb_regex excluded as builders over recorded content, shared_context's lists as dictionary records, exclusion_regex's sets, prefiltered_lib's two taxonomies, hypo, acct_std, contract, regul, refer; derivative_lib and table_definitions excluded with grounds.",
+  "nonuse_seeds": "The non-use seeds stand per class with their evidence basis on their records: the published fourth-state split's EXPLICIT_NONE cells (band-a E:none-stated and E:stmt families) under docs/STRATEGY-SPEC.md \u00a71, the gen general-statement record, and the bare-term carriage credit record under the \u00a71 carriage table."
+ },
+ "exclusions": [
+  {
+   "item": "battery core bases and suffixes themselves (25 BASE, 7 SPEC_BASE listed in the core-generation-rule record content, 13 SUFFIX)",
+   "source": "battery/core.json bases/spec_bases/suffixes",
+   "count": 45,
+   "ground": "components of the recorded generation rule (core-generation-rule / core-spec-base-compounds), not forms in themselves",
+   "lane": "core"
+  },
+  {
+   "item": "battery core enumerated cross-products BASE x SUFFIX",
+   "source": "battery/core.json expanded_base_x_suffix",
+   "count": 273,
+   "ground": "closure of the recorded generation rule, compiled at form-set compile time",
+   "lane": "core"
+  },
+  {
+   "item": "battery core enumerated cross-products SPEC_BASE x SUFFIX",
+   "source": "battery/core.json expanded_spec_base_x_suffix",
+   "count": 91,
+   "ground": "closure of the recorded spec-base compound rule, compiled at form-set compile time; a formal expansion, not acct-cik text",
+   "lane": "core"
+  },
+  {
+   "item": "battery core shared_context_lists copies (22 lists, 327 entries)",
+   "source": "battery/core.json shared_context_lists",
+   "count": 327,
+   "ground": "same lists recorded once at their home in defs/shared_context (defs-shared-* records); core copies are extraction copies",
+   "lane": "core"
+  },
+  {
+   "item": "battery misc.json entire (context terms, instrument patterns, named lists incl. MISC_CORE_TERMS/PROPERTY/STRONG_MISC)",
+   "source": "battery/misc.json",
+   "count": null,
+   "ground": "no register class for misc; its instrument content is generated from the same derivatives_core substrate recorded under core-generation-rule",
+   "lane": "core"
+  },
+  {
+   "item": "battery trading.json entire (context terms, instrument patterns, TRADING_CORE_TERMS)",
+   "source": "battery/trading.json",
+   "count": null,
+   "ground": "no register class for trading; instrument content generated from the same derivatives_core substrate (core-generation-rule); trading-book forms stand in gen-fj-trading-book",
+   "lane": "core"
+  },
+  {
+   "item": "generator2 F26 composition space",
+   "source": "generator2 family F26 (census/generator2-coverage.md)",
+   "count": null,
+   "ground": "compound contexts carried as data with a combination rule but no sentence builder consumes them \u2014 zero compound keys in 400 generated specimens; the plain inventory stands in the battery/core records",
+   "lane": "core",
+   "scope": "programme"
+  },
+  {
+   "item": "generator2 F27 subject forms",
+   "source": "generator2 family F27",
+   "count": null,
+   "ground": "subject/self-reference forms are slot content of the forms they head, not state-claiming forms; the slot inventory stands as dictionary content in defs-shared-subjects; the era-typed half is unrealized in the source",
+   "lane": "core",
+   "scope": "programme"
+  },
+  {
+   "item": "generator2 6n atom registry",
+   "source": "generator2 6n (census/generator2-coverage.md S6)",
+   "count": null,
+   "ground": "decomposition records of other forms \u2014 frames, altstock, falsepos \u2014 not forms; the falsepos atoms ride the FP-family records (gen-6j-all, gen-fj-*)",
+   "lane": "core",
+   "scope": "programme",
+   "also_excluded_by": [
+    "cp"
+   ]
+  },
+  {
+   "item": "generator2 FP control family set and noise arms",
+   "source": "generator2 FP control families / noise arms",
+   "count": null,
+   "ground": "generator-side control offices, not classifier forms; their classifier-side content stands in the 6j records and the boundary forms",
+   "lane": "core",
+   "scope": "programme",
+   "also_excluded_by": [
+    "cp"
+   ]
+  },
+  {
+   "item": "defs verb_regex built verb sets (build_potential/routine/passive/active/vague-timing/potential-mitigation/immaterial/did-not-hold/absence/termination builders and compiled exports)",
+   "source": "defs/verb_regex.py",
+   "count": null,
+   "ground": "builders over the verb_core families and shared_context lists already recorded (defs-verb-*, defs-shared-*); no term content of its own beyond those records",
+   "lane": "core"
+  },
+  {
+   "item": "defs derivative_lib",
+   "source": "defs/derivative_lib.py",
+   "count": null,
+   "ground": "aggregator that re-exports the class regexes; contains no terms of its own (battery README scope line)",
+   "lane": "core"
+  },
+  {
+   "item": "defs table_definitions table processor (GenericTable, HTMLTableConverter)",
+   "source": "defs/table_definitions.py",
+   "count": null,
+   "ground": "text-table layout/formatting machinery (headers, widths, alignments, SEC tags) with no header/kind vocabulary or derivative term content of its own",
+   "lane": "core"
+  },
+  {
+   "item": "generator2 family F14 termination completion sub-form, class cp",
+   "source": "generator2 family F14 (census/generator2-coverage.md \u00a73)",
+   "count": 1,
+   "ground": "completion is priced eq only; no cp record",
+   "lane": "cp"
+  },
+  {
+   "item": "generator2 family F14 termination causation sub-form, class cp",
+   "source": "generator2 family F14 (census/generator2-coverage.md \u00a73)",
+   "count": 1,
+   "ground": "causation is priced ir only; no cp record",
+   "lane": "cp"
+  },
+  {
+   "item": "generator2 family F16 CCIRS, class cp",
+   "source": "generator2 family F16 (census/generator2-coverage.md \u00a73)",
+   "count": 1,
+   "ground": "attested for ir and fx only; no cp attestation",
+   "lane": "cp"
+  },
+  {
+   "item": "generator2 family F17 issuer instruments, class cp",
+   "source": "generator2 family F17 (census/generator2-coverage.md \u00a73)",
+   "count": 1,
+   "ground": "attested for eq only; no cp attestation",
+   "lane": "cp"
+  },
+  {
+   "item": "generator2 family F18 held warrants, class cp",
+   "source": "generator2 family F18 (census/generator2-coverage.md \u00a73)",
+   "count": 1,
+   "ground": "attested for eq only; no cp attestation",
+   "lane": "cp"
+  },
+  {
+   "item": "generator2 family F20 credit-DQ context, class cp",
+   "source": "generator2 family F20 (census/generator2-coverage.md \u00a73)",
+   "count": 1,
+   "ground": "the F20 record stands under class cr per the census conventions; no cp attestation",
+   "lane": "cp"
+  },
+  {
+   "item": "generator2 family F26 composition space",
+   "source": "generator2 family F26 (census/generator2-coverage.md \u00a73)",
+   "count": 1,
+   "ground": "the compound contexts are carried as data with a combination rule but no sentence builder consumes them: zero compound keys in 400 generated specimens; the plain inventory stands in the battery/core records",
+   "lane": "cp",
+   "scope": "programme"
+  },
+  {
+   "item": "generator2 family F27 subject forms",
+   "source": "generator2 family F27 (census/generator2-coverage.md \u00a73)",
+   "count": 1,
+   "ground": "subject/self-reference forms are slot content of the forms they head, not state-claiming forms; the slot inventory stands as dictionary content in the defs shared_context SUBJECTS record; the era-typed half is unrealized in the source",
+   "lane": "cp",
+   "scope": "programme"
+  },
+  {
+   "item": "battery/gen.json named_lists.FWD_LOOKAHEAD",
+   "source": "battery/gen.json named_lists.FWD_LOOKAHEAD",
+   "count": 1,
+   "ground": "same list, recorded once at cp-battery-list-fwd-lookahead",
+   "lane": "cp"
+  },
+  {
+   "item": "generator2 family F3 dedesignated, class cr",
+   "source": "census/generator2-coverage.md \u00a73 (F3)",
+   "count": 0,
+   "ground": "CR carries no DEDESIGNATED flag in any era; the family is unattested for CR, so no F3 cr record.",
+   "lane": "cr"
+  },
+  {
+   "item": "generator2 family F7 non-use form set NU-2\u2026NU-6, class cr",
+   "source": "census/generator2-coverage.md \u00a73 (F7)",
+   "count": 0,
+   "ground": "Coded cells are IR 3, FX 1, CP 2, EQ 1; no CR coded cell is attested, and account-form cells beyond the coded scopes stand in the 24-cell re-derivation balance.",
+   "lane": "cr"
+  },
+  {
+   "item": "generator2 family F12 NPNS election, class cr",
+   "source": "census/generator2-coverage.md \u00a73 (F12)",
+   "count": 0,
+   "ground": "F12 is CP only; the election refuses every other class.",
+   "lane": "cr"
+  },
+  {
+   "item": "generator2 family F14 termination sub-form completion, class cr",
+   "source": "census/generator2-coverage.md \u00a73 (F14)",
+   "count": 0,
+   "ground": "Completion is priced EQ only; CR carries the closure and s3 sub-forms only.",
+   "lane": "cr"
+  },
+  {
+   "item": "generator2 family F14 termination sub-form causation, class cr",
+   "source": "census/generator2-coverage.md \u00a73 (F14)",
+   "count": 0,
+   "ground": "Causation is priced IR only; CR carries the closure and s3 sub-forms only.",
+   "lane": "cr"
+  },
+  {
+   "item": "generator2 family F16 CCIRS, class cr",
+   "source": "census/generator2-coverage.md \u00a73 (F16)",
+   "count": 0,
+   "ground": "F16 is attested for IR and FX only.",
+   "lane": "cr"
+  },
+  {
+   "item": "generator2 family F17 issuer instruments, class cr",
+   "source": "census/generator2-coverage.md \u00a73 (F17)",
+   "count": 0,
+   "ground": "F17 is EQ only.",
+   "lane": "cr"
+  },
+  {
+   "item": "generator2 family F18 held warrants, class cr",
+   "source": "census/generator2-coverage.md \u00a73 (F18)",
+   "count": 0,
+   "ground": "F18 is EQ only.",
+   "lane": "cr"
+  },
+  {
+   "item": "generator2 family F19 futures stance, class cr",
+   "source": "census/generator2-coverage.md \u00a73 (F19)",
+   "count": 0,
+   "ground": "F19 is attested for CP, IR, and FX only.",
+   "lane": "cr"
+  },
+  {
+   "item": "generator2 family F21 crypto, class cr",
+   "source": "census/generator2-coverage.md \u00a73 (F21)",
+   "count": 0,
+   "ground": "F21 is CP only, flagged cp.crypto.",
+   "lane": "cr"
+  },
+  {
+   "item": "battery/cr.json named_lists",
+   "source": "battery/cr.json named_lists",
+   "count": 0,
+   "ground": "The named_lists object is empty for CR; no named list stands to record.",
+   "lane": "cr"
+  },
+  {
+   "item": "battery/cr.json plain held core (old2 stock)",
+   "source": "census/generator2-prose-type-inventory.md (instrument core, CR)",
+   "count": 0,
+   "ground": "CR carries no plain held core in the old2 stock; its realization is built on the tagger's vocabulary, recorded in the battery instrument records.",
+   "lane": "cr"
+  },
+  {
+   "item": "VALUATION_MODELS named list, battery/gen.json copy",
+   "source": "battery/gen.json named_lists.VALUATION_MODELS",
+   "count": 6,
+   "ground": "same list, recorded once at eq-battery-named-valuation-models",
+   "lane": "eq"
+  },
+  {
+   "item": "F26 composition space (compound contexts)",
+   "source": "generator2 family F26 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "the compound contexts are carried as data with a combination rule but no sentence builder consumes them; zero compound keys in 400 generated specimens; the plain inventory stands in the battery/core records",
+   "lane": "eq",
+   "scope": "programme"
+  },
+  {
+   "item": "F27 subject / self-reference forms",
+   "source": "generator2 family F27 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "subject/self-reference forms are slot content of the forms they head, not state-claiming forms; the slot inventory stands as dictionary content in the defs shared_context SUBJECTS record; the era-typed half is unrealized in the source",
+   "lane": "eq",
+   "scope": "programme"
+  },
+  {
+   "item": "6n atom registry",
+   "source": "generator2 6n (census/generator2-coverage.md \u00a76)",
+   "count": 8471,
+   "ground": "decomposition records of other forms (frames, altstock, falsepos), not forms; the falsepos atoms ride the FP-family records",
+   "lane": "eq",
+   "scope": "programme"
+  },
+  {
+   "item": "FP control family set and noise arms",
+   "source": "generator2 control families (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "generator-side control offices, not classifier forms; their classifier-side content stands in the 6j records and the boundary forms",
+   "lane": "eq",
+   "scope": "programme"
+  },
+  {
+   "item": "F20 credit-DQ context, EQ fas133 cell",
+   "source": "generator2 family F20 (census/generator2-coverage.md \u00a71, \u00a77 item 6)",
+   "count": 1,
+   "ground": "the family's single record stands under class cr per the census conventions; the EQ fas133 cell stands in waiting on the same ground (composer host-book integration unbuilt)",
+   "lane": "eq"
+  },
+  {
+   "item": "F12 NPNS election",
+   "source": "generator2 family F12 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "attested for CP only; no EQ cell",
+   "lane": "eq"
+  },
+  {
+   "item": "F16 CCIRS double-grounding",
+   "source": "generator2 family F16 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "attested for IR and FX only; no EQ cell",
+   "lane": "eq"
+  },
+  {
+   "item": "F19 futures stance",
+   "source": "generator2 family F19 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "attested for CP, IR, and FX only; no EQ cell",
+   "lane": "eq"
+  },
+  {
+   "item": "F21 crypto instruments",
+   "source": "generator2 family F21 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "attested for CP only under the cp.crypto flag; no EQ cell",
+   "lane": "eq"
+  },
+  {
+   "item": "F14 termination causation sub-form",
+   "source": "generator2 family F14 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "causation is priced IR only; the EQ lane records closure, completion, and s3",
+   "lane": "eq"
+  },
+  {
+   "item": "F12 NPNS election, fx cell",
+   "source": "generator2 family F12 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "NPNS election is attested CP only and refuses every other class; no fx record.",
+   "lane": "fx"
+  },
+  {
+   "item": "F14 termination completion sub-form, fx cell",
+   "source": "generator2 family F14 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "Completion sub-form is priced EQ only; no fx record.",
+   "lane": "fx"
+  },
+  {
+   "item": "F14 termination causation sub-form, fx cell",
+   "source": "generator2 family F14 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "Causation sub-form is priced IR only; no fx record.",
+   "lane": "fx"
+  },
+  {
+   "item": "F17 issuer instruments, fx cell",
+   "source": "generator2 family F17 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "Issuer instruments are attested EQ only; no fx record.",
+   "lane": "fx"
+  },
+  {
+   "item": "F18 held warrants, fx cell",
+   "source": "generator2 family F18 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "Held warrants are attested EQ only; no fx record.",
+   "lane": "fx"
+  },
+  {
+   "item": "F20 credit-DQ context, fx cell",
+   "source": "generator2 family F20 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "Conventions assign F20 a single record under class cr; no fx record is named.",
+   "lane": "fx"
+  },
+  {
+   "item": "F21 crypto instruments, fx cell",
+   "source": "generator2 family F21 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "Crypto instruments are attested CP only (cp.crypto); no fx record.",
+   "lane": "fx"
+  },
+  {
+   "item": "F26 composition space, fx slice",
+   "source": "generator2 family F26 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "The compound contexts are carried as data with a combination rule but no sentence builder consumes them - zero compound keys in 400 generated specimens; the plain inventory stands in the battery/core records.",
+   "lane": "fx",
+   "scope": "programme"
+  },
+  {
+   "item": "F27 subject / self-reference forms, fx slice",
+   "source": "generator2 family F27 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "Subject/self-reference forms are slot content of the forms they head, not state-claiming forms; the slot inventory stands as dictionary content in the defs shared_context SUBJECTS record; the era-typed half is unrealized in the source.",
+   "lane": "fx",
+   "scope": "programme"
+  },
+  {
+   "item": "6n atom registry, fx slice",
+   "source": "generator2 6n (census/generator2-coverage.md \u00a76)",
+   "count": 8471,
+   "ground": "Decomposition records of other forms - frames, altstock, falsepos - not forms; the falsepos atoms ride the FP-family records.",
+   "lane": "fx",
+   "scope": "programme"
+  },
+  {
+   "item": "FP control family set and noise arms, fx slice",
+   "source": "generator2 control families (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "Generator-side control offices, not classifier forms; their classifier-side content stands in the 6j records and the boundary forms.",
+   "lane": "fx",
+   "scope": "programme"
+  },
+  {
+   "item": "Mined FX templates T4, T6, T13, T14, T17",
+   "source": "census/mined-templates-fx.md (T4, T6, T13, T14, T17)",
+   "count": 5,
+   "ground": "No fxforms constructor in the 13/13 6m probe set; the constructions stand in the mined-template account only (T14's permission form is separately carried as fx-prose-c4-permission).",
+   "lane": "fx"
+  },
+  {
+   "item": "Mined FX template T20 fixed-to-fixed CCIRS net-investment-hedge",
+   "source": "census/mined-templates-fx.md (T20)",
+   "count": 1,
+   "ground": "No separate fxforms specimen constructor; the construction is configuration (c) of the F16 CCIRS family and stands in fx-gen2-f16-ccirs.",
+   "lane": "fx"
+  },
+  {
+   "item": "generator2 family F14 completion sub-form, class ir",
+   "source": "generator2 family F14 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "completion is priced EQ only under F14's class restrictions; IR carries closure, causation, and s3",
+   "lane": "ir"
+  },
+  {
+   "item": "generator2 family F12 NPNS election, class ir",
+   "source": "generator2 family F12 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "NPNS election is CP only and refuses every other class; no IR record stands",
+   "lane": "ir"
+  },
+  {
+   "item": "generator2 family F17 issuer instruments, class ir",
+   "source": "generator2 family F17 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "issuer instruments are attested for EQ only; no IR record stands",
+   "lane": "ir"
+  },
+  {
+   "item": "generator2 family F18 held warrants, class ir",
+   "source": "generator2 family F18 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "held warrants are attested for EQ only; no IR record stands",
+   "lane": "ir"
+  },
+  {
+   "item": "generator2 family F21 crypto instruments, class ir",
+   "source": "generator2 family F21 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "crypto instruments class CP only under the cp.crypto flag; no IR record stands",
+   "lane": "ir"
+  },
+  {
+   "item": "generator2 family F20 credit-DQ context, class ir",
+   "source": "generator2 family F20 (census/generator2-coverage.md \u00a73)",
+   "count": null,
+   "ground": "the conventions assign F20 a single record under class cr; no separate IR record stands",
+   "lane": "ir"
+  }
+ ],
+ "named_gaps_and_granularity_limits": [
+  "6m commodity: 8 of the 13 probe entries (8 of the 10 families) are not individually named in coverage \u00a76 or prose \u00a7I; the 5 named constructions stand recorded and the unnamed 8 have no name in either account to record against.",
+  "6m credit: the 12 individual constructors are not named in the accounts; the 4 records stand at the account-named variant-group granularity (direction, negation, underlying, standards-form).",
+  "6m eqforms: the six constructors are not individually named; they stand as one set record. eqprograms: 4 of 8 constructors named (ASR plain/collared, CODES bifurcated/unbifurcated) and recorded; the other 4 stand as one record.",
+  "6j non-user FP families are not individually named in the accounts (the registry file data/nonuser.json stands as no file in this tree); they stand as one record per class group (cp 11, eq 12, cr 11, fx 7, ir 4, ALL 21 to gen).",
+  "Per-era splits unpublished in the coverage account for F7 coded cells, F13, F15, F18, F22 in several classes: those records carry all five era branches with the attested cell count and the gap stated in caveats, pending the full matrix re-derivation.",
+  "F20 in EQ fas133 (one found creditdq payload) stands in waiting: the family's single record stands under class cr, and the EQ cell is excluded on the unbuilt host-book ground.",
+  "Mined FX templates T4, T6, T13, T14, T17 have no fxforms constructor in the 13/13 probe set and stand excluded (T14's permission form is carried as the C4 record); T20 stands inside the F16 CCIRS record as its configuration (c)."
+ ],
+ "overlaps_noted": [
+  "all_currencies stands in two records as two distinct source objects: fx-battery-named-all-currencies carries defs/fx_regex's term-string list as extracted in battery/fx.json; defs-shared-currency-apparatus carries defs/shared_context's structured Currency rows. Same currency coverage, different source content and form; both stand, named here so the form-set compile sees the pair.",
+  "The programme-wide exclusions (F26, F27, the 6n atom registry, the FP control family set and noise arms) were entered by several lanes against their own slices; they stand in the exclusions array per lane entry and are one exclusion in substance."
+ ],
+ "parent_dispositions": [
+  "cr-gen2-6m-credit-negation: the lane's EXPLICIT_NONE reading is not carried; cured at fan-in to UNSPLIT_MENTION with the ground on the record (a negated credit construction is span-scoped negation over credit prose, not in itself an affirmative non-use statement; RULES.md rule 8).",
+  "cp.crypto is carried as an extra class_flag field on the 8 crypto records (7 battery crypto records and the F21 record), beyond the SCHEMA \u00a73 field set, per the commission's brief; named here for the gate.",
+  "Every record carries a caveats array beyond the SCHEMA \u00a73 field list, carrying the sources' caveats in substance (the generator2 direction caveat on all 123 generator2 records among them); named here for the gate."
+ ]
+}

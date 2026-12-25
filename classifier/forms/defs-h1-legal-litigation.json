@@ -1,0 +1,68 @@
+{
+ "id": "defs-h1-legal-litigation",
+ "class": "gen",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "H1 exclusion context: legal-litigation — document context with state proving the absence",
+  "content": "LEGAL_LITIGATION_KEYWORDS exclusion context list"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "gen"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  }
+ ],
+ "dictionary": {
+  "source": "defs/exclusion_regex.py LEGAL_LITIGATION_KEYWORDS",
+  "terms": [
+   "\\blawsuit\\b",
+   "\\blitigation\\b",
+   "\\barbitration\\s+(?:proceeding|hearing|case)\\b",
+   "\\blegal\\s+(?:action|proceeding|case|dispute)\\b",
+   "\\bcivil\\s+(?:action|suit|case|proceeding)\\b",
+   "\\bcriminal\\s+(?:action|case|proceeding|charges?)\\b",
+   "\\badministrative\\s+(?:action|proceeding|hearing)\\b",
+   "\\b(?:named\\s+as\\s+)?(?:a\\s+)?(?:plaintiff|defendant|respondent|claimant)\\b",
+   "\\b(?:co-)?defendants?\\s+(?:in|include|are)\\b",
+   "\\bconvicted\\s+of\\b",
+   "\\bpled\\s+guilty\\b",
+   "\\bplea\\s+(?:agreement|bargain|deal)\\b",
+   "\\bviolated\\s+(?:securities|federal|state)\\b",
+   "\\balleges?\\s+(?:that|violations?)\\b",
+   "\\bcharges?\\s+(?:filed|brought|pending)\\b",
+   "\\bcourt\\s+(?:case|proceeding|order|judgment|ruling)\\b",
+   "\\bjudgme?nt\\s+(?:against|in\\s+favor|rendered)\\b",
+   "\\b(?:former\\s+)?(?:officer|director)s?\\s+(?:was|were|are)\\s+(?:charged|indicted|convicted|sued)\\b",
+   "\\bagainst\\s+(?:former\\s+)?(?:officer|director)s?\\b",
+   "\\b(?:officer|director)s?\\s+(?:and|or)\\s+(?:officer|director)s?\\s+(?:were\\s+)?(?:named|charged|sued)\\b",
+   "\\bsecurities\\s+(?:fraud|litigation|class\\s+action)\\b",
+   "\\bclass\\s+action\\s+lawsuit\\b",
+   "\\bshareholder\\s+(?:lawsuit|litigation|suit|derivative)\\b",
+   "derivative\\s+(?:action|lawsuit|suit|litigation|settlement|claim|proceeding)",
+   "courts?",
+   "petitions?",
+   "defenses?",
+   "corrections?",
+   "corrective\\s+actions?"
+  ]
+ },
+ "slots": null,
+ "specimens": [],
+ "source": "defs/exclusion_regex.py LEGAL_LITIGATION_KEYWORDS",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "H1 exclusion context (prose-type H1): document context, not derivative content."
+ ]
+}

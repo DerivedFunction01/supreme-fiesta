@@ -1,0 +1,36 @@
+{
+ "id": "core-risk-phrase-generator",
+ "class": "gen",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "risk-phrase generator: mitigation verb + glue-unit chain (0-6 GENERIC_RISK_GLUE units) + final risk term, two alternated forms",
+  "content": "Two alternated forms. Form 1: MITIGATION_VERBS + gap + final filler + RISK alternation, where gap is 0..6 repetitions of (0..3 filler words + one GENERIC_RISK_GLUE unit) when no required glue is given, or pre-chain(0..3 glue units) + required-glue unit + post-chain(0..3) when the class passes required glue. Form 2: MITIGATION_VERBS + tiny gap (0..3 words) + RISK alternation + optional (tiny gap + required glue). Builder: defs.shared_context.build_risk_managment_phrase(required_glue, strict_verbs=False) Inputs: {\"MITIGATION_VERBS\": [\"mitigat(?:e|es|ed|ing)\", \"hedg(?:e|es|ed|ing)\", \"manag(?:e|es|ed|ing)\", \"offset(?:s|ting)?\", \"reduc(?:e|es|ed|ing)\", \"limit(?:s|ed|ing)?\", \"control(?:s|led|ling)?\", \"minimiz(?:e|es|ed|ing)\", \"neutraliz(?:e|es|ed|ing)\", \"protect(?:s|ed|ing)?\", \"stabiliz(?:e|es|ed|ing)\", \"counter(?:act)?(?:s|ed|ing)?\", \"guard(?:s|ed|ing)?\\\\s+(?:against)?\", \"shield(?:s|ed|ing)?\", \"safeguard(?:s|ed|ing)?\", \"defend(?:s|ed|ing)?\", \"prevent(?:s|ed|ing)?\", \"avoid(?:s|ed|ing)?\", \"alleviat(?:e|es|ed|ing)\", \"lessen(?:s|ed|ing)?\", \"curtail(?:s|ed|ing)?\", \"contain(?:s|ed|ing)?\", \"address(?:es|ed|ing)?\", \"respond(?:s|ed|ing)?\\\\s+to\", \"to\\\\s+(?:deal|cope)\\\\s+with\", \"(?:lock|capp?)(?:s|ed|ing)?\\\\s+(?:in|the)\"], \"MITIGATION_STRICT_VERBS\": [\"mitigat(?:e|es|ed|ing)\", \"hedg(?:e|es|ed|ing)\", \"manag(?:e|es|ed|ing)\"], \"RISK_TERMS\": [\"risks?\", \"fluctuations?\", \"volatilit(?:y|ies)\", \"exposures?\", \"movements?\", \"variabilit(?:y|ies)\", \"changes?\", \"managements?\", \"transactions?\", \"costs?\", \"prices?\", \"rising\", \"falling\", \"increas(?:ing|es?)\", \"decreas(?:ing|es?)\"], \"GENERIC_RISK_GLUE\": [\"(?:ris|aris|declin|increas|decreas)(?:es?|ed|ing)?\", \"result(?:ed|ing)?\", \"falling\", \"drops?\\\\s+in\", \"movements?\", \"chang(?:e|es|ing)?\", \"fluctuat(?:ions?|ing)?\", \"(?:in|de)creas(?:e|es|ed|ing)?\", \"econom(?:ic|y)\", \"inflation(?:ary)?\", \"volatil(?:ity|e|ities)?\", \"(?:up|down)ward(?:s)?\", \"markets?\", \"values?\", \"(?<!raw\\\\s)material(?:s)?\", \"risks?\", \"expos(?:ures?|ed?|es)\", \"hypothetical\", \"sensitiv(?:it(?:y|ies)|e)\", \"vulnerab(?:ilit(?:y|ies)|le)\", \"susceptib(?:ilit(?:y|ies)|le)\", \"adverse\", \"(?:negative|detrimental)\", \"(?:un)?(?:favorable|anticipated|expected|foreseen)\", \"(?:significant|substantial|severe|considerable)\", \"(?:elevated|heightened)\", \"(?:in|un)stab(?:ilit(?:y|ies)|le)\", \"disrupt(?:ions?|ive|ing)?\", \"turmoil\", \"stress(?:es|ful)?\", \"shocks?\", \"(?:events?|factors?|developments?|trends?|scenarios?|circumstances?|situations?|conditions?)\", \"(?:consequences?|outcomes?|effects?|impacts?)\", \"(?:associat|relat)(?:ed|ing|es?|ion(?:s|ships?)?)?\", \"inherent\", \"pressure\", \"potential\", \"future\", \"against\", \"from\", \"impact(?:s)?\", \"effect(?:s)?\", \"conditions?\", \"uncertaint(?:y|ies)\", \"management\", \"fluctuations?\", \"volatilit(?:y|ies)\", \"exposures?\", \"variabilit(?:y|ies)\", \"changes?\", \"managements?\", \"transactions?\", \"costs?\", \"prices?\", \"rising\", \"increas(?:ing|es?)\", \"decreas(?:ing|es?)\"]} Enumeration: {\"enumerated\": false, \"reason\": \"Cross-product explodes: verbs x glue-unit chains (repetition allowed) x final risk term.\", \"upper_bound_form1\": 18504244067790, \"note\": \"Per class, acct-cik materialises exactly ONE generated pattern string (the class's risk_terms list has length 1); that string is recorded verbatim in the class file.\"}"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "gen"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  }
+ ],
+ "dictionary": null,
+ "slots": null,
+ "specimens": [],
+ "source": "battery/core.json risk_phrase_generator (defs/shared_context.py build_risk_managment_phrase)",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "Not enumerated: form-1 upper bound approx 1.85e13 phrases per battery README; structure and input lists recorded verbatim instead.",
+  "Per-class materializations (one generated pattern string per class) stand in the class lanes' risk context records."
+ ]
+}

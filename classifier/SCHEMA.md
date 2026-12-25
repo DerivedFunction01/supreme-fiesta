@@ -110,6 +110,14 @@ the form-set version every decision cites. A form record carries:
   form's price record stands empty.
 - `status` — `loose` on entry, `adopted` only on its adoption
   price under the gate in `classifier/RULES.md`.
+- `caveats` — optional: the source's caveats carried in
+  substance (an inventory caveat, a partial family's unbuilt
+  pieces, a direction note), so a record never reads cleaner
+  than its source stands.
+- `class_flag` — optional: a source-taxonomy flag on the
+  record (for example `cp.crypto`), naming the source's own
+  subdivision; it is never a register class and carries no
+  carriage.
 
 ## 4. The number slot's normalization grammar
 

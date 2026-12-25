@@ -1,0 +1,57 @@
+{
+  "id": "cp-crypto-instrument-loose",
+  "class": "cp",
+  "era_branches": [
+    "pre133",
+    "fas133",
+    "fas161",
+    "offsetting",
+    "asu2017"
+  ],
+  "state_claim": "UNSPLIT_MENTION",
+  "pattern": {
+    "form": "instrument pattern (generated pattern family)",
+    "content": "\\b(?:(?:(?:virtual|digital|crypto)[- ]currenc(?:y|ies)|crypto(?:currenc(?:y|ies))?|digital\\s+assets?|ether(?:eum)?|stablecoins?|bitcoins?|BTC|ETH)[- ](?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|liabilit(?:ies|y)|activit(?:ies|y)|hedg(?:es?|ing)|arrangements?|transactions?|instruments?|derivatives?|commitments?|agreements?|contracts?|positions?|swaptions?|strangles?|straddles?|holdings?|forwards?|options?|collars?|floors?|assets?|futures|swaps?|locks?|calls?|caps?|puts?)|digital\\s+asset\\s+securities?)\\b"
+  },
+  "tags": [
+    {
+      "kind": "carriage",
+      "value": "cp"
+    },
+    {
+      "kind": "state",
+      "value": "UNSPLIT_MENTION"
+    },
+    {
+      "kind": "instrument",
+      "value": "crypto derivatives"
+    },
+    {
+      "kind": "instrument",
+      "value": "bitcoin futures"
+    },
+    {
+      "kind": "instrument",
+      "value": "crypto futures"
+    },
+    {
+      "kind": "instrument",
+      "value": "crypto swaps"
+    },
+    {
+      "kind": "instrument",
+      "value": "crypto options"
+    }
+  ],
+  "dictionary": null,
+  "slots": null,
+  "specimens": [],
+  "source": "battery/crypto.json instrument_patterns.loose (defs.crypto_regex)",
+  "price": {},
+  "status": "loose",
+  "caveats": [
+    "acct-cik instruments are generated pattern families, not literal phrase lists: top_level_branches are the builder's alternation parts; expanded_branches unwrap one further level. Each branch is itself a regex fragment (prefix x base x suffix).",
+    "top_level_branch_count=2; expanded_branch_count=2; source defs.crypto_regex.build_crypto_regex()[2]"
+  ],
+  "class_flag": "cp.crypto"
+}

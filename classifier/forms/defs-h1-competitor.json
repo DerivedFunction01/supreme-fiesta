@@ -1,0 +1,44 @@
+{
+ "id": "defs-h1-competitor",
+ "class": "gen",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "H1 exclusion context: competitor — document context with state proving the absence",
+  "content": "COMPETITOR_KEYWORDS exclusion context list"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "gen"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  }
+ ],
+ "dictionary": {
+  "source": "defs/exclusion_regex.py COMPETITOR_KEYWORDS",
+  "terms": [
+   "competitors?",
+   "competition",
+   "other\\s+(?:entities|companies|market\\s+participants)",
+   "industry\\s+(?:practice|peers?)",
+   "peer\\s+group"
+  ]
+ },
+ "slots": null,
+ "specimens": [],
+ "source": "defs/exclusion_regex.py COMPETITOR_KEYWORDS",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "H1 exclusion context (prose-type H1): document context, not derivative content."
+ ]
+}

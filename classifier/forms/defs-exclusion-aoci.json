@@ -1,0 +1,42 @@
+{
+ "id": "defs-exclusion-aoci",
+ "class": "gen",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "context dictionary",
+  "content": "dictionary list defs/exclusion_regex.AOCI_STRICT_TERMS"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "gen"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  }
+ ],
+ "dictionary": {
+  "source": "defs/exclusion_regex.AOCI_STRICT_TERMS",
+  "terms": [
+   "accumulated\\s+other\\s+comprehensive",
+   "AOCI\\b",
+   "reclassifi.{0,20}(?:AOCI|O\\.?C\\.?I|comprehensive)"
+  ]
+ },
+ "slots": null,
+ "specimens": [],
+ "source": "defs/exclusion_regex.py AOCI_STRICT_TERMS / AOCI_NOISE_REGEX (build_regex(AOCI_STRICT_TERMS))",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "Carrier of the F13 AOCI residue family's tagger-side terms in the fas133 inventory account."
+ ]
+}

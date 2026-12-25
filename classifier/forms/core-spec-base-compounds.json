@@ -1,0 +1,36 @@
+{
+ "id": "core-spec-base-compounds",
+ "class": "gen",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "spec-base compound rule: SPEC_BASE members are build_compound(...) compound alternations (modifier/compound prefix + base head), themselves admitted to the BASE x SUFFIX generation rule",
+  "content": "SPECIAL_SWAP=(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps? [CORE_UNAMBIGUOUS_BASES,UNAMBIGUOUS_BASES]; TRADING_OPTION=(?:(?:bermudan?|european|american|lookback|compound|rainbow|barrier|digital|chooser|cliquet|basket|exotic|binary|capped|asian)(?:[- ]style)?|knock[- ](?:in|out)|forward[- ]start|range[- ]accrual|average[- ]rate|calendar|shout)[- ]options? [TRADING_BASES,UNAMBIGUOUS_BASES]; CORE_OPTION=(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options? [CORE_UNAMBIGUOUS_BASES,UNAMBIGUOUS_BASES]; SPECIAL_FUTURES=(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures [CORE_UNAMBIGUOUS_BASES,UNAMBIGUOUS_BASES]; SPECIAL_SPREAD=(?:horizontal|butterfly|calendar|vertical|diagonal|calls?|condor|puts?|ratio|bull|bear|box)[- ]spreads? [TRADING_BASES,UNAMBIGUOUS_BASES]; SPECIAL_OTHER=(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?) [CORE_UNAMBIGUOUS_BASES,UNAMBIGUOUS_BASES]; TRADING_COLLAR=(?:(?:zero|no|low)[- ]cost|put[- ]call|participating|forwards?|costless|options?|covered|reverse|calls?|puts?)[- ]collars? [TRADING_BASES,UNAMBIGUOUS_BASES]"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "gen"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  }
+ ],
+ "dictionary": null,
+ "slots": null,
+ "specimens": [],
+ "source": "battery/core.json spec_bases (defs/derivatives_core.py SPEC_BASE / build_compound)",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "SPEC_BASE members are compound alternations, not phrases (battery README).",
+  "The 91 SPEC_BASE x SUFFIX expanded combos are a formal expansion, not acct-cik text; excluded as the recorded rule's closure (see exclusions)."
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "id": "fx-battery-instrument-loose",
+ "class": "fx",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "instrument pattern, loose tier (generated pattern family: prefix x base x suffix; 3 top-level branches, 3 expanded)",
+  "content": "\\b(?:(?:(?:New Zealand Dollar|South African Rand|South Korean Won|Hong Kong Dollar|Singaporean Dollar|Australian Dollar|Malaysian Ringgit|Indonesian Rupiah|Hungarian Forint|Canadian Dollar|Norwegian Krone|Philippine Peso|Vietnamese Dong|Pakistani Rupee|Brazilian Real|Argentine Peso|Colombian Peso|Emirati Dirham|Israeli Shekel|European Euro|British Pound|Swedish Krona|Russian Ruble|Bulgarian Lev|Kuwaiti Dinar|Japanese Yen|Chinese Yuan|Danish Krone|Polish Zloty|Czech Koruna|Turkish Lira|Romanian Leu|Indian Rupee|Mexican Peso|Chilean Peso|U.S. Dollar|Swiss Franc|Saudi Riyal|Thai Baht|(?:BRL|PHP|ARS|SAR|MYR|CNY|JPY|THB|AED|HUF|DKK|PLN|ZAR|AUD|COP|KWD|CAD|CZK|RUB|MXN|SEK|EUR|NZD|RON|INR|SGD|VND|CHF|ILS|HKD|BGN|CLP|KRW|PKR|NOK|USD|GBP|TRY|IDR)\\/(?:BRL|PHP|ARS|SAR|MYR|CNY|JPY|THB|AED|HUF|DKK|PLN|ZAR|AUD|COP|KWD|CAD|CZK|RUB|MXN|SEK|EUR|NZD|RON|INR|SGD|VND|CHF|ILS|HKD|BGN|CLP|KRW|PKR|NOK|USD|GBP|TRY|IDR)|United\\s+States\\s+Dollar|U\\.?S\\.?\\s+Dollar|USD-denominated|EUR-denominated|GBP-denominated|JPY-denominated|CAD-denominated|AUD-denominated|CHF-denominated|CNY-denominated|NOK-denominated|SEK-denominated|DKK-denominated|PLN-denominated|HUF-denominated|CZK-denominated|TRY-denominated|RUB-denominated|BGN-denominated|RON-denominated|INR-denominated|KRW-denominated|SGD-denominated|HKD-denominated|THB-denominated|MYR-denominated|PHP-denominated|VND-denominated|IDR-denominated|PKR-denominated|MXN-denominated|BRL-denominated|ARS-denominated|CLP-denominated|COP-denominated|NZD-denominated|AED-denominated|SAR-denominated|ZAR-denominated|ILS-denominated|KWD-denominated|Ringgit|Forint|Koruna|Rupiah|Dirham|Shekel|Franc|Krone|Krona|Zloty|Ruble|Rupee|Riyal|Dinar|Euro|Yuan|Lira|Baht|Peso|Dong|Rand|USD|EUR|GBP|JPY|CAD|AUD|CHF|CNY|NOK|SEK|DKK|PLN|HUF|CZK|TRY|RUB|BGN|RON|INR|KRW|SGD|HKD|THB|MYR|PHP|VND|IDR|PKR|MXN|BRL|ARS|CLP|COP|NZD|AED|SAR|ZAR|ILS|KWD|Lev|Leu)|(?:(?:currency|forward|foreign))[- ](?:(?:currency|forward|foreign))[- ](?:(?:(?:(?<!interest[- ])exchange|(?<!virtual[- ])(?<!digital[- ])(?<!crypto[- ])(?<!single[- ])currency)[- ]rate|(?:cross|multi)[- ]currency(?:\\s+interest[- ]rate)?))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)|(?:(?:(?:(?<!interest[- ])exchange|(?<!virtual[- ])(?<!digital[- ])(?<!crypto[- ])(?<!single[- ])currency)[- ]rate|(?:cross|multi)[- ]currency(?:\\s+interest[- ]rate)?))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)|(?:(?:(?:(?<!interest[- ])exchange|(?<!virtual[- ])(?<!digital[- ])(?<!crypto[- ])(?<!single[- ])currency)[- ]rate|(?:cross|multi)[- ]currency(?:\\s+interest[- ]rate)?))|(?:(?<!interest[- ])exchange(?:[- ]rate)?)[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)|(?:(?:currency|forward|foreign))[- ](?:(?:currency|forward|foreign))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)|(?<!virtual[- ])(?<!digital[- ])(?<!crypto[- ])(?<!single[- ])currency|(?:(?:currency|forward|foreign))[- ](?:(?<!interest[- ])exchange(?:[- ]rate)?)|forward[- ]rates?(?![- ]agreements?)|forex|FX)[- ](?:(?:back[- ]to[- ]back|(?:conditional[- ])?variance|total[- ]return|correlation)[- ]swaps?|(?:(?:over[- ]the[- ]counter|otc)|quanto(?:[- ]style)?|volatility|basis|index)[- ](?:derivatives?|forwards?|collars?|options?|futures|swaps?)|(?:continuous|perpetual|forwards?|synthetic|calendar|rolling|swaps?)[- ]futures|(?:derivatives?|forwards?|calls?|swaps?|puts?)[- ]options?|liabilit(?:ies|y)|activit(?:ies|y)|hedg(?:es?|ing)|arrangements?|transactions?|instruments?|derivatives?|commitments?|agreements?|contracts?|positions?|swaptions?|strangles?|straddles?|holdings?|forwards?|options?|collars?|floors?|assets?|futures|swaps?|locks?|calls?|caps?|puts?)|(?<!to\\s)hedges?\\s+of\\s+(?:the\\s+)?net\\s+investments?(?!\\s+(?:in|for|to))|net\\s+investment\\s+hedges?)\\b"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "fx"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  },
+  {
+   "kind": "instrument",
+   "value": "foreign currency forward"
+  },
+  {
+   "kind": "instrument",
+   "value": "foreign currency option"
+  },
+  {
+   "kind": "instrument",
+   "value": "foreign currency swap"
+  },
+  {
+   "kind": "instrument",
+   "value": "cross-currency swap"
+  }
+ ],
+ "dictionary": null,
+ "slots": null,
+ "specimens": [],
+ "source": "battery/fx.json instrument_patterns.loose (defs.fx_regex.build_fx_regex()[2])",
+ "price": {},
+ "status": "loose",
+ "caveats": [
+  "acct-cik instruments are generated pattern families, not literal phrase lists: top_level_branches are the builder's alternation parts; expanded_branches unwrap one further level. Each branch is itself a regex fragment (prefix x base x suffix).",
+  "Battery records are era-blind in their source; era_branches = all five. Bare instrument-mention form; composition decides use."
+ ]
+}

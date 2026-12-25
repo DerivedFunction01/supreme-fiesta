@@ -1,0 +1,37 @@
+{
+ "id": "defs-verb-denial-gap-chain",
+ "class": "gen",
+ "era_branches": [
+  "pre133",
+  "fas133",
+  "fas161",
+  "offsetting",
+  "asu2017"
+ ],
+ "state_claim": "UNSPLIT_MENTION",
+ "pattern": {
+  "form": "denial construction: negation scoped over a modifier chain to its target noun; _DENIAL_MODIFIERS chain (class modifiers, instrument modifiers, 'outstanding' among them) closed by GAP_CHAIN of up to five filler-and-modifier units",
+  "content": "GAP_CHAIN = (filler(0-3 words) + semantic modifier){0,5}; _DENIAL_MODIFIERS as in source (NUMBER_PATTERN among them); _DENIAL_SEMANTIC_MOD = _DENIAL_MODIFIERS | LOOSE_GEN_REGEX"
+ },
+ "tags": [
+  {
+   "kind": "carriage",
+   "value": "gen"
+  },
+  {
+   "kind": "state",
+   "value": "UNSPLIT_MENTION"
+  },
+  {
+   "kind": "negation",
+   "value": "sentence scope"
+  }
+ ],
+ "dictionary": null,
+ "slots": null,
+ "specimens": [],
+ "source": "defs/verb_core.py GAP_CHAIN / _DENIAL_MODIFIERS / _DENIAL_GAP_UNIT",
+ "price": {},
+ "status": "loose",
+ "caveats": []
+}
