@@ -4,12 +4,18 @@ This file is the repo's one instruction source. Any other
 harness's file (a bridge file, an editor-rules entry) is a thin
 pointer to this file, never a copy of its content.
 
-Read in order: `SPEC.md` at the root (the adopted strategy),
-`docs/INDEX.md` (the standing documents, each with its present
-role), `docs/SPEC.md` (the disposition and pricing rules), then
+Read in order: `docs/STRATEGY-SPEC.md` (the adopted strategy —
+the lifecycle states and their semantics), `docs/INDEX.md`
+(the standing documents, each with its present role),
+`docs/SPEC.md` (the disposition and pricing rules), then
 `docs/CHECKLIST.md` (the measured entries and the binding query
-procedure). The register's own documents state the register's
-form; the goal and plan records live outside the tree.
+procedure). The classifier apparatus — `classifier/SCHEMA.md`
+and `classifier/RULES.md` — is the home an executor runs from.
+The register's own documents state the register's form; the
+goal and plan records live outside the tree. The archived
+system stands in `archive/` as record, under
+`archive/MANIFEST.md`: retrievable under its restoration rule,
+never live routing.
 
 ## Branch and landing discipline
 
@@ -19,24 +25,32 @@ form; the goal and plan records live outside the tree.
 - Scratch and transport branches fork from `finalized` and are
   deleted when their work lands. A branch is never the record
   of finished work; the landed tree is.
-- Data changes ride `tools/data_rewrite.py` from a full clone,
-  so a data act does not cost history. Authored data stays in
-  the repo as tracked content.
+- Data changes ride the data-rewrite machinery from a full
+  clone, so a data act does not cost history. The machinery
+  stands in `archive/tools/data_rewrite.py` as record; it
+  returns by restoration under the manifest's rule when a
+  register write is commissioned. Authored data stays in the
+  repo as tracked content.
 - Runtime state lives under `var/` and is never tracked.
 
 ## The gate
 
-- `check.py` is the root gate: change-aware by default,
-  `--scan` for the policy scanners only, `--all` for the full
-  tree. A red is cured by whoever owns its origin, never
-  skipped for being unrelated.
-- The policy scanners live under `tools/scanners/` and run as
-  one registry (`run_all`). A new scanner joins the registry
-  with fictional-fixture tests in the same landing.
+- `classifier/check.py` is the validation home, governed by
+  `classifier/RULES.md` and `classifier/SCHEMA.md`: a registry
+  of named checks, each owned by a step; built checks run, and
+  an unbuilt check reports by name, never as a pass. A red is
+  cured by whoever owns its origin, never skipped for being
+  unrelated.
+- The policy scanners stand in `archive/tools/scanners/` as
+  record, with their registry (`run_all`); they are not live
+  routing. On restoration under the manifest's rule, a new
+  scanner joins the registry with fictional-fixture tests in
+  the same landing.
 - File length: the structure scanner's cap and creep band bind
-  every code file (`tools/scanners/structure/length.py` owns the
-  values); a file approaching the cap is decomposed along its
-  real seams, never routed around.
+  every code file; the values stand in
+  `archive/tools/scanners/structure/length.py` as record. A
+  file approaching the cap is decomposed along its real seams,
+  never routed around.
 - One home per recognizer or helper: extend the home module,
   never define a second copy. No reexports, no shims; import
   from the leaf module.

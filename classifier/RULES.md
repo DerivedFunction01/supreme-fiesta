@@ -128,9 +128,13 @@ of record, named in `classifier/SCHEMA.md` §10.
 19. The adoption gate. A change — a form, a scope, a threshold —
     folds into the standing form set only on its adoption price,
     in the M-b gate's form: per-form DEV and OOS precision at
-    the bar's precision leg, with the standing TP floor. A
-    change costing any DEV true positive is recorded reverted
-    or priced-not-adopted, never silently kept. A patch clearing
+    the bar's precision leg, with the standing TP floor. Its
+    DEV true positive loss stands exhaustively minimal or
+    zero: every remaining lost DEV true positive is enumerated
+    and shown irreducible at the bar, its recovery priced as
+    costing more than the bar allows. A loss neither enumerated
+    nor priced does not fold — it is recorded reverted or
+    priced-not-adopted, never silently kept. A patch clearing
     a single false positive does not ship.
 20. Controls run inside every round, blind, under
     `classifier/SCHEMA.md` §9. A round below the control
