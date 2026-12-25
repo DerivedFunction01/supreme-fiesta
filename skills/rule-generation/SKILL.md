@@ -43,21 +43,6 @@
 1. Partition FP/FN clusters by `(class, era_branch)` from the
    latest collected probe outputs and check ingestion before
    attributing a vocabulary gap.
-2. Draft minimal, universal candidate phrases or scoped
-   negations as form records in the lane's own worktree, each
-   carrying its anchor and provenance.
-3. Freeze ready candidates into a batch manifest and price the
-   batch against the standing baseline through the batch
-   pricing mode (`classifier/jobs/`, kind `batch-price`),
-   submitted asynchronously through `async-probe-loop`.
-4. Read per-leaf marginal TP/FP/FN prices from the batch's
-   accounting; promote only non-conflicting winners that
-   satisfy the adoption gate (`classifier/RULES.md` rules
-   19–20), priced in combination at adoption.
-5. Land the generation as a gated packet: the round's entry is
-   appended to `classifier/rounds/ledger.jsonl` through the
-   ledger's appender by the landing seat, carrying the
-   deduplicated provenance and reconciled error censuses.
 
 ## Verification
 
