@@ -1,0 +1,102 @@
+"""Fictional-fixture tests for classifier/rounds_ledger.py: the
+§11 entry form (validate, append, refuse by name) and price_round
+against hand-computed values under the standing split."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from classifier.rounds_ledger import (
+    append_entry,
+    dev_oos_split,
+    price_round,
+    validate_entry,
+    validate_ledger_file,
+)
+
+GOLD = {
+    ("1000001_1998", "ir"): "ACTIVE_YE",
+    ("1000001_1998", "fx"): "INACTIVE",
+    ("1000002_2005", "ir"): "EXITED_YE",
+    ("1000002_2005", "fx"): "ACTIVE_YE",
+    ("1000003_2015", "cp"): "NON_MENTION",
+    ("1000004_2021", "eq"): "ACTIVE_YE",
+    ("1000005_1998", "ir"): "INACTIVE",
+}
+
+DECISIONS = [
+    {"key": "1000001_1998", "class": "ir", "state": "ACTIVE_YE"},
+    {"key": "1000001_1998", "class": "fx", "state": "ACTIVE_YE"},
+    {"key": "1000002_2005", "class": "fx", "state": "NON_MENTION"},
+    {"key": "1000003_2015", "class": "cp", "state": "ACTIVE_YE"},
+    {"key": "1000004_2021", "class": "eq", "state": "EXITED_YE"},
+    {"key": "1000005_1998", "class": "ir", "state": "NON_MENTION"},
+    {"key": "1000003_2015", "class": "cr", "state": "ACTIVE_YE"},
+    {"key": "1000001_1998", "class": "gen", "state": "EXPLICIT_NONE"},
+]
+
+
+def _entry(priced):
+    return {
+        "round_id": "fixture-round",
+        "frame": {
+            "run_id": "fixture-round",
+            "source": "the fictional fixture roster standing in this test",
+            "selection": "every fixture filing",
+            "counts": {"filings": {"value": 5, "read": "the fixture roster"}},
+            "form_set": "fixture-form-set",
+        },
+        "prices": priced["prices"],
+        "controls": priced["controls"],
+        "errors": {
+            "fp_buckets": {"carriage_error": 1},
+            "fn_buckets": {"ir": {"pre133": {"vocabulary_gap": 2}}},
+        },
+        "fold_ins": [],
+        "dispositions": [],
+    }
+
+
+def test_standing_split():
+    assert dev_oos_split("1000001_1998") == "oos"
+    assert dev_oos_split("1000002_2005") == "dev"
+
+
+def test_price_round_hand_computed():
+    priced = price_round(DECISIONS, GOLD)
+    assert priced["prices"]["ir"]["pre133"]["oos"] == {
+        "precision": 1.0, "recall": 1.0, "tp": 1, "fp": 0, "fn": 0,
+    }
+    # gold EXITED_YE with no decision at all is a false negative
+    assert priced["prices"]["ir"]["fas133"]["dev"]["fn"] == 1
+    # a claim absent from gold is a false positive
+    assert priced["prices"]["cr"]["offsetting"]["dev"]["fp"] == 1
+    assert priced["counts"] == {"decided_cells": 7, "gen_records": 1}
+
+
+def test_entry_validates_appends_and_refuses(tmp_path=None):
+    import tempfile
+
+    priced = price_round(DECISIONS, GOLD)
+    entry = _entry(priced)
+    assert validate_entry(entry) == []
+    malformed = {k: v for k, v in entry.items() if k != "prices"}
+    assert "missing required key: prices" in validate_entry(malformed)
+    with tempfile.TemporaryDirectory() as tmp:
+        ledger = Path(tmp) / "ledger.jsonl"
+        append_entry(entry, ledger)
+        assert validate_ledger_file(ledger) == []
+        try:
+            append_entry(malformed, ledger)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("a malformed entry appended without refusal")
+
+
+if __name__ == "__main__":
+    test_standing_split()
+    test_price_round_hand_computed()
+    test_entry_validates_appends_and_refuses()
+    print("test_rounds_ledger: all passed")

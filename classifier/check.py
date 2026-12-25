@@ -659,6 +659,133 @@ def check_core_fixture_decisions() -> list[str]:
     return problems
 
 
+def check_rounds_ledger_schema() -> list[str]:
+    """Step 6: the rounds ledger stands in SCHEMA §11's form — the
+    standing ledger file validates; a fictional-fixture entry
+    validates and appends to a fixture ledger; a malformed entry
+    is refused by name, on validation and on append; and a fixture
+    round prices to its hand-computed values under the standing
+    split and campaign counting."""
+    import tempfile
+
+    root = str(HOME.parent)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    from classifier.rounds_ledger import (
+        DEFAULT_LEDGER_PATH,
+        append_entry,
+        dev_oos_split,
+        price_round,
+        validate_entry,
+        validate_ledger_file,
+    )
+
+    problems = validate_ledger_file(DEFAULT_LEDGER_PATH)
+
+    if dev_oos_split("1000001_1998") != "oos":
+        problems.append("the standing split misplaces 1000001_1998")
+    if dev_oos_split("1000002_2005") != "dev":
+        problems.append("the standing split misplaces 1000002_2005")
+
+    gold = {
+        ("1000001_1998", "ir"): "ACTIVE_YE",
+        ("1000001_1998", "fx"): "INACTIVE",
+        ("1000002_2005", "ir"): "EXITED_YE",
+        ("1000002_2005", "fx"): "ACTIVE_YE",
+        ("1000003_2015", "cp"): "NON_MENTION",
+        ("1000004_2021", "eq"): "ACTIVE_YE",
+        ("1000005_1998", "ir"): "INACTIVE",
+    }
+    decisions = [
+        {"key": "1000001_1998", "class": "ir", "state": "ACTIVE_YE"},
+        {"key": "1000001_1998", "class": "fx", "state": "ACTIVE_YE"},
+        {"key": "1000002_2005", "class": "fx", "state": "NON_MENTION"},
+        {"key": "1000003_2015", "class": "cp", "state": "ACTIVE_YE"},
+        {"key": "1000004_2021", "class": "eq", "state": "EXITED_YE"},
+        {"key": "1000005_1998", "class": "ir", "state": "NON_MENTION"},
+        {"key": "1000003_2015", "class": "cr", "state": "ACTIVE_YE"},
+        {"key": "1000001_1998", "class": "gen", "state": "EXPLICIT_NONE"},
+    ]
+    controls_in = {
+        ("1000001_1998", "ir"): "ACTIVE_YE",
+        ("1000001_1998", "fx"): "ACTIVE_YE",
+        ("1000002_2005", "fx"): "EXITED_YE",
+    }
+    priced = price_round(decisions, gold, controls_in)
+    expected_prices = {
+        "ir": {
+            "pre133": {"oos": {"precision": 1.0, "recall": 1.0, "tp": 1, "fp": 0, "fn": 0}},
+            "fas133": {"dev": {"precision": None, "recall": 0.0, "tp": 0, "fp": 0, "fn": 1}},
+        },
+        "fx": {
+            "pre133": {"oos": {"precision": 0.0, "recall": None, "tp": 0, "fp": 1, "fn": 0}},
+            "fas133": {"dev": {"precision": None, "recall": 0.0, "tp": 0, "fp": 0, "fn": 1}},
+        },
+        "cp": {"offsetting": {"dev": {"precision": 0.0, "recall": None, "tp": 0, "fp": 1, "fn": 0}}},
+        "cr": {"offsetting": {"dev": {"precision": 0.0, "recall": None, "tp": 0, "fp": 1, "fn": 0}}},
+        "eq": {"asu2017": {"dev": {"precision": 1.0, "recall": 1.0, "tp": 1, "fp": 0, "fn": 0}}},
+    }
+    if priced["prices"] != expected_prices:
+        problems.append(f"the fixture round prices off its hand-computed values: {priced['prices']}")
+    if priced["counts"] != {"decided_cells": 7, "gen_records": 1}:
+        problems.append(f"the fixture round's counts do not reconcile: {priced['counts']}")
+    if priced["controls"].get("ir") != {
+        "agreed": 1, "total": 1, "certifying_disagreements": 0, "agreement": 1.0,
+    }:
+        problems.append(f"the fixture round's ir controls misprice: {priced['controls'].get('ir')}")
+    if priced["controls"].get("fx") != {
+        "agreed": 1, "total": 2, "certifying_disagreements": 1, "agreement": 0.5,
+    }:
+        problems.append(f"the fixture round's fx controls misprice: {priced['controls'].get('fx')}")
+
+    try:
+        price_round([{"key": "1000001_1998", "class": "zz", "state": "ACTIVE_YE"}], gold)
+        problems.append("a decision record with an unknown class prices silently")
+    except ValueError:
+        pass
+
+    entry = {
+        "round_id": "fixture-round",
+        "frame": {
+            "run_id": "fixture-round",
+            "source": "the fictional fixture roster standing in this check",
+            "selection": "every fixture filing",
+            "counts": {"filings": {"value": 5, "read": "the fixture roster"}},
+            "form_set": "fixture-form-set",
+        },
+        "prices": priced["prices"],
+        "controls": priced["controls"],
+        "errors": {
+            "fp_buckets": {"carriage_error": 1},
+            "fn_buckets": {"ir": {"pre133": {"vocabulary_gap": 2}}},
+        },
+        "fold_ins": [],
+        "dispositions": [],
+    }
+    entry_problems = validate_entry(entry)
+    if entry_problems:
+        problems.append(f"the fixture entry does not validate: {entry_problems}")
+
+    malformed = {k: v for k, v in entry.items() if k != "prices"}
+    if "missing required key: prices" not in validate_entry(malformed):
+        problems.append("a malformed entry is not refused by name")
+    bad_bucket = dict(entry, errors={"fp_buckets": {"not_a_bucket": 1}})
+    if not any("not_a_bucket" in p for p in validate_entry(bad_bucket)):
+        problems.append("an unnamed error bucket is not refused by name")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        ledger = Path(tmp) / "ledger.jsonl"
+        append_entry(entry, ledger)
+        if validate_ledger_file(ledger):
+            problems.append("the appended fixture ledger does not validate")
+        try:
+            append_entry(malformed, ledger)
+            problems.append("a malformed entry appends without refusal")
+        except ValueError:
+            pass
+    return problems
+
+
 # name, owning step, callable or None (None = registered, unbuilt)
 CHECKS = [
     ("apparatus-sections", 1, check_apparatus_sections),
@@ -666,6 +793,7 @@ CHECKS = [
     ("fixture-index-build", 2, check_fixture_index_build),
     ("index-build-verify", 4, check_index_build_verify),
     ("core-fixture-decisions", 5, check_core_fixture_decisions),
+    ("rounds-ledger-schema", 6, check_rounds_ledger_schema),
 ]
 
 
