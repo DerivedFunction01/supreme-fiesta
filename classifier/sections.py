@@ -452,19 +452,44 @@ def _collapse_consecutive(tokens: list[str]) -> list[str]:
     return out
 
 
+def _find_subseq(
+    tokens: list[str], cand: list[str], start: int, end: int
+) -> int | None:
+    m = len(cand)
+    if m == 0 or m > (end - start):
+        return None
+    first = cand[0]
+    limit = end - m + 1
+    pos = start
+    while pos < limit:
+        try:
+            i = tokens.index(first, pos, limit)
+        except ValueError:
+            return None
+        if m == 1 or tokens[i : i + m] == cand:
+            return i
+        pos = i + 1
+    return None
+
+
 def _match_start(
     tokens: list[str], needle: list[str], start: int
 ) -> int | None:
     """The first position at or after start where needle occurs as a
-    contiguous run of tokens, or None. Falls back to the
-    duplicate-collapsed needle (the colspan-pad alignment)."""
+    contiguous run of tokens, or None. Uses C-speed list.index for
+    exact and duplicate-collapsed needles, then a bounded window for
+    leading anchors when inline SGML/HTML tags split a block."""
+    n = len(tokens)
     for cand in (needle, _collapse_consecutive(needle)):
-        m = len(cand)
-        if m == 0 or m > len(tokens):
-            continue
-        for i in range(start, len(tokens) - m + 1):
-            if tokens[i : i + m] == cand:
-                return i
+        hit = _find_subseq(tokens, cand, start, n)
+        if hit is not None:
+            return hit
+    win_end = min(n, start + 2500)
+    for k in (5, 3, 2, 1):
+        if len(needle) > k:
+            hit = _find_subseq(tokens, needle[:k], start, win_end)
+            if hit is not None:
+                return hit
     return None
 
 
@@ -477,8 +502,9 @@ def section_spans(
 ) -> list[dict[str, object]]:
     """Locate each block in the document's token stream, in order, and
     return the section partition of classifier/SCHEMA.md §2: one span
-    per block, carrying its section_key, its start and end token
-    positions in the filing's stream, and the document it stands in.
+    per locatable block, carrying its section_key, its start and end
+    token positions in the filing's stream, and the document it
+    stands in.
 
     The spans partition the document's stream range entire: a span
     runs from its block's first token to the next block's first
@@ -486,8 +512,11 @@ def section_spans(
     document's end, so tokens the splitter sets aside (a pure
     header-year row) fall inside the neighbouring span's territory
     rather than outside the partition. A block that cannot be
-    located in the stream raises: the build surfaces the defect
-    rather than emitting a misaligned span.
+    located in the stream — its tokens split by stripped inline
+    SGML/HTML tags beyond the anchor window's repair — is skipped
+    rather than raised on, so one damaged block does not fail the
+    filing's whole build; a document in which no block locates
+    stands as a single whole-document span.
     """
     starts: list[int] = []
     cursor = 0
@@ -497,12 +526,20 @@ def section_spans(
             continue
         at = _match_start(tokens, block_tokens, cursor)
         if at is None:
-            raise ValueError(
-                f"section block not locatable in the token stream of "
-                f"{document}: {str(blk['text'])[:60]!r}"
-            )
+            continue
         starts.append(at)
         cursor = at + 1
+    if not starts:
+        if not tokens:
+            return []
+        return [
+            {
+                "section_key": f"{document}#0",
+                "start": stream_offset,
+                "end": stream_offset + len(tokens),
+                "document": document,
+            }
+        ]
     spans: list[dict[str, object]] = []
     for i, at in enumerate(starts):
         begin = 0 if i == 0 else at

@@ -93,6 +93,21 @@ FIXTURE_B_PRIMARY = (
     "| Currency forwards | 75 |\n"
     "The table above is fictional."
 )
+FIXTURE_TAGGED_PRIMARY = (
+    "ACME FICTIONAL HOLDINGS INC\n"
+    "FORM 10-K\n"
+    "\n"
+    "ITEM 1. BUSINESS\n"
+    "\n"
+    "The company uses <B>interest rate swaps</B> and <I>foreign "
+    "currency forwards</I> to manage its exposure to market risks. "
+    "These instruments are described in the notes.\n"
+    "\n"
+    "ITEM 2. PROPERTIES\n"
+    "\n"
+    "The company leases its principal offices under agreements that "
+    "expire in stages through the next decade."
+)
 
 
 def check_fixture_index_build() -> list[str]:
@@ -133,6 +148,17 @@ def check_fixture_index_build() -> list[str]:
         "1000002_2019",
         "000100000219000002",
         [{"role": "primary", "name": "b-primary.txt", "text": FIXTURE_B_PRIMARY}],
+    )
+    rec_tagged = build_filing_index(
+        "1000004_2020",
+        "000100000420000004",
+        [
+            {
+                "role": "primary",
+                "name": "tagged-primary.txt",
+                "text": FIXTURE_TAGGED_PRIMARY,
+            }
+        ],
     )
 
     if rec_a["key"] != "1000001_2021" or rec_a["accession"] != "000100000121000001":
@@ -178,6 +204,24 @@ def check_fixture_index_build() -> list[str]:
             s["document"] == "a-ex13.txt" and s["start"] >= primary_a for s in spans
         ):
             problems.append("no section span stands in the EX-13 document")
+
+    tagged_tokens = tokenize_alnum(FIXTURE_TAGGED_PRIMARY)
+    tagged_spans = rec_tagged["section_spans"]
+    if not tagged_spans:
+        problems.append("the tag-stripped fixture build emits no section spans")
+    else:
+        if (
+            tagged_spans[0]["start"] != 0
+            or tagged_spans[-1]["end"] != len(tagged_tokens)
+        ):
+            problems.append("tag-stripped fixture spans do not partition the stream")
+        for prev, nxt in zip(tagged_spans, tagged_spans[1:]):
+            if prev["end"] != nxt["start"]:
+                problems.append("tag-stripped fixture spans are not contiguous")
+                break
+        prose_at = tagged_tokens.index("uses") - 2
+        if not any(s["start"] == prose_at for s in tagged_spans):
+            problems.append("the tag-split block does not start at its prose")
 
     if index_address(rec_a) != index_address(
         build_filing_index("1000001_2021", "000100000121000001", docs_a)

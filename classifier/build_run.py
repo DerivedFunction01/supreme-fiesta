@@ -24,8 +24,10 @@ only.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
+import os
 import sys
 import urllib.request
 from pathlib import Path
@@ -37,7 +39,12 @@ from classifier.index_builder import (
     index_address,
 )
 
-USER_AGENT = "derivative-user-lifecycle research probe@example.invalid"
+def resolve_user_agent(explicit: str | None = None) -> str:
+    """Resolve the SEC EDGAR User-Agent from CLI arg or SEC_USER_AGENT env var."""
+    return explicit or os.environ.get("SEC_USER_AGENT") or ""
+
+
+USER_AGENT = ""
 RUNS_HOME = Path(__file__).resolve().parent / "runs"
 
 
@@ -108,8 +115,14 @@ def register_frame_source(local_dir: str | None = None):
     return source
 
 
-def _get(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+def _get(url: str, user_agent: str | None = None) -> bytes:
+    ua = resolve_user_agent(user_agent)
+    if not ua:
+        raise RuntimeError(
+            "SEC_USER_AGENT is not set; pass --user-agent or set SEC_USER_AGENT env var "
+            "before fetching from EDGAR Archives."
+        )
+    request = urllib.request.Request(url, headers={"User-Agent": ua})
     with urllib.request.urlopen(request, timeout=120) as response:
         return response.read()
 
@@ -229,11 +242,19 @@ def run_build(
 
 
 def main(argv: list[str] | None = None) -> int:
-    argv = sys.argv[1:] if argv is None else argv
-    if len(argv) != 1:
-        print("usage: python3 -m classifier.build_run <frame-declaration.json>")
-        return 2
-    declaration = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(
+        description="Build per-filing indexes for a frame declaration."
+    )
+    parser.add_argument("declaration", help="Path to frame-declaration.json")
+    parser.add_argument(
+        "--user-agent",
+        default=None,
+        help="SEC EDGAR User-Agent (env: SEC_USER_AGENT)",
+    )
+    args = parser.parse_args(argv)
+    if args.user_agent:
+        os.environ["SEC_USER_AGENT"] = args.user_agent
+    declaration = json.loads(Path(args.declaration).read_text(encoding="utf-8"))
     ledger = run_build(declaration, register_frame_source(), fetch_archives)
     totals = ledger["totals"]
     print(
