@@ -401,6 +401,29 @@ FIXTURE_DOCS = {
 }
 
 
+def check_restored_parts_verdicts() -> list[str]:
+    """Step 2: the restored parts' priced verdicts, transferred
+    from the archived production suites (archive transfer T2) and
+    re-aimed at the classifier modules — span_subtract's span
+    arithmetic, the sentence-ends store and the sentence leaves,
+    the dynamic fiscal-year operands in EPhrase, the section
+    splitter's block partition, and sentence-scope exactness over
+    a built index. The verdicts stand in
+    classifier/tests/test_restored_parts_verdicts.py; this check
+    runs them entire."""
+    import importlib.util
+
+    path = HOME / "tests" / "test_restored_parts_verdicts.py"
+    if not path.is_file():
+        return [f"missing verdict suite: {path.name}"]
+    spec = importlib.util.spec_from_file_location(
+        "classifier_restored_parts_verdicts", path
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.run_verdicts()
+
+
 def _fixture_frame_source(declaration):
     from classifier.build_run import apply_selection
 
@@ -1140,6 +1163,7 @@ CHECKS = [
     ("apparatus-sections", 1, check_apparatus_sections),
     ("apparatus-cross-references", 1, check_cross_references),
     ("fixture-index-build", 2, check_fixture_index_build),
+    ("restored-parts-verdicts", 2, check_restored_parts_verdicts),
     ("index-build-verify", 4, check_index_build_verify),
     ("core-fixture-decisions", 5, check_core_fixture_decisions),
     ("forms-census-parity", 3, check_forms_census_parity),
