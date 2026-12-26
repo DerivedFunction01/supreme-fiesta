@@ -25,7 +25,10 @@
    "sentence": {
     "fy_window": 2
    },
-   "negations": []
+   "negations": [],
+   "exclude_boilerplate": [
+    "receivables_credit_risk_concentration"
+   ]
   }
  },
  "tags": [
@@ -57,7 +60,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F11 (census/generator2-coverage.md §3); bound in fork round-043-bind-10-unique-between-p100-cr-active-ye-zero (EBetween(['credit', 'risk', 'associated'], max_width=6)); 17 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences)",
+ "source": "generator2 family F11 (census/generator2-coverage.md §3); bound in fork round-043-bind-10-unique-between-p100-cr-active-ye-zero (EBetween(['credit', 'risk', 'associated'], max_width=6)); 17 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences); amended in fork round-051-bp32-cr-eq-zero-tp-exhaustion-rule27 (exclude_boilerplate [receivables_credit_risk_concentration] bound, a new class in the round's 30->32 boilerplate expansion, 6 zero-TP cues; 22 FP removed (180 -> 158), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,037 (the R50 frame); form P 0.1509 -> 0.1684)",
  "price": {},
  "status": "loose",
  "caveats": [

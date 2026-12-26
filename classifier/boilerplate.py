@@ -203,6 +203,24 @@ BOILERPLATE_CLASSES: dict[str, tuple[tuple[str, ...], ...]] = {
         ('interest', 'rate', 'cap', 'with', 'a', 'lifetime', 'cap'),
         ('annual', 'interest', 'rate', 'cap'),
     ),
+    "receivables_credit_risk_concentration": (
+        ("credit", "risk", "associated", "with", "accounts", "receivable"),
+        ("credit", "risk", "associated", "with", "cash"),
+        ("no", "credit", "risk", "associated", "with"),
+        ("credit", "risk", "associated", "with", "receivables"),
+        ("credit", "risk", "associated", "with", "such", "loans"),
+        ("credit", "risk", "exposure", "associated", "with", "these", "commitments"),
+    ),
+    "equity_line_of_credit_boilerplate": (
+        ("home", "equity", "lines", "of", "credit"),
+        ("home", "equity", "line", "of", "credit"),
+        ("equity", "lines", "of", "credit"),
+        ("economic", "value", "of", "equity"),
+        ("return", "on", "equity", "and", "assets"),
+        ("assets", "liabilities", "and", "stockholders", "equity"),
+        ("liabilities", "and", "stockholders", "equity"),
+        ("net", "income", "and", "shareholders", "equity"),
+    ),
 }
 
 
