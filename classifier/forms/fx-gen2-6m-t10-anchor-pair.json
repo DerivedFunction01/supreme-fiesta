@@ -7,7 +7,31 @@
  "state_claim": "EXITED_YE",
  "pattern": {
   "form": "mined FX construction (6m fxforms)",
-  "content": "T10 anchor_pair_specimen: in-year use of forwards against receivables stated, and no open contracts related to accounts receivable as of the anchor date - position at anchor EXITED; either half alone misreads (R-A1 anchor form)."
+  "content": "T10 anchor_pair_specimen: in-year use of forwards against receivables stated, and no open contracts related to accounts receivable as of the anchor date - position at anchor EXITED; either half alone misreads (R-A1 anchor form).",
+  "leaf": {
+   "legs": [
+    {
+     "near_chain": [
+      "forward",
+      "receivables",
+      "no open contracts"
+     ],
+     "widths": [
+      20,
+      20
+     ],
+     "ordered": false
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": [],
+   "exclude_boilerplate": [
+    "policy_may_use",
+    "filing_furniture"
+   ]
+  }
  },
  "tags": [
   {
@@ -31,7 +55,7 @@
   }
  ],
  "specimens": [],
- "source": "generator2 6m mined construction fxforms (census/generator2-coverage.md §6; census/mined-templates-fx.md)",
+ "source": "generator2 6m mined construction fxforms (census/generator2-coverage.md §6; census/mined-templates-fx.md); bound in fork round-055-bind-3-exited-ye-near-chain-loose (ENearChain(['forward', 'receivables', 'no open contracts'], widths=[20, 20], ordered=false) with fy_window=2 and exclude_boilerplate [policy_may_use, filing_furniture]; no live corpus price on the fork's frame — authoring-only tick, live corpus shards not mounted on the fork's side; the fork's first live price stands deferred to its Round 56 forced gate, and the form's price on our drawn face is the campaign's act)",
  "price": {},
  "status": "loose",
  "caveats": [

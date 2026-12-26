@@ -98,7 +98,11 @@ never live routing.
   generation, frame-pricing for analysis, audit-gates for
   auditing, and async-probe-loop for non-blocking probe
   submission, polling, parallel staging, and single-pass trie
-  batch sweeps.
+  batch sweeps. Shared starter skill `pillar_breadth_audit`
+  (`skills/pillar_breadth_audit/`) covers whole-domain pillar
+  breadth and cross-lane integration audits before milestone
+  gates or promotions. Repo state and skills are agent-agnostic
+  with no required dependency on agent-specific cloud drives.
 - A skill states its present form: purpose, governing rules,
   procedure, verification. No dates, no changelogs, no trial
   narrative.

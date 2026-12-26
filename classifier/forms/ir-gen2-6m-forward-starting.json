@@ -26,7 +26,11 @@
    "sentence": {
     "fy_window": 2
    },
-   "negations": []
+   "negations": [],
+   "exclude_boilerplate": [
+    "cash_flow_statement_line",
+    "filing_furniture"
+   ]
   }
  },
  "tags": [
@@ -46,7 +50,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 6m mined constructions, irforms (census/generator2-coverage.md §6; census/generator2-prose-type-inventory.md §I); bound in fork round-035-bind-3-gen2-between-forms (EBetween(['forward', 'starting', 'swaps'], max_width=6); 39 TP / 5 FP / P=0.886, fork frame FULL_8326 cached sentences)",
+ "source": "generator2 6m mined constructions, irforms (census/generator2-coverage.md §6; census/generator2-prose-type-inventory.md §I); bound in fork round-035-bind-3-gen2-between-forms (EBetween(['forward', 'starting', 'swaps'], max_width=6); 39 TP / 5 FP / P=0.886, fork frame FULL_8326 cached sentences); amended in fork round-055b-bp-matrix-15-forms-zero-tp-15-fp (exclude_boilerplate ['cash_flow_statement_line', 'filing_furniture'] bound; 1 FP removed (4 -> 3), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.8462 -> 0.88)",
  "price": {},
  "status": "loose",
  "caveats": [

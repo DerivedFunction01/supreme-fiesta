@@ -26,7 +26,10 @@
    "sentence": {
     "fy_window": 2
    },
-   "negations": []
+   "negations": [],
+   "exclude_boilerplate": [
+    "policy_may_use"
+   ]
   }
  },
  "tags": [
@@ -42,7 +45,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family FF9 (census/generator2-coverage.md §3); bound in fork round-042-bind-8-unique-between-100-milestone (EBetween(['floating', 'to', 'fixed'], max_width=6)); 82 TP / 14 FP / P=0.854, fork frame FULL_8326 cached sentences)",
+ "source": "generator2 family FF9 (census/generator2-coverage.md §3); bound in fork round-042-bind-8-unique-between-100-milestone (EBetween(['floating', 'to', 'fixed'], max_width=6)); 82 TP / 14 FP / P=0.854, fork frame FULL_8326 cached sentences); amended in fork round-055b-bp-matrix-15-forms-zero-tp-15-fp (exclude_boilerplate ['policy_may_use'] bound; 1 FP removed (13 -> 12), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.8219 -> 0.8333)",
  "price": {},
  "status": "loose",
  "caveats": [

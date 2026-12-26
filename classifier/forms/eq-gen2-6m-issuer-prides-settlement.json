@@ -10,7 +10,31 @@
  "state_claim": "EXITED_YE",
  "pattern": {
   "form": "issuer mined addition: PRIDES settlement",
-  "content": "PRIDES settlement: purchase contracts issued in conjunction with a PRIDES financing settling in shares issued at maturity (issuer mined additions 3/3)."
+  "content": "PRIDES settlement: purchase contracts issued in conjunction with a PRIDES financing settling in shares issued at maturity (issuer mined additions 3/3).",
+  "leaf": {
+   "legs": [
+    {
+     "near_chain": [
+      "prides",
+      "purchase contract",
+      "settled"
+     ],
+     "widths": [
+      18,
+      18
+     ],
+     "ordered": false
+    }
+   ],
+   "sentence": {
+    "fy_window": 2
+   },
+   "negations": [],
+   "exclude_boilerplate": [
+    "equity_comp_plan",
+    "filing_furniture"
+   ]
+  }
  },
  "tags": [
   {
@@ -25,7 +49,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 6m mined constructions (census/generator2-coverage.md \u00a76)",
+ "source": "generator2 6m mined constructions (census/generator2-coverage.md \u00a76); bound in fork round-055-bind-3-exited-ye-near-chain-loose (ENearChain(['prides', 'purchase contract', 'settled'], widths=[18, 18], ordered=false) with fy_window=2 and exclude_boilerplate [equity_comp_plan, filing_furniture]; no live corpus price on the fork's frame \u2014 authoring-only tick, live corpus shards not mounted on the fork's side; the fork's first live price stands deferred to its Round 56 forced gate, and the form's price on our drawn face is the campaign's act)",
  "price": {},
  "status": "loose",
  "caveats": [
