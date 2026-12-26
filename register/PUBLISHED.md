@@ -83,7 +83,9 @@ the bucket.
 
 The register store's published life stands as above. In this tree,
 `register/` carries this doc, the catalog wrapper
-(`register/gold_catalog.py`), and `register/counts.csv`. The knowns
+(`register/gold_catalog.py`), and the counts store in long form
+(`register/counts-long.csv` with `register/counts_store.py`,
+catalogued at `register/counts-catalog.json`). The knowns
 register does not ride git as a monolith in any form: it rides the dag
 catalog method on the Hugging Face bucket
 **open-edgar-sec/derivatives-bridge** — a parquet base part plus one

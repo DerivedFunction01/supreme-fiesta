@@ -5,14 +5,15 @@ Scratch standing does not mean disposable. The repo tracks every file that is a 
 ## Tracked (sources of record)
 
 - **The docs set** — `docs/`: the adopted specs (STRATEGY-SPEC.md, SPEC.md, CHECKLIST.md, SUPPLY-SPEC.md), the plan document CSV-RUN-PLAN.md, and the index and this inventory (INDEX.md, TRACKING.md). Every lane's work cites them. The EFTS-service plan documents (QUERY-TREE-PLAN.md, DISAMBIGUATION-PLAN.md, PHRASE-LOCK-PLAN.md) stand in the archive at `archive/docs/`, with the machinery they governed.
-- **The register's in-repo faces** — `register/`: PUBLISHED.md (the gold register's published face), counts.csv (hit counts deposited per adjudicated filing), gold_catalog.py (the catalog wrapper over the published register), knowns-catalog.json (the knowns catalog manifest). The register's store itself is an external home (below).
+- **The register's in-repo faces** — `register/`: PUBLISHED.md (the gold register's published face), gold_catalog.py (the catalog wrapper over the published register), knowns-catalog.json (the knowns catalog manifest), and the counts store in long form (counts_store.py over counts-long.csv, catalogued at counts-catalog.json). The register's store itself is an external home (below).
+- **The classifier apparatus** — `classifier/`: the apparatus documents (SCHEMA.md, RULES.md, LOOP_GUARDS.md), the form records under `forms/`, the rounds ledger at `rounds/ledger.jsonl`, the evaluation and job code, and its tests. The standing face the programme's classification work runs from.
 - **The harvest leaf list** — `archive/harvest/leaves.json`: the leaf list of record the harvest and the counts tranches fire from; it stands in the archive with the harvest payload.
 - **The programme code** — `archive/derivative_user/`: the engine, domain, foundation, and infra packages, and the apps (generator2 with its stock, data, and surfaces). The consolidated machine stands in the archive there.
 - **The research partition** — `archive/research/`: the per-class catalog, detection, and fireable sets (catalog/by-class, detection, fireable/by-class) with their verification faces and manifests.
 - **The tooling** — `archive/tools/`: the battery gate, the oracle converter, the gold-staging fire scripts, and the scanner modules the repo gate runs.
 - **The tests** — `archive/tests/`: the suites over the code and tooling.
 - **The skills** — `skills/`: the programme's skill set.
-- **The gate and the branch model** — `archive/check.py` (the repo gate), `archive/pyproject.toml`, `archive/pkg-manifest.json`, `archive/README.md`, `AGENTS.md` (the branch and landing discipline of record).
+- **The gate and the branch model** — `classifier/check.py` (the validation home), `AGENTS.md` (the branch and landing discipline of record). The former root gate and its packaging stand in the archive (`archive/check.py`, `archive/pyproject.toml`, `archive/pkg-manifest.json`, `archive/README.md`).
 
 ## External homes (pointers, not copies)
 
@@ -24,6 +25,7 @@ Scratch standing does not mean disposable. The repo tracks every file that is a 
 ## Untracked (regenerable)
 
 - **The raw hit store** — EFTS harvest payloads: regenerable by re-running the harvest from the tracked leaf list. The leaf list and counts are tracked; payloads are not.
+- **The counts wide face** — `register/counts.csv`: rebuilt cell-for-cell by counts_store.py's pivot from the tracked long store.
 - **Run scratch** — per-run working files, caches, and anything under a `scratch/` or `tmp/` directory.
 
 Rule of thumb for a new file: if losing it loses a decision, a price, an adjudication, or an import — track it. If losing it loses only compute — don't.

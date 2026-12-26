@@ -51,6 +51,14 @@ in the tree; they stand in the preservation archive outside it.
 - [TRACKING.md](TRACKING.md): what this repo tracks, and why — the
   tracked sources of record against the actual tree, the untracked
   regenerable classes, and the external homes.
+- The classifier apparatus, under [classifier/](../classifier/):
+  [SCHEMA.md](../classifier/SCHEMA.md) (the form record, the run
+  declaration, the ledger entry, and the job contract),
+  [RULES.md](../classifier/RULES.md) (the standing rules the
+  apparatus runs under), and
+  [LOOP_GUARDS.md](../classifier/LOOP_GUARDS.md) (the guards on the
+  iteration loop). The rounds ledger of record stands in the tree
+  at [classifier/rounds/ledger.jsonl](../classifier/rounds/ledger.jsonl).
 
 ## Records
 
