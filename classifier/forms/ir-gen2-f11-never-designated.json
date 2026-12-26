@@ -19,7 +19,7 @@
       "designated",
       "hedging"
      ],
-     "max_width": 6
+     "max_width": 4
     }
    ],
    "sentence": {
@@ -27,7 +27,12 @@
    },
    "negations": [],
    "exclude_boilerplate": [
-    "asc815_generic_hedge_rule"
+    "accounting_standard_summary",
+    "asc815_generic_hedge_rule",
+    "credit_agreement_definition",
+    "isda_swap_definition",
+    "non_use_statement",
+    "policy_may_use"
    ]
   }
  },
@@ -48,7 +53,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family FF11 (census/generator2-coverage.md §3); bound in fork round-039-bind-8-gen2-between-forms (EBetween(['not', 'designated', 'hedging'], max_width=6); 11 TP / 1 FP / P=0.917, fork frame FULL_8326 cached sentences); amended in fork round-057-bp35-isda-market-risk-asc815-4-forms-zero-tp (exclude_boilerplate [asc815_generic_hedge_rule] bound, a new class in the round's 32->35 boilerplate expansion; raw fp_cut=3, 0 DEV TP lost, 0 OOS TP lost, fork frame full n=2,147; round-wide raw fp_cut=18 over the 4 guarded forms)",
+ "source": "generator2 family FF11 (census/generator2-coverage.md §3); bound in fork round-039-bind-8-gen2-between-forms (EBetween(['not', 'designated', 'hedging'], max_width=6); 11 TP / 1 FP / P=0.917, fork frame FULL_8326 cached sentences); amended in fork round-057-bp35-isda-market-risk-asc815-4-forms-zero-tp (exclude_boilerplate [asc815_generic_hedge_rule] bound, a new class in the round's 32->35 boilerplate expansion; raw fp_cut=3, 0 DEV TP lost, 0 OOS TP lost, fork frame full n=2,147; round-wide raw fp_cut=18 over the 4 guarded forms); amended in fork round-068-forced-gate-precision-first-p5146-cd4466-13-adopted (EBetween max_width 6 -> 4; exclude_boilerplate gains accounting_standard_summary, credit_agreement_definition, isda_swap_definition, non_use_statement, policy_may_use beside asc815_generic_hedge_rule, which stands; FP 305, P 0.5889, fork frame n=8,330 full-scale)",
  "price": {},
  "status": "loose",
  "caveats": [

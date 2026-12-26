@@ -20,7 +20,7 @@
       "interest",
       "rate"
      ],
-     "max_width": 8
+     "max_width": 5
     }
    ],
    "sentence": {
@@ -28,7 +28,13 @@
    },
    "negations": [],
    "exclude_boilerplate": [
-    "libor_transition"
+    "accounting_standard_summary",
+    "credit_agreement_definition",
+    "isda_swap_definition",
+    "libor_transition",
+    "no_fx_hedging_policy",
+    "non_use_statement",
+    "policy_may_use"
    ]
   }
  },
@@ -45,7 +51,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F10 (census/generator2-coverage.md §3); bound in fork round-040-bind-11-gen2-between-forms (EBetween(['currency', 'interest', 'rate'], max_width=8); 133 TP / 15 FP / P=0.899, fork frame FULL_8326 cached sentences); amended in fork round-054-bp-matrix-12-forms-zero-tp-21-fp (exclude_boilerplate [libor_transition] bound; 1 FP removed (105 -> 104), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.6453 -> 0.6475)",
+ "source": "generator2 family F10 (census/generator2-coverage.md §3); bound in fork round-040-bind-11-gen2-between-forms (EBetween(['currency', 'interest', 'rate'], max_width=8); 133 TP / 15 FP / P=0.899, fork frame FULL_8326 cached sentences); amended in fork round-054-bp-matrix-12-forms-zero-tp-21-fp (exclude_boilerplate [libor_transition] bound; 1 FP removed (105 -> 104), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.6453 -> 0.6475); amended in fork round-068-forced-gate-precision-first-p5146-cd4466-13-adopted (EBetween max_width 8 -> 5; exclude_boilerplate gains accounting_standard_summary, credit_agreement_definition, isda_swap_definition, no_fx_hedging_policy, non_use_statement, policy_may_use beside libor_transition; FP 267, P 0.6775, fork frame n=8,330 full-scale)",
  "price": {},
  "status": "loose",
  "caveats": [
