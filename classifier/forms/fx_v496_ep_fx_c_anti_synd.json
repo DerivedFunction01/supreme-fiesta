@@ -29,7 +29,8 @@
       "negations": [],
       "exclude_boilerplate": [
         "aoci_balance_sheet_line",
-        "aoci_reclassification_policy"
+        "aoci_reclassification_policy",
+        "market_risk_item_heading"
       ]
     }
   },
@@ -51,7 +52,7 @@
     }
   ],
   "specimens": [],
-  "source": "production face rule inventory: archive/production/rules/fx/forwards.py rule fx_v496_ep_fx_c_anti_synd (EFTSRule, post-excision standing face); bound in fork round-044-bind-all-18-remaining-class-active-ye-zero (EBetween(['investment', 'in', 'foreign'], max_width=6)); 15 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences; amended in fork round-054-bp-matrix-12-forms-zero-tp-21-fp (exclude_boilerplate [aoci_balance_sheet_line, aoci_reclassification_policy] bound; 4 FP removed (81 -> 77), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.5179 -> 0.5305)",
+  "source": "production face rule inventory: archive/production/rules/fx/forwards.py rule fx_v496_ep_fx_c_anti_synd (EFTSRule, post-excision standing face); bound in fork round-044-bind-all-18-remaining-class-active-ye-zero (EBetween(['investment', 'in', 'foreign'], max_width=6)); 15 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences; amended in fork round-054-bp-matrix-12-forms-zero-tp-21-fp (exclude_boilerplate [aoci_balance_sheet_line, aoci_reclassification_policy] bound; 4 FP removed (81 -> 77), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.5179 -> 0.5305); amended in fork round-058-bp6-exhaustion-2-forms-zero-tp-3-fp (exclude_boilerplate [market_risk_item_heading] bound; fp_cut=2, 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame))",
   "price": {},
   "status": "loose",
   "caveats": [
