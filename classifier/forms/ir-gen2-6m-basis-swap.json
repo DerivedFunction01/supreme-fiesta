@@ -26,7 +26,10 @@
    "sentence": {
     "fy_window": 2
    },
-   "negations": []
+   "negations": [],
+   "exclude_boilerplate": [
+    "isda_swap_definition"
+   ]
   }
  },
  "tags": [
@@ -46,7 +49,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 6m mined constructions, irforms (census/generator2-coverage.md §6; census/generator2-prose-type-inventory.md §I); bound in fork round-042-bind-8-unique-between-100-milestone (EBetween(['interest', 'rate', 'basis'], max_width=6)); 15 TP / 3 FP / P=0.833, fork frame FULL_8326 cached sentences)",
+ "source": "generator2 6m mined constructions, irforms (census/generator2-coverage.md §6; census/generator2-prose-type-inventory.md §I); bound in fork round-042-bind-8-unique-between-100-milestone (EBetween(['interest', 'rate', 'basis'], max_width=6)); 15 TP / 3 FP / P=0.833, fork frame FULL_8326 cached sentences); amended in fork round-057-bp35-isda-market-risk-asc815-4-forms-zero-tp (exclude_boilerplate [isda_swap_definition] bound, a new class in the round's 32->35 boilerplate expansion; raw fp_cut=1, 0 DEV TP lost, 0 OOS TP lost, fork frame full n=2,147; round-wide raw fp_cut=18 over the 4 guarded forms)",
  "price": {},
  "status": "loose",
  "caveats": [

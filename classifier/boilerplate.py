@@ -221,6 +221,19 @@ BOILERPLATE_CLASSES: dict[str, tuple[tuple[str, ...], ...]] = {
         ("liabilities", "and", "stockholders", "equity"),
         ("net", "income", "and", "shareholders", "equity"),
     ),
+    "isda_swap_definition": (
+        ("basis", "swap", "forward", "rate"),
+        ("commodity", "swap", "commodity", "option"),
+        ("equity", "or", "equity", "index", "swap"),
+        ("bond", "option", "interest", "rate", "option"),
+        ("cross", "currency", "rate", "swap"),
+    ),
+    "market_risk_item_heading": (
+        ("quantitative", "and", "qualitative", "disclosures", "about", "market", "risk"),
+    ),
+    "asc815_generic_hedge_rule": (
+        ("for", "a", "derivative", "not", "designated", "as", "a", "hedging", "instrument"),
+    ),
 }
 
 
