@@ -24,7 +24,11 @@
    "sentence": {
     "fy_window": 2
    },
-   "negations": []
+   "negations": [],
+   "exclude_boilerplate": [
+    "cash_flow_statement_line",
+    "equity_line_of_credit_boilerplate"
+   ]
   }
  },
  "tags": [
@@ -44,7 +48,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family FF25 (census/generator2-coverage.md §3); bound in fork round-040-bind-11-gen2-between-forms (EBetween(['interest', 'rate', 'liabilities'], max_width=10); 74 TP / 4 FP / P=0.949, fork frame FULL_8326 cached sentences)",
+ "source": "generator2 family FF25 (census/generator2-coverage.md §3); bound in fork round-040-bind-11-gen2-between-forms (EBetween(['interest', 'rate', 'liabilities'], max_width=10); 74 TP / 4 FP / P=0.949, fork frame FULL_8326 cached sentences); amended in fork round-054-bp-matrix-12-forms-zero-tp-21-fp (exclude_boilerplate [cash_flow_statement_line, equity_line_of_credit_boilerplate] bound; 1 FP removed (63 -> 62), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.6834 -> 0.6869)",
  "price": {},
  "status": "loose",
  "caveats": [

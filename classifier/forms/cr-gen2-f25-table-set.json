@@ -24,7 +24,10 @@
    "sentence": {
     "fy_window": 2
    },
-   "negations": []
+   "negations": [],
+   "exclude_boilerplate": [
+    "equity_line_of_credit_boilerplate"
+   ]
   }
  },
  "tags": [
@@ -52,7 +55,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F25 (census/generator2-coverage.md §3); bound in fork round-039-bind-8-gen2-between-forms (EBetween(['notional', 'amount', 'credit'], max_width=10); 3 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences)",
+ "source": "generator2 family F25 (census/generator2-coverage.md §3); bound in fork round-039-bind-8-gen2-between-forms (EBetween(['notional', 'amount', 'credit'], max_width=10); 3 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences); amended in fork round-054-bp-matrix-12-forms-zero-tp-21-fp (exclude_boilerplate [equity_line_of_credit_boilerplate] bound; 1 FP removed (22 -> 21), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.1538 -> 0.16)",
  "price": {},
  "status": "loose",
  "caveats": [

@@ -22,7 +22,10 @@
    "sentence": {
     "fy_window": 2
    },
-   "negations": []
+   "negations": [],
+   "exclude_boilerplate": [
+    "cross_reference_pointer"
+   ]
   }
  },
  "tags": [
@@ -47,7 +50,7 @@
   }
  ],
  "specimens": [],
- "source": "generator2 6m mined construction fxforms (census/generator2-coverage.md §6; census/mined-templates-fx.md); bound in fork round-041-bind-10-gen2-v-between-forms (EBetween(['foreign', 'currency', 'assets'], max_width=10); 69 TP / 10 FP / P=0.873, fork frame FULL_8326 cached sentences)",
+ "source": "generator2 6m mined construction fxforms (census/generator2-coverage.md §6; census/mined-templates-fx.md); bound in fork round-041-bind-10-gen2-v-between-forms (EBetween(['foreign', 'currency', 'assets'], max_width=10); 69 TP / 10 FP / P=0.873, fork frame FULL_8326 cached sentences); amended in fork round-054-bp-matrix-12-forms-zero-tp-21-fp (exclude_boilerplate [cross_reference_pointer] bound; 1 FP removed (38 -> 37), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.5065 -> 0.5132)",
  "price": {},
  "status": "loose",
  "caveats": [

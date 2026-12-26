@@ -26,7 +26,10 @@
    "sentence": {
     "fy_window": 2
    },
-   "negations": []
+   "negations": [],
+   "exclude_boilerplate": [
+    "libor_transition"
+   ]
   }
  },
  "tags": [
@@ -42,7 +45,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F10 (census/generator2-coverage.md §3); bound in fork round-040-bind-11-gen2-between-forms (EBetween(['currency', 'interest', 'rate'], max_width=8); 133 TP / 15 FP / P=0.899, fork frame FULL_8326 cached sentences)",
+ "source": "generator2 family F10 (census/generator2-coverage.md §3); bound in fork round-040-bind-11-gen2-between-forms (EBetween(['currency', 'interest', 'rate'], max_width=8); 133 TP / 15 FP / P=0.899, fork frame FULL_8326 cached sentences); amended in fork round-054-bp-matrix-12-forms-zero-tp-21-fp (exclude_boilerplate [libor_transition] bound; 1 FP removed (105 -> 104), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.6453 -> 0.6475)",
  "price": {},
  "status": "loose",
  "caveats": [

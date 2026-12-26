@@ -26,7 +26,11 @@
       "sentence": {
         "fy_window": 2
       },
-      "negations": []
+      "negations": [],
+      "exclude_boilerplate": [
+        "cash_flow_statement_line",
+        "stock_comp_net_share"
+      ]
     }
   },
   "tags": [
@@ -47,7 +51,7 @@
     }
   ],
   "specimens": [],
-  "source": "production face rule inventory: archive/production/rules/fx/forwards.py rule fx_v496_ep_fx_c_trin_ceil (EFTSRule, post-excision standing face); bound in fork round-042-bind-8-unique-between-100-milestone (EBetween(['fair', 'value', 'foreign'], max_width=6)); 100 TP / 10 FP / P=0.909, fork frame FULL_8326 cached sentences)",
+  "source": "production face rule inventory: archive/production/rules/fx/forwards.py rule fx_v496_ep_fx_c_trin_ceil (EFTSRule, post-excision standing face); bound in fork round-042-bind-8-unique-between-100-milestone (EBetween(['fair', 'value', 'foreign'], max_width=6)); 100 TP / 10 FP / P=0.909, fork frame FULL_8326 cached sentences); amended in fork round-054-bp-matrix-12-forms-zero-tp-21-fp (exclude_boilerplate [cash_flow_statement_line, stock_comp_net_share] bound; 1 FP removed (43 -> 42), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.7784 -> 0.7824)",
   "price": {},
   "status": "loose",
   "caveats": [

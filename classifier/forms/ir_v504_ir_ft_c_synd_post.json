@@ -26,7 +26,10 @@
       "sentence": {
         "fy_window": 2
       },
-      "negations": []
+      "negations": [],
+      "exclude_boilerplate": [
+        "filing_furniture"
+      ]
     }
   },
   "tags": [
@@ -51,7 +54,7 @@
     }
   ],
   "specimens": [],
-  "source": "production face rule inventory: archive/production/rules/ir/swaps.py rule ir_v504_ir_ft_c_synd_post (EFTSRule, post-excision standing face); bound in fork round-044-bind-all-18-remaining-class-active-ye-zero (EBetween(['fixed', 'rate', 'payments'], max_width=6)); 20 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences",
+  "source": "production face rule inventory: archive/production/rules/ir/swaps.py rule ir_v504_ir_ft_c_synd_post (EFTSRule, post-excision standing face); bound in fork round-044-bind-all-18-remaining-class-active-ye-zero (EBetween(['fixed', 'rate', 'payments'], max_width=6)); 20 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences; amended in fork round-054-bp-matrix-12-forms-zero-tp-21-fp (exclude_boilerplate [filing_furniture] bound; 2 FP removed (20 -> 18), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.7959 -> 0.8125)",
   "price": {},
   "status": "loose",
   "caveats": [

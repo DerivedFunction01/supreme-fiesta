@@ -25,7 +25,10 @@
    "sentence": {
     "fy_window": 2
    },
-   "negations": []
+   "negations": [],
+   "exclude_boilerplate": [
+    "policy_may_use"
+   ]
   }
  },
  "tags": [
@@ -45,7 +48,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family FF23 (census/generator2-coverage.md §3); bound in fork round-040-bind-11-gen2-between-forms (EBetween(['interest', 'rate', 'futures'], max_width=6); 132 TP / 15 FP / P=0.898, fork frame FULL_8326 cached sentences)",
+ "source": "generator2 family FF23 (census/generator2-coverage.md §3); bound in fork round-040-bind-11-gen2-between-forms (EBetween(['interest', 'rate', 'futures'], max_width=6); 132 TP / 15 FP / P=0.898, fork frame FULL_8326 cached sentences); amended in fork round-054-bp-matrix-12-forms-zero-tp-21-fp (exclude_boilerplate [policy_may_use] bound; 2 FP removed (18 -> 16), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.7662 -> 0.7867)",
  "price": {},
  "status": "loose",
  "caveats": [
