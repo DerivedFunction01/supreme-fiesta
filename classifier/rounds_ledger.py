@@ -582,4 +582,8 @@ def append_entry(entry: dict, path: Path = DEFAULT_LEDGER_PATH) -> None:
                 )
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a", encoding="utf-8") as fh:
-        fh.write(json.dumps(entry, sort_keys=True) + "\n")
+        # The canonical line form is state_store.verify_ledger_export's
+        # definition (sorted keys, compact separators); the writer
+        # writes that form so an append stands canonical by
+        # construction, not by a later re-export.
+        fh.write(json.dumps(entry, sort_keys=True, separators=(",", ":")) + "\n")

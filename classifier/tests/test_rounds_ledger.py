@@ -168,10 +168,39 @@ def test_entry_validates_appends_and_refuses(tmp_path=None):
         )
 
 
+def test_append_writes_canonical_line(tmp_path=None):
+    import json
+    import shutil
+    import tempfile
+
+    from classifier.rounds_ledger import DEFAULT_LEDGER_PATH
+    from classifier.state_store import verify_ledger_export
+
+    priced = price_round(DECISIONS, GOLD)
+    entry = dict(_entry(priced), round_id="fixture-round-canonical")
+    entry["frame"] = dict(entry["frame"], run_id="fixture-round-canonical")
+    with tempfile.TemporaryDirectory() as tmp:
+        scratch = Path(tmp) / "ledger.jsonl"
+        shutil.copyfile(DEFAULT_LEDGER_PATH, scratch)
+        before = scratch.read_bytes()
+        append_entry(entry, scratch)
+        # the standing rows are untouched; exactly one line is added
+        lines = scratch.read_text(encoding="utf-8").splitlines()
+        standing = before.decode("utf-8").splitlines()
+        assert lines[: len(standing)] == standing
+        assert len(lines) == len(standing) + 1
+        # the appended line is byte-identical to the canonical form
+        canonical = json.dumps(entry, sort_keys=True, separators=(",", ":"))
+        assert lines[-1] == canonical
+        assert validate_ledger_file(scratch) == []
+        assert verify_ledger_export(scratch) == []
+
+
 if __name__ == "__main__":
     test_standing_split()
     test_price_round_hand_computed()
     test_fn_census_populates_every_miss()
     test_unreconciled_fn_buckets_refused()
     test_entry_validates_appends_and_refuses()
+    test_append_writes_canonical_line()
     print("test_rounds_ledger: all passed")
