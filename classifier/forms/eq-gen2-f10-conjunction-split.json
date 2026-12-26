@@ -1,54 +1,59 @@
 {
- "id": "eq-gen2-f10-conjunction-split",
- "class": "eq",
- "era_branches": [
-  "pre133",
-  "fas133",
-  "fas161",
-  "offsetting",
-  "asu2017"
- ],
- "state_claim": "ACTIVE_YE",
- "pattern": {
-  "form": "multi-class conjunction / cross-class split",
-  "content": "generate's per-class sections and the compose conjunction/split patterns; one filing's prose grounding two or more classes in coordinated sections.",
-  "leaf": {
-   "legs": [
-    {
-     "between": [
-      "interest",
-      "rate",
-      "equity"
-     ],
-     "max_width": 12
+  "id": "eq-gen2-f10-conjunction-split",
+  "class": "eq",
+  "era_branches": [
+    "pre133",
+    "fas133",
+    "fas161",
+    "offsetting",
+    "asu2017"
+  ],
+  "state_claim": "ACTIVE_YE",
+  "pattern": {
+    "form": "multi-class conjunction / cross-class split",
+    "content": "generate's per-class sections and the compose conjunction/split patterns; one filing's prose grounding two or more classes in coordinated sections.",
+    "leaf": {
+      "legs": [
+        {
+          "between": [
+            "interest",
+            "rate",
+            "equity"
+          ],
+          "max_width": 6
+        }
+      ],
+      "sentence": {
+        "fy_window": 2
+      },
+      "negations": [],
+      "exclude_boilerplate": [
+        "equity_line_of_credit_boilerplate",
+        "credit_agreement_definition",
+        "policy_may_use",
+        "non_use_statement",
+        "equity_comp_plan",
+        "earnings_per_share_note"
+      ]
     }
-   ],
-   "sentence": {
-    "fy_window": 2
-   },
-   "negations": [],
-   "exclude_boilerplate": [
-    "equity_line_of_credit_boilerplate"
-   ]
-  }
- },
- "tags": [
-  {
-   "kind": "carriage",
-   "value": "eq"
   },
-  {
-   "kind": "state",
-   "value": "ACTIVE_YE"
-  }
- ],
- "dictionary": null,
- "slots": null,
- "specimens": [],
- "source": "generator2 family F10 (census/generator2-coverage.md §3); bound in fork round-039-bind-8-gen2-between-forms (EBetween(['interest', 'rate', 'equity'], max_width=12); 60 TP / 8 FP / P=0.882, fork frame FULL_8326 cached sentences); amended in fork round-051-bp32-cr-eq-zero-tp-exhaustion-rule27 (exclude_boilerplate [equity_line_of_credit_boilerplate] bound, a new class in the round's 30->32 boilerplate expansion, 8 zero-TP cues; 15 FP removed (120 -> 105), 0 TP lost, fork frame n=2,037 (the R50 frame); form P 0.3939 -> 0.4262)",
- "price": {},
- "status": "loose",
- "caveats": [
-  "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it."
- ]
+  "tags": [
+    {
+      "kind": "carriage",
+      "value": "eq"
+    },
+    {
+      "kind": "state",
+      "value": "ACTIVE_YE"
+    }
+  ],
+  "dictionary": null,
+  "slots": null,
+  "specimens": [],
+  "source": "generator2 family F10 (census/generator2-coverage.md §3); bound in fork round-039-bind-8-gen2-between-forms (EBetween(['interest', 'rate', 'equity'], max_width=12); 60 TP / 8 FP / P=0.882, fork frame FULL_8326 cached sentences); amended in fork round-051-bp32-cr-eq-zero-tp-exhaustion-rule27 (exclude_boilerplate [equity_line_of_credit_boilerplate] bound, a new class in the round's 30->32 boilerplate expansion, 8 zero-TP cues; 15 FP removed (120 -> 105), 0 TP lost, fork frame n=2,037 (the R50 frame); form P 0.3939 -> 0.4262); amended in fork round-067-precision-precedence-breakthrough-full-8330 (max_width 12 -> 6; exclude_boilerplate gains credit_agreement_definition, policy_may_use, non_use_statement, equity_comp_plan, earnings_per_share_note beside equity_line_of_credit_boilerplate; FP 113, P 0.3757, fork frame n=8,330 full-scale)",
+  "price": {},
+  "status": "loose",
+  "caveats": [
+    "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it."
+  ]
 }

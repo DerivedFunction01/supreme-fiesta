@@ -1,70 +1,74 @@
 {
- "id": "cr-gen2-f11-never-designated",
- "class": "cr",
- "era_branches": [
-  "fas133",
-  "fas161",
-  "offsetting",
-  "asu2017"
- ],
- "state_claim": "ACTIVE_YE",
- "pattern": {
-  "form": "never-designated / not-designated language",
-  "content": "Frame family firing in compose for held classes, recorded in the plan; 3 cells per class, fas133 and later, never pre2001.",
-  "leaf": {
-   "legs": [
-    {
-     "between": [
-      "credit",
-      "risk",
-      "associated"
-     ],
-     "max_width": 6
+  "id": "cr-gen2-f11-never-designated",
+  "class": "cr",
+  "era_branches": [
+    "fas133",
+    "fas161",
+    "offsetting",
+    "asu2017"
+  ],
+  "state_claim": "ACTIVE_YE",
+  "pattern": {
+    "form": "never-designated / not-designated language",
+    "content": "Frame family firing in compose for held classes, recorded in the plan; 3 cells per class, fas133 and later, never pre2001.",
+    "leaf": {
+      "legs": [
+        {
+          "between": [
+            "credit",
+            "risk",
+            "associated"
+          ],
+          "max_width": 5
+        }
+      ],
+      "sentence": {
+        "fy_window": 2
+      },
+      "negations": [],
+      "exclude_boilerplate": [
+        "receivables_credit_risk_concentration",
+        "credit_agreement_definition",
+        "policy_may_use",
+        "cva_dva_valuation_adjustment",
+        "non_use_statement"
+      ]
     }
-   ],
-   "sentence": {
-    "fy_window": 2
-   },
-   "negations": [],
-   "exclude_boilerplate": [
-    "receivables_credit_risk_concentration"
-   ]
-  }
- },
- "tags": [
-  {
-   "kind": "carriage",
-   "value": "cr"
   },
-  {
-   "kind": "state",
-   "value": "ACTIVE_YE"
-  },
-  {
-   "kind": "era",
-   "value": "fas133"
-  },
-  {
-   "kind": "era",
-   "value": "fas161"
-  },
-  {
-   "kind": "era",
-   "value": "offsetting"
-  },
-  {
-   "kind": "era",
-   "value": "asu2017"
-  }
- ],
- "dictionary": null,
- "slots": null,
- "specimens": [],
- "source": "generator2 family F11 (census/generator2-coverage.md §3); bound in fork round-043-bind-10-unique-between-p100-cr-active-ye-zero (EBetween(['credit', 'risk', 'associated'], max_width=6)); 17 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences); amended in fork round-051-bp32-cr-eq-zero-tp-exhaustion-rule27 (exclude_boilerplate [receivables_credit_risk_concentration] bound, a new class in the round's 30->32 boilerplate expansion, 6 zero-TP cues; 22 FP removed (180 -> 158), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,037 (the R50 frame); form P 0.1509 -> 0.1684)",
- "price": {},
- "status": "loose",
- "caveats": [
-  "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it.",
-  "Neighbouring-state language: a hedge-accounting statement about a position, never dedesignation and never non-use (R-B6); fas133+ only, never pre133."
- ]
+  "tags": [
+    {
+      "kind": "carriage",
+      "value": "cr"
+    },
+    {
+      "kind": "state",
+      "value": "ACTIVE_YE"
+    },
+    {
+      "kind": "era",
+      "value": "fas133"
+    },
+    {
+      "kind": "era",
+      "value": "fas161"
+    },
+    {
+      "kind": "era",
+      "value": "offsetting"
+    },
+    {
+      "kind": "era",
+      "value": "asu2017"
+    }
+  ],
+  "dictionary": null,
+  "slots": null,
+  "specimens": [],
+  "source": "generator2 family F11 (census/generator2-coverage.md §3); bound in fork round-043-bind-10-unique-between-p100-cr-active-ye-zero (EBetween(['credit', 'risk', 'associated'], max_width=6)); 17 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences); amended in fork round-051-bp32-cr-eq-zero-tp-exhaustion-rule27 (exclude_boilerplate [receivables_credit_risk_concentration] bound, a new class in the round's 30->32 boilerplate expansion, 6 zero-TP cues; 22 FP removed (180 -> 158), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,037 (the R50 frame); form P 0.1509 -> 0.1684); amended in fork round-067-precision-precedence-breakthrough-full-8330 (EBetween max_width 6 -> 5; exclude_boilerplate gains credit_agreement_definition, policy_may_use, cva_dva_valuation_adjustment, non_use_statement beside receivables_credit_risk_concentration; FP 162, P 0.1777, fork frame n=8,330 full-scale)",
+  "price": {},
+  "status": "loose",
+  "caveats": [
+    "generator2 is a generator, not a tagger; its coverage is attested constructions realized, never recognition precision; no form is adopted from it.",
+    "Neighbouring-state language: a hedge-accounting statement about a position, never dedesignation and never non-use (R-B6); fas133+ only, never pre133."
+  ]
 }
