@@ -127,15 +127,59 @@ def _get(url: str, user_agent: str | None = None) -> bytes:
         return response.read()
 
 
-def _document_text(base: str, name: str) -> str:
-    return _get(f"{base}/{name}").decode("utf-8", errors="replace")
+def _document_text(url: str) -> str:
+    return _get(url).decode("utf-8", errors="replace")
+
+
+def _index_items(index: dict, base: str) -> list[dict]:
+    """Normalize an Archives -index.json payload to the candidate
+    items the document selection reads — {name, type, size, url} —
+    from whichever response shape the payload carries. The
+    filing-detail shape names its files under filingDocs (the
+    format-files group, then the data-files group), each entry
+    carrying its document name as doc and its own absolute
+    Archives URL as doc-href; the classic shape names them under
+    directory.item, each fetched under the filing's Archives
+    base. A payload carrying neither shape is refused by name."""
+    if "directory" in index:
+        return [
+            {
+                "name": str(item["name"]),
+                "type": str(item.get("type", "")),
+                "size": item.get("size"),
+                "url": f"{base}/{item['name']}",
+            }
+            for item in index["directory"]["item"]
+        ]
+    if "filingDocs" in index:
+        items = []
+        docs = index["filingDocs"]
+        for group in ("format-files", "data-files"):
+            for entry in docs.get(group, {}).get("files", []):
+                items.append(
+                    {
+                        "name": str(entry["doc"]),
+                        "type": str(entry.get("type", "")),
+                        "size": entry.get("size"),
+                        "url": str(entry["doc-href"]),
+                    }
+                )
+        return items
+    raise RuntimeError(
+        "the Archives index payload carries neither the filing-detail "
+        "shape (filingDocs) nor the directory shape"
+    )
 
 
 def fetch_archives(filing: dict) -> list[dict]:
     """Fetch one filing's document set from EDGAR Archives: the
     primary document plus the EX-13 exhibit where the submission
     carries one. The accession stands in the bridge's stored
-    (dashed) form; the Archives directory names it undashed."""
+    (dashed) form; the Archives directory names it undashed. The
+    -index.json payload is read in either of its two shapes (the
+    filing-detail shape, the directory shape as fallback) through
+    the one normalization in _index_items, so the selection below
+    is the standing selection over either shape's candidates."""
     accession = str(filing["accession"])
     compact = accession.replace("-", "")
     base = (
@@ -143,7 +187,7 @@ def fetch_archives(filing: dict) -> list[dict]:
         f"{int(filing['cik'])}/{compact}"
     )
     index = json.loads(_get(f"{base}/{accession}-index.json"))
-    items = index["directory"]["item"]
+    items = _index_items(index, base)
 
     def is_primary(item: dict) -> bool:
         name = str(item["name"]).lower()
@@ -165,7 +209,7 @@ def fetch_archives(filing: dict) -> list[dict]:
         {
             "role": "primary",
             "name": str(primary["name"]),
-            "text": _document_text(base, str(primary["name"])),
+            "text": _document_text(str(primary["url"])),
         }
     ]
     exhibits = [item for item in items if str(item.get("type", "")) == "EX-13"]
@@ -175,7 +219,7 @@ def fetch_archives(filing: dict) -> list[dict]:
             {
                 "role": "ex13",
                 "name": str(exhibit["name"]),
-                "text": _document_text(base, str(exhibit["name"])),
+                "text": _document_text(str(exhibit["url"])),
             }
         )
     return documents

@@ -557,6 +557,207 @@ def check_index_build_verify() -> list[str]:
     return problems
 
 
+FIXTURE_FETCH_FILING = {
+    "key": "1000001_2021",
+    "accession": "0001000001-21-000001",
+    "cik": "1000001",
+}
+
+FIXTURE_FETCH_TEXTS = {
+    "filing-primary.htm": "Fixture primary document text.",
+    "filing-ex13.htm": "Fixture EX-13 exhibit text.",
+    "filing-ex13b.htm": "Fixture second EX-13 exhibit text.",
+    "filing-ex13-data.htm": "Fixture data-group EX-13 exhibit text.",
+    "filing-ex27.txt": "Fixture EX-27 exhibit text.",
+    "filing-graphic.jpg": "Fixture graphic bytes.",
+    "0001000001-21-000001-index.htm": "Fixture index page text.",
+    "filing-data.xml": "Fixture financial data text.",
+    "seq-one.txt": "Fixture sequence-one document text.",
+    "fds.txt": "Fixture financial data schedule text.",
+    "0001000002-19-000004.txt": "Fixture complete submission text.",
+    "0001000002-19-000004.zip": "Fixture submission archive bytes.",
+}
+
+# One candidate set in the filing-detail shape's field form: the
+# format-files group first, then the data-files group, the union
+# standing as the candidate set as the classic flat listing did.
+FIXTURE_FETCH_DETAIL_FILES = [
+    ("format-files", {"seq": 1, "type": "10-K", "doc": "filing-primary.htm", "size": 5000}),
+    ("format-files", {"seq": 2, "type": "EX-13", "doc": "filing-ex13.htm", "size": 1200}),
+    ("format-files", {"seq": 3, "type": "EX-13", "doc": "filing-ex13b.htm", "size": 900}),
+    ("format-files", {"seq": 4, "type": "EX-27", "doc": "filing-ex27.txt", "size": 700}),
+    ("format-files", {"seq": 5, "type": "GRAPHIC", "doc": "filing-graphic.jpg", "size": 300}),
+    ("format-files", {"seq": 6, "type": "", "doc": "0001000001-21-000001-index.htm", "size": 800}),
+    ("data-files", {"seq": 1, "type": "EX-101.INS", "doc": "filing-data.xml", "size": 2000}),
+    ("data-files", {"seq": 2, "type": "EX-13", "doc": "filing-ex13-data.htm", "size": 1500}),
+]
+
+FIXTURE_FETCH_SPECIMEN_FILING = {
+    "key": "1000002_2019",
+    "accession": "0001000002-19-000004",
+    "cik": "1000002",
+}
+
+# The probe specimen's proportions under fictional names: the
+# complete submission text file stands type-less and larger than
+# the sequence-one document, and the standing max-by-size rule
+# selects it as the primary — the candidate-set behaviour the
+# cure's record prices rather than chooses silently.
+FIXTURE_FETCH_SPECIMEN_FILES = [
+    {"seq": 1, "type": "10-K", "doc": "seq-one.txt", "size": 43000},
+    {"seq": 2, "type": "EX-27", "doc": "fds.txt", "size": 2000, "desc": "ARTICLE 5 FDS"},
+    {"doc": "0001000002-19-000004.txt", "size": 47000, "desc": "Complete submission text file"},
+    {"doc": "0001000002-19-000004.zip", "size": 27000, "desc": "Complete submission files archive"},
+]
+
+
+def _fixture_detail_payload(filing, grouped_files):
+    compact = filing["accession"].replace("-", "")
+    groups = {}
+    for group, entry in grouped_files:
+        entry = dict(entry)
+        entry["doc-href"] = (
+            f"https://www.sec.gov/Archives/edgar/data/"
+            f"{int(filing['cik']):010d}/{compact}/{entry['doc']}"
+        )
+        groups.setdefault(group, []).append(entry)
+    return {
+        "filingInfo": {"type": "10-K", "accno": filing["accession"]},
+        "filingDocs": {
+            group: {"files": files, "count": len(files)}
+            for group, files in groups.items()
+        },
+    }
+
+
+def _fixture_directory_payload(grouped_files):
+    return {
+        "directory": {
+            "item": [
+                {
+                    "name": entry["doc"],
+                    "type": entry.get("type", ""),
+                    "size": str(entry["size"]),
+                }
+                for _group, entry in grouped_files
+            ]
+        }
+    }
+
+
+def _stub_archives_get(index_payload, texts, requested):
+    body = json.dumps(index_payload).encode("utf-8")
+
+    def _get(url, user_agent=None):
+        requested.append(url)
+        if url.endswith("-index.json"):
+            return body
+        return texts[url.rsplit("/", 1)[-1]].encode("utf-8")
+
+    return _get
+
+
+def _fetch_with_payload(build_run_module, filing, payload):
+    requested = []
+    original = build_run_module._get
+    build_run_module._get = _stub_archives_get(
+        payload, FIXTURE_FETCH_TEXTS, requested
+    )
+    try:
+        return build_run_module.fetch_archives(filing), requested
+    finally:
+        build_run_module._get = original
+
+
+def check_index_fetch_shapes() -> list[str]:
+    """Step 4: the Archives fetch reads the -index.json payload in
+    either of its two shapes — the filing-detail shape (filingDocs)
+    and the classic directory shape as fallback — through the one
+    normalization, so the standing document selection (the primary,
+    the EX-13 exhibit) is the same selection over either shape's
+    candidates, each document fetched at its own URL: the entry's
+    doc-href verbatim on the detail shape, the Archives base plus
+    name on the directory shape. A payload in neither shape is
+    refused by name."""
+    problems = []
+    root = str(HOME.parent)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    import classifier.build_run as build_run_module
+
+    detail = _fixture_detail_payload(
+        FIXTURE_FETCH_FILING, FIXTURE_FETCH_DETAIL_FILES
+    )
+    documents, requested = _fetch_with_payload(
+        build_run_module, FIXTURE_FETCH_FILING, detail
+    )
+    selected = [(d["role"], d["name"]) for d in documents]
+    if selected != [
+        ("primary", "filing-primary.htm"),
+        ("ex13", "filing-ex13-data.htm"),
+    ]:
+        problems.append(
+            f"the detail shape selects {selected}, not the primary and "
+            "the largest EX-13 across both file groups"
+        )
+    for document in documents:
+        if document["text"] != FIXTURE_FETCH_TEXTS[document["name"]]:
+            problems.append(
+                f"{document['name']}: the fetched text is not its own"
+            )
+    href = (
+        "https://www.sec.gov/Archives/edgar/data/0001000001/"
+        "000100000121000001/filing-primary.htm"
+    )
+    if href not in requested:
+        problems.append("the detail shape's doc-href is not fetched verbatim")
+
+    directory = _fixture_directory_payload(FIXTURE_FETCH_DETAIL_FILES)
+    fallback_documents, _ = _fetch_with_payload(
+        build_run_module, FIXTURE_FETCH_FILING, directory
+    )
+    if fallback_documents != documents:
+        problems.append(
+            "the directory shape's selection differs from the detail "
+            "shape's over the equivalent candidate set"
+        )
+
+    specimen = _fixture_detail_payload(
+        FIXTURE_FETCH_SPECIMEN_FILING,
+        [("format-files", entry) for entry in FIXTURE_FETCH_SPECIMEN_FILES],
+    )
+    specimen_documents, _ = _fetch_with_payload(
+        build_run_module, FIXTURE_FETCH_SPECIMEN_FILING, specimen
+    )
+    if [(d["role"], d["name"]) for d in specimen_documents] != [
+        ("primary", "0001000002-19-000004.txt")
+    ]:
+        problems.append(
+            "the specimen-proportioned payload does not select the "
+            "complete submission text file as its primary"
+        )
+
+    try:
+        _fetch_with_payload(build_run_module, FIXTURE_FETCH_FILING, {})
+        problems.append("a payload in neither shape is not refused")
+    except RuntimeError as exc:
+        if "neither" not in str(exc):
+            problems.append(f"the shapeless payload's refusal is unnamed: {exc}")
+    try:
+        _fetch_with_payload(
+            build_run_module,
+            FIXTURE_FETCH_FILING,
+            _fixture_directory_payload(
+                [("format-files", {"type": "EX-13", "doc": "filing-ex13.htm", "size": 1200})]
+            ),
+        )
+        problems.append("a payload with no primary is not refused")
+    except RuntimeError as exc:
+        if "no primary document" not in str(exc):
+            problems.append(f"the primary-less refusal is unnamed: {exc}")
+    return problems
+
+
 _FIXTURE_ERAS = ["pre133", "fas133", "fas161", "offsetting", "asu2017"]
 
 
@@ -1876,6 +2077,7 @@ CHECKS = [
     ("fixture-index-build", 2, check_fixture_index_build),
     ("restored-parts-verdicts", 2, check_restored_parts_verdicts),
     ("index-build-verify", 4, check_index_build_verify),
+    ("index-fetch-shapes", 4, check_index_fetch_shapes),
     ("core-fixture-decisions", 5, check_core_fixture_decisions),
     ("forms-census-parity", 3, check_forms_census_parity),
     ("rounds-ledger-schema", 6, check_rounds_ledger_schema),
