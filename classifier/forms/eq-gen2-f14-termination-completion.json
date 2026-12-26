@@ -11,7 +11,20 @@
  "state_claim": "EXITED_YE",
  "pattern": {
   "form": "termination completion",
-  "content": "Completion termination form, EQ only (priced class restriction). Lane 10's priced termination forms (term.closure/completion/causation/s3); F14 stands at 4 cells per class."
+  "content": "Completion termination form, EQ only (priced class restriction). Lane 10's priced termination forms (term.closure/completion/causation/s3); F14 stands at 4 cells per class.",
+  "leaf": {
+   "legs": [],
+   "or_series": [
+    "completed equity forward settlement",
+    "equity swap matured and settled",
+    "accelerated share repurchase program completed",
+    "equity collar matured without renewal",
+    "equity derivative contract completed"
+   ],
+   "sentence": {
+    "fy_window": 2
+   }
+  }
  },
  "tags": [
   {
@@ -26,7 +39,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F14 (census/generator2-coverage.md \u00a73)",
+ "source": "generator2 family F14 (census/generator2-coverage.md \u00a73); bound in fork round-046-bind-16-f13-f4-f14-f7-gen-exited-and-nonuse (canonical or_series, 5 terms, claim EXITED_YE); no per-form price in the round's row (aggregate: EXITED_YE_bound 13 -> 23, fork frame FULL_8160_12SHARDS cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [

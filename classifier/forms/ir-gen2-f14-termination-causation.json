@@ -11,7 +11,20 @@
  "state_claim": "EXITED_YE",
  "pattern": {
   "form": "termination form: causation",
-  "content": "term.causation: causation termination form, IR only under the priced class restrictions"
+  "content": "term.causation: causation termination form, IR only under the priced class restrictions",
+  "leaf": {
+   "legs": [],
+   "or_series": [
+    "interest rate swap terminated upon repayment",
+    "swap terminated in connection with refinancing",
+    "interest rate hedge unwound upon debt extinguishment",
+    "terminated interest rate caps upon payoff",
+    "rate swap settled due to debt redemption"
+   ],
+   "sentence": {
+    "fy_window": 2
+   }
+  }
  },
  "tags": [
   {
@@ -26,7 +39,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family FF14 (census/generator2-coverage.md §3)",
+ "source": "generator2 family FF14 (census/generator2-coverage.md §3); bound in fork round-046-bind-16-f13-f4-f14-f7-gen-exited-and-nonuse (canonical or_series, 5 terms, claim EXITED_YE); no per-form price in the round's row (aggregate: EXITED_YE_bound 13 -> 23, fork frame FULL_8160_12SHARDS cached sentences)",
  "price": {},
  "status": "loose",
  "caveats": [
