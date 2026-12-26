@@ -20,7 +20,7 @@
             "in",
             "foreign"
           ],
-          "max_width": 6
+          "max_width": 3
         }
       ],
       "sentence": {
@@ -30,7 +30,22 @@
       "exclude_boilerplate": [
         "aoci_balance_sheet_line",
         "aoci_reclassification_policy",
-        "market_risk_item_heading"
+        "market_risk_item_heading",
+        "accounting_standard_summary",
+        "credit_agreement_definition",
+        "non_use_statement",
+        "policy_may_use",
+        "no_fx_hedging_policy",
+        "isda_swap_definition",
+        "hedge_documentation",
+        "designation_definition",
+        "immaterial_dismissal",
+        "off_balance_sheet_disclaimer",
+        "risk_factor_non_derivative_policy",
+        "speculative_trading_disclaimer"
+      ],
+      "exclude_temporal": [
+        "maturity_without_pit"
       ]
     }
   },
@@ -52,7 +67,7 @@
     }
   ],
   "specimens": [],
-  "source": "production face rule inventory: archive/production/rules/fx/forwards.py rule fx_v496_ep_fx_c_anti_synd (EFTSRule, post-excision standing face); bound in fork round-044-bind-all-18-remaining-class-active-ye-zero (EBetween(['investment', 'in', 'foreign'], max_width=6)); 15 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences; amended in fork round-054-bp-matrix-12-forms-zero-tp-21-fp (exclude_boilerplate [aoci_balance_sheet_line, aoci_reclassification_policy] bound; 4 FP removed (81 -> 77), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.5179 -> 0.5305); amended in fork round-058-bp6-exhaustion-2-forms-zero-tp-3-fp (exclude_boilerplate [market_risk_item_heading] bound; fp_cut=2, 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame))",
+  "source": "production face rule inventory: archive/production/rules/fx/forwards.py rule fx_v496_ep_fx_c_anti_synd (EFTSRule, post-excision standing face); bound in fork round-044-bind-all-18-remaining-class-active-ye-zero (EBetween(['investment', 'in', 'foreign'], max_width=6)); 15 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences; amended in fork round-054-bp-matrix-12-forms-zero-tp-21-fp (exclude_boilerplate [aoci_balance_sheet_line, aoci_reclassification_policy] bound; 4 FP removed (81 -> 77), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.5179 -> 0.5305); amended in fork round-058-bp6-exhaustion-2-forms-zero-tp-3-fp (exclude_boilerplate [market_risk_item_heading] bound; fp_cut=2, 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame)); amended in fork round-070-precision-tighten-6-demote-5-temporal-6 (EBetween max_width 6 -> 3; exclude_boilerplate gains accounting_standard_summary, credit_agreement_definition, non_use_statement, policy_may_use, no_fx_hedging_policy, isda_swap_definition, hedge_documentation, designation_definition, immaterial_dismissal, off_balance_sheet_disclaimer, risk_factor_non_derivative_policy, speculative_trading_disclaimer, list 3 -> 15; exclude_temporal [maturity_without_pit] bound; no fresh metric in the row (its prices, controls and top_offenders carried from round-069, declared on the row's face; re-pricing queued fork-side for its round 71 forced gate); the selecting face is the form's round-069 face FP 303, P 0.5402, fork frame n=8,330 full-scale)",
   "price": {},
   "status": "loose",
   "caveats": [
