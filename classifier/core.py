@@ -124,6 +124,24 @@ class _Filing:
         self.spans = sorted(record["section_spans"], key=lambda s: int(s["start"]))
         self._span_starts = [int(s["start"]) for s in self.spans]
         self.evaluator = LeafEvaluator.from_record(record, self.fiscal_year)
+        self._bp_cache: dict[tuple[str, ...], set[int]] = {}
+        self._tp_cache: dict[tuple[str, ...], set[int]] = {}
+
+    def boilerplate_excluded(self, labels) -> set[int]:
+        key = tuple(sorted(set(labels)))
+        cached = self._bp_cache.get(key)
+        if cached is None:
+            cached = boilerplate_sentence_indices(self.record, labels=key)
+            self._bp_cache[key] = cached
+        return cached
+
+    def temporal_excluded(self, modes) -> set[int]:
+        key = tuple(sorted(set(modes)))
+        cached = self._tp_cache.get(key)
+        if cached is None:
+            cached = temporal_sentence_indices(self.record, modes=key)
+            self._tp_cache[key] = cached
+        return cached
 
     def sentence_index(self, pos: int) -> int:
         return bisect_right(self._ends, pos)
@@ -328,6 +346,8 @@ def _evaluate_form(filing: _Filing, form) -> list[Match]:
         if query is None or not evaluator.eval_query(query):
             return []
         anchors = evaluator.query_anchor_positions(query)
+    if not anchors:
+        return []
     if binding.sections is not None:
         anchors = [
             p
@@ -337,22 +357,24 @@ def _evaluate_form(filing: _Filing, form) -> list[Match]:
                 or str(filing.section_of(p).get("kind", "")) in binding.sections
             )
         ]
+        if not anchors:
+            return []
     if binding.exclude_boilerplate:
-        bp_excluded = boilerplate_sentence_indices(
-            filing.record, labels=binding.exclude_boilerplate
-        )
+        bp_excluded = filing.boilerplate_excluded(binding.exclude_boilerplate)
         if bp_excluded:
             anchors = [
                 p for p in anchors if filing.sentence_index(p) not in bp_excluded
             ]
+            if not anchors:
+                return []
     if binding.exclude_temporal:
-        tp_excluded = temporal_sentence_indices(
-            filing.record, modes=binding.exclude_temporal
-        )
+        tp_excluded = filing.temporal_excluded(binding.exclude_temporal)
         if tp_excluded:
             anchors = [
                 p for p in anchors if filing.sentence_index(p) not in tp_excluded
             ]
+            if not anchors:
+                return []
     for negation in binding.negations:
         if not evaluator.eval_query(negation.query):
             continue
