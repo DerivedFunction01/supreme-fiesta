@@ -258,6 +258,34 @@ BOILERPLATE_CLASSES: dict[str, tuple[tuple[str, ...], ...]] = {
     "asc815_generic_hedge_rule": (
         ("for", "a", "derivative", "not", "designated", "as", "a", "hedging", "instrument"),
     ),
+    "cftc_mandatory_clearing_boilerplate": (
+        ("the", "cftc", "currently", "requires", "only", "a", "limited", "class", "of", "swap"),
+        ("currently", "swap", "dealers", "major", "swap", "participants", "commodity", "pools"),
+        ("cftc", "currently", "requires", "only"),
+        ("mandatory", "clearing", "and", "trade", "execution"),
+        ("major", "swap", "participants", "commodity", "pools"),
+        ("end", "user", "exception", "from", "mandatory", "clearing"),
+        ("dodd", "frank", "act", "swap", "clearing"),
+    ),
+    "credit_commitment_loc_boilerplate": (
+        ("standby", "letters", "of", "credit"),
+        ("commitments", "to", "extend", "credit"),
+        ("unused", "lines", "of", "credit"),
+        ("letters", "of", "credit", "and", "financial", "guarantees"),
+        ("commercial", "letters", "of", "credit"),
+        ("financial", "standby", "letters", "of", "credit"),
+        ("unfunded", "loan", "commitments"),
+    ),
+    "hypothetical_rate_sensitivity_boilerplate": (
+        ("hypothetical", "basis", "point"),
+        ("100", "basis", "point", "increase"),
+        ("100", "basis", "point", "decrease"),
+        ("200", "basis", "point", "increase"),
+        ("200", "basis", "point", "decrease"),
+        ("basis", "point", "change", "in", "interest", "rates"),
+        ("while", "we", "anticipate", "that", "adjustable", "rate", "loans"),
+        ("derivative", "financial", "instruments", "may", "include"),
+    ),
 }
 
 

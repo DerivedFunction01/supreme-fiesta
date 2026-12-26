@@ -26,7 +26,10 @@
    },
    "negations": [],
    "exclude_boilerplate": [
-    "equity_line_of_credit_boilerplate"
+    "equity_line_of_credit_boilerplate",
+    "credit_commitment_loc_boilerplate",
+    "receivables_credit_risk_concentration",
+    "cftc_mandatory_clearing_boilerplate"
    ]
   }
  },
@@ -55,7 +58,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F25 (census/generator2-coverage.md §3); bound in fork round-039-bind-8-gen2-between-forms (EBetween(['notional', 'amount', 'credit'], max_width=10); 3 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences); amended in fork round-054-bp-matrix-12-forms-zero-tp-21-fp (exclude_boilerplate [equity_line_of_credit_boilerplate] bound; 1 FP removed (22 -> 21), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.1538 -> 0.16)",
+ "source": "generator2 family F25 (census/generator2-coverage.md §3); bound in fork round-039-bind-8-gen2-between-forms (EBetween(['notional', 'amount', 'credit'], max_width=10); 3 TP / 0 FP / P=1.000, fork frame FULL_8326 cached sentences); amended in fork round-054-bp-matrix-12-forms-zero-tp-21-fp (exclude_boilerplate [equity_line_of_credit_boilerplate] bound; 1 FP removed (22 -> 21), 0 DEV TP lost, 0 OOS TP lost, fork frame n=2,147 (the R53 frame); form P 0.1538 -> 0.16); amended in fork round-073-bp3-cftc-loc-ratesens-full-8330 (exclude_boilerplate += [credit_commitment_loc_boilerplate, receivables_credit_risk_concentration, cftc_mandatory_clearing_boilerplate]; the round prices its seven wirings jointly at FP -66 / TP -5, fork frame n=8,330 full-scale, no per-wiring figure in the row)",
  "price": {},
  "status": "loose",
  "caveats": [
