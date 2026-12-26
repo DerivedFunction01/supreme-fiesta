@@ -11,7 +11,19 @@
  "state_claim": "UNSPLIT_MENTION",
  "pattern": {
   "form": "issuer instrument, equity-classified",
-  "content": "An equity-classified issued warrant is an issuer instrument asserting no derivative position (side and classification facts, R-B2 v4 + R-B10). EQ 4 cells."
+  "content": "An equity-classified issued warrant is an issuer instrument asserting no derivative position (side and classification facts, R-B2 v4 + R-B10). EQ 4 cells.",
+  "leaf": {
+   "legs": [],
+   "or_series": [
+    "indexed to the company's own",
+    "indexed to our own",
+    "classified as equity",
+    "classified in equity",
+    "classified within equity",
+    "permanent equity"
+   ],
+   "sentence": {}
+  }
  },
  "tags": [
   {
@@ -30,7 +42,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F17 (census/generator2-coverage.md \u00a73)",
+ "source": "generator2 family F17 (census/generator2-coverage.md \u00a73); bound in fork round-060-bind-10-gen2-usm-cp-cr-eq (or_series [\"indexed to the company's own\", 'indexed to our own', 'classified as equity', 'classified in equity', 'classified within equity', 'permanent equity'], legs empty); priced ground at the round's grain is the live USM verification on the fork's n=2,100 md5%4==0 intersection pool (197 non-dedup doc firings, fork frame); the round carries no per-form price (its prices block stands carried from the R59 forced gate) and the form's price on our drawn face is the campaign's act",
  "price": {},
  "status": "loose",
  "caveats": [

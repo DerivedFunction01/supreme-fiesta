@@ -11,7 +11,20 @@
  "state_claim": "UNSPLIT_MENTION",
  "pattern": {
   "form": "issuer mined addition: preferred-unit warrants",
-  "content": "Preferred-unit warrants: warrants issued with convertible preferred stock as one leg of a unit issued for cash (issuer mined additions 3/3)."
+  "content": "Preferred-unit warrants: warrants issued with convertible preferred stock as one leg of a unit issued for cash (issuer mined additions 3/3).",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "preferred",
+      "stock",
+      "warrants"
+     ],
+     "max_width": 8
+    }
+   ],
+   "sentence": {}
+  }
  },
  "tags": [
   {
@@ -30,7 +43,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 6m mined constructions (census/generator2-coverage.md \u00a76)",
+ "source": "generator2 6m mined constructions (census/generator2-coverage.md \u00a76); bound in fork round-060-bind-10-gen2-usm-cp-cr-eq (EBetween(['preferred', 'stock', 'warrants'], max_width=8), no or_series); priced ground at the round's grain is the live USM verification on the fork's n=2,100 md5%4==0 intersection pool (232 non-dedup doc firings, fork frame); the round carries no per-form price (its prices block stands carried from the R59 forced gate) and the form's price on our drawn face is the campaign's act",
  "price": {},
  "status": "loose",
  "caveats": [

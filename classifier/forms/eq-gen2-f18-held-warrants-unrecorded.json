@@ -11,7 +11,26 @@
  "state_claim": "UNSPLIT_MENTION",
  "pattern": {
   "form": "held warrants, unrecorded",
-  "content": "The unrecorded member of the recorded/unrecorded held-warrant pair; EQ 2 cells."
+  "content": "The unrecorded member of the recorded/unrecorded held-warrant pair; EQ 2 cells.",
+  "leaf": {
+   "legs": [
+    {
+     "between": [
+      "warrants",
+      "to",
+      "purchase"
+     ],
+     "max_width": 4
+    }
+   ],
+   "or_series": [
+    "not recorded",
+    "not recognized",
+    "carried at cost",
+    "unrecorded"
+   ],
+   "sentence": {}
+  }
  },
  "tags": [
   {
@@ -30,7 +49,7 @@
  "dictionary": null,
  "slots": null,
  "specimens": [],
- "source": "generator2 family F18 (census/generator2-coverage.md \u00a73)",
+ "source": "generator2 family F18 (census/generator2-coverage.md \u00a73); bound in fork round-060-bind-10-gen2-usm-cp-cr-eq (EBetween(['warrants', 'to', 'purchase'], max_width=4) with or_series ['not recorded', 'not recognized', 'carried at cost', 'unrecorded']); priced ground at the round's grain is the live USM verification on the fork's n=2,100 md5%4==0 intersection pool (0 doc firings \u2014 bound-but-inert on the fork's face, the round naming no per-form retest for it); the round carries no per-form price (its prices block stands carried from the R59 forced gate) and the form's price on our drawn face is the campaign's act",
  "price": {},
  "status": "loose",
  "caveats": [
