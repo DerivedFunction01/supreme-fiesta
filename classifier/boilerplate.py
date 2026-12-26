@@ -43,6 +43,7 @@ BOILERPLATE_CLASSES: dict[str, tuple[tuple[str, ...], ...]] = {
         ("may", "enter", "into"),
         ("from", "time", "to", "time", "may"),
         ("retain", "the", "flexibility"),
+        ('may', 'periodically', 'enter', 'into'),
     ),
     "equity_comp_plan": (
         ("equity", "plan"),
@@ -150,6 +151,11 @@ BOILERPLATE_CLASSES: dict[str, tuple[tuple[str, ...], ...]] = {
         ("other", "foreign", "hedging", "arrangements"),
         ("have", "not", "entered", "into"),
         ('had', 'no', 'interest', 'rate'),
+        ('no', 'forward', 'exchange', 'contracts', 'outstanding'),
+        ('no', 'foreign', 'exchange', 'contracts', 'outstanding'),
+        ('no', 'open', 'foreign', 'exchange', 'contracts'),
+        ('do', 'not', 'currently', 'use', 'derivative'),
+        ('had', 'no', 'interest', 'rate', 'swaps'),
     ),
     "speculative_trading_disclaimer": (
         ("trading", "or", "other", "speculative", "purposes"),
@@ -177,6 +183,25 @@ BOILERPLATE_CLASSES: dict[str, tuple[tuple[str, ...], ...]] = {
     ),
     "aoci_balance_sheet_line": (
         ("accumulated", "other", "comprehensive", "loss"),
+    ),
+    "cds_market_indicator_reference": (
+        ('credit', 'default', 'swap', 'spread'),
+        ('credit', 'default', 'swap', 'rates'),
+        ('credit', 'default', 'swap', 'pricing'),
+        ('five', 'year', 'credit', 'default', 'swap'),
+        ('cds', 'spreads'),
+        ('cds', 'spread'),
+    ),
+    "embedded_derivative_standard_summary": (
+        ('hybrid', 'contracts', 'that', 'contain', 'features'),
+        ('properly', 'identified', 'all', 'derivative', 'instruments'),
+        ('separate', 'accounting', 'for', 'the', 'host', 'contract'),
+        ('133', 'applies', 'to', 'derivatives', 'embedded'),
+        ('applies', 'to', 'derivatives', 'embedded', 'in', 'other', 'contracts'),
+    ),
+    "arm_loan_cap_boilerplate": (
+        ('interest', 'rate', 'cap', 'with', 'a', 'lifetime', 'cap'),
+        ('annual', 'interest', 'rate', 'cap'),
     ),
 }
 
