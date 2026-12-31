@@ -774,6 +774,19 @@ def _resolved_row(**fields):
     return catalog_mod.validate_row(row)
 
 
+@requires_package
+def test_broker_fetcher_user_agent_passes_the_package_validation():
+    """The fetcher's standing user agent passes the published
+    package's own client validation: BrokerFetcher.start constructs
+    SecHttpClient with the module constant, the fetcher-start leg
+    that died live when the constant stood in a form the package
+    refuses."""
+    from edgar_sec.infra.sec_http.client import SecHttpClient
+
+    client = SecHttpClient(user_agent=build_mod.USER_AGENT)
+    assert client.headers["User-Agent"] == build_mod.USER_AGENT
+
+
 def test_broker_fetcher_acquires_a_direct_primary():
     row = _resolved_row()
     client = _FakeBrokerClient({row["archive_url"]: _ok(b"body")})
