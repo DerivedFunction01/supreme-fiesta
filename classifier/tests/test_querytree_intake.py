@@ -116,7 +116,6 @@ def _fixture_hit_store(root):
     from corpus.consumer import build as consumer_build
     from corpus.consumer import read as read_mod
     from corpus.producer import build as producer_build
-    from corpus.producer import fetch as fetch_mod
 
     lists_dir, set_hash = _write_lists(root)
     src = root / "src"
@@ -125,7 +124,7 @@ def _fixture_hit_store(root):
     (folder / "filing.htm").write_text(BODY)
     corpus_dir = root / "corpus"
     producer_build.build_corpus(
-        ROWS, fetch_mod.LocalFetcher(src), corpus_dir,
+        ROWS, producer_build.LocalFetcher(src), corpus_dir,
         cleaner=_double_clean)
     hit_root = root / "hitcache"
     record = consumer_build.build_hit_store(
