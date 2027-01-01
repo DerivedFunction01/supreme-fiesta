@@ -92,6 +92,40 @@ def _tokens(text):
     return TOK.findall(text.lower())
 
 
+def negation_match_form(neg):
+    """One negation entry's match form, flattened from its
+    authored shape. The store authors a negation as legs plus
+    an or_series of subject terms: the legs carry the non-use
+    phrase (phrase legs tokenized, token legs as single
+    tokens), the or_series carries the subjects the phrase
+    negates, and the reported phrase text is the legs' own
+    text joined. This is the one place that shape is
+    flattened; every negation consumer reads through here."""
+    patterns = []
+    subjects = []
+    texts = []
+    for leg in neg.get("legs") or []:
+        kind = leg.get("kind")
+        if kind == "phrase":
+            if leg.get("phrase"):
+                texts.append(leg["phrase"])
+            words = tuple(_tokens(leg.get("phrase") or ""))
+            if words:
+                patterns.append(words)
+        elif kind == "token":
+            if leg.get("token"):
+                texts.append(leg["token"])
+            token = (leg.get("token") or "").lower()
+            if token:
+                patterns.append((token,))
+    for term in neg.get("or_series") or []:
+        if isinstance(term, str):
+            words = tuple(_tokens(term))
+            if words:
+                subjects.append(words)
+    return patterns, subjects, " ".join(texts) or None
+
+
 def _node_matcher(node, legs=True, negations=True):
     """One Matcher over the node's leg and negation patterns in
     the screen stream, or None when the node carries no non-empty
@@ -114,9 +148,11 @@ def _node_matcher(node, legs=True, negations=True):
                 patterns[f"leg{i}"] = (leg["token"].lower(),)
     if negations:
         for j, neg in enumerate(node.get("negations") or []):
-            words = tuple(_tokens(neg.get("phrase") or ""))
-            if words:
-                patterns[f"neg{j}"] = words
+            phrases, subjects, _text = negation_match_form(neg)
+            for k, words in enumerate(phrases):
+                patterns[f"neg{j}p{k}"] = words
+            for k, words in enumerate(subjects):
+                patterns[f"neg{j}s{k}"] = words
     if not patterns:
         return None
     return trie_mod.Matcher("screen", patterns)
@@ -183,6 +219,26 @@ def fire_legs(node, sentence):
                       _node_matcher(node, negations=False))
 
 
+def fire_or_series(node, sentence):
+    """Whether any of the node's or_series terms matches the
+    sentence as a phrase, in the screen stream. The or_series
+    is the node's alternate positive form: the asserting
+    forms carry it with no legs at all, so a legs-only read
+    never fires them."""
+    patterns = {}
+    for i, term in enumerate(node.get("or_series") or []):
+        if isinstance(term, str):
+            words = tuple(_tokens(term))
+            if words:
+                patterns[f"ors{i}"] = words
+    if not patterns:
+        return False
+    from . import trie as trie_mod
+    matcher = trie_mod.Matcher("screen", patterns)
+    toks, _offsets = trie_mod.tokenize("screen", sentence)
+    return any(True for _ in matcher.match(toks))
+
+
 def _negation_outcomes(node, sentence, leg_outcomes, matcher):
     from . import trie as trie_mod
     toks, _offsets = trie_mod.tokenize("screen", sentence)
@@ -190,23 +246,31 @@ def _negation_outcomes(node, sentence, leg_outcomes, matcher):
     spans = [o["span"] for o in leg_outcomes if o.get("span") is not None]
     out = []
     for j, neg in enumerate(node.get("negations") or []):
-        # A negation phrase whose tokenization is empty stands
-        # guarded in the standing form: it is no pattern here,
-        # so its start list is empty and it vetoes nothing.
-        starts = hits.get(f"neg{j}", [])
+        # A negation whose legs tokenize empty stands guarded
+        # in the standing form: it is no pattern here, so its
+        # start list is empty and it vetoes nothing. A negation
+        # carrying subject terms matches only where one of
+        # them also stands in the sentence; a negation without
+        # subjects matches on its phrase alone.
+        phrases, subjects, phrase_text = negation_match_form(neg)
+        starts = []
+        for k in range(len(phrases)):
+            starts.extend(hits.get(f"neg{j}p{k}", []))
+        subject_present = not subjects or any(
+            hits.get(f"neg{j}s{k}") for k in range(len(subjects)))
         scope = neg.get("scope")
         if scope == "sentence":
-            veto = bool(starts)
+            veto = bool(starts) and subject_present
             basis = "presence in sentence"
         elif scope == "local_window":
             width = neg.get("width") or 12
-            veto = any(abs(s - sp) <= width
-                       for s in starts for sp in spans)
+            veto = subject_present and any(
+                abs(s - sp) <= width for s in starts for sp in spans)
             basis = "presence within width of a fired span"
         else:
             veto = False
             basis = "not-evaluated: no section structure"
-        out.append({"phrase": neg.get("phrase"), "scope": scope,
+        out.append({"phrase": phrase_text, "scope": scope,
                     "veto": veto, "basis": basis})
     name = node.get("context_set")
     if name:

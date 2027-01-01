@@ -11,6 +11,7 @@ from ..boilerplate import BOILERPLATE_CLASSES
 from . import anchors as anchors_mod
 from . import dbingest
 from . import dbread
+from . import screen as screen_mod
 from .store import node_hash
 
 CLAIMS = ["ACTIVE_YE", "EXITED_YE", "EXPLICIT_NONE", "UNSPLIT_MENTION"]
@@ -45,12 +46,13 @@ def direction_of(parent, cand):
     if prop == "surface_form":
         return "neutral"
     if prop == "negation_scope":
-        old = {n.get("phrase"): n.get("scope")
+        old = {screen_mod.negation_match_form(n)[2]: n.get("scope")
                for n in parent.get("negations") or []}
         for neg in cand.get("negations") or []:
-            if old.get(neg.get("phrase")) != neg.get("scope"):
+            key = screen_mod.negation_match_form(neg)[2]
+            if old.get(key) != neg.get("scope"):
                 return ("tightening" if SCOPE_RANK[neg["scope"]]
-                        < SCOPE_RANK[old[neg.get("phrase")]]
+                        < SCOPE_RANK[old[key]]
                         else "widening")
         return "neutral"
     if prop == "leg_kind":

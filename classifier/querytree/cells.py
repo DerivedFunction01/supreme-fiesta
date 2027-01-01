@@ -363,6 +363,8 @@ class ClaimService:
             fired = any(o["outcome"] == "in-sentence"
                         and o.get("threshold_met", True)
                         for o in outcomes)
+            if not fired:
+                fired = screen_mod.fire_or_series(node, body)
         join = node.get("join")
         if fired and join:
             toks = set(screen_mod._tokens(body))

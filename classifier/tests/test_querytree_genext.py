@@ -22,9 +22,12 @@ def test_scope_pair_prices_differently_on_a_planted_fixture():
                 "era_branches": ["fas161"],
                 "legs": [{"kind": "phrase",
                           "phrase": "interest rate swaps"}],
-                "negations": [{"phrase": "never hedges",
-                               "scope": "sentence"}]}
-        far = dict(base, negations=[{"phrase": "never hedges",
+                "negations": [{"legs": [{"kind": "phrase",
+                                         "phrase": "never hedges"}],
+                               "or_series": [], "scope": "sentence"}]}
+        far = dict(base, negations=[{"legs": [{"kind": "phrase",
+                                              "phrase": "never hedges"}],
+                                     "or_series": [],
                                      "scope": "local_window",
                                      "width": 3}])
         a = screen_mod.screen([base], [sentence], vocab)[0]

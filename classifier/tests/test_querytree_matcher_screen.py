@@ -108,8 +108,8 @@ def test_multi_leg_node_reports_each_leg_in_order():
 
 
 def test_negation_sentence_scope_veto():
-    node = {"negations": [{"phrase": "harbor guild",
-                           "scope": "sentence"}]}
+    node = {"negations": [{"legs": [{"kind": "phrase", "phrase": "harbor guild"}],
+                           "or_series": [], "scope": "sentence"}]}
     assert screen_mod.negation_outcomes(
         node, "The harbor guild meets at dawn.", []) == [
         {"phrase": "harbor guild", "scope": "sentence",
@@ -117,8 +117,8 @@ def test_negation_sentence_scope_veto():
 
 
 def test_negation_sentence_scope_no_veto():
-    node = {"negations": [{"phrase": "storm warning",
-                           "scope": "sentence"}]}
+    node = {"negations": [{"legs": [{"kind": "phrase", "phrase": "storm warning"}],
+                           "or_series": [], "scope": "sentence"}]}
     assert screen_mod.negation_outcomes(
         node, "The harbor guild meets at dawn.", []) == [
         {"phrase": "storm warning", "scope": "sentence",
@@ -128,8 +128,8 @@ def test_negation_sentence_scope_no_veto():
 def test_negation_local_window_veto_inside_width():
     # The negation starts at token 3 and the fired leg span is 0;
     # distance 3 is within width 3.
-    node = {"negations": [{"phrase": "storm warning",
-                           "scope": "local_window", "width": 3}]}
+    node = {"negations": [{"legs": [{"kind": "phrase", "phrase": "storm warning"}],
+                           "or_series": [], "scope": "local_window", "width": 3}]}
     assert screen_mod.negation_outcomes(node, LOCAL, LEG_SPAN0) == [
         {"phrase": "storm warning", "scope": "local_window",
          "veto": True,
@@ -137,8 +137,8 @@ def test_negation_local_window_veto_inside_width():
 
 
 def test_negation_local_window_no_veto_outside_width():
-    node = {"negations": [{"phrase": "storm warning",
-                           "scope": "local_window", "width": 2}]}
+    node = {"negations": [{"legs": [{"kind": "phrase", "phrase": "storm warning"}],
+                           "or_series": [], "scope": "local_window", "width": 2}]}
     assert screen_mod.negation_outcomes(node, LOCAL, LEG_SPAN0) == [
         {"phrase": "storm warning", "scope": "local_window",
          "veto": False,
@@ -146,8 +146,8 @@ def test_negation_local_window_no_veto_outside_width():
 
 
 def test_negation_section_scope_not_evaluated():
-    node = {"negations": [{"phrase": "harbor lights",
-                           "scope": "section"}]}
+    node = {"negations": [{"legs": [{"kind": "phrase", "phrase": "harbor lights"}],
+                           "or_series": [], "scope": "section"}]}
     assert screen_mod.negation_outcomes(node, LOCAL, LEG_SPAN0) == [
         {"phrase": "harbor lights", "scope": "section",
          "veto": False,
@@ -157,7 +157,8 @@ def test_negation_section_scope_not_evaluated():
 def test_empty_negation_phrase_edge():
     # The phrase "!!!" tokenizes to nothing; the standing form
     # guards it to no starts, so it vetoes nothing.
-    node = {"negations": [{"phrase": "!!!", "scope": "sentence"}]}
+    node = {"negations": [{"legs": [{"kind": "phrase", "phrase": "!!!"}],
+                           "or_series": [], "scope": "sentence"}]}
     assert screen_mod.negation_outcomes(node, LOCAL, LEG_SPAN0) == [
         {"phrase": "!!!", "scope": "sentence", "veto": False,
          "basis": "presence in sentence"}]
