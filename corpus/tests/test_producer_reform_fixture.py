@@ -954,6 +954,41 @@ def test_build_resume_never_refetches_a_recorded_failure(tmp_path):
     assert resumed["total_rows"] == 2
 
 
+def test_build_covered_rows_close_the_three_class_account(tmp_path):
+    src = _fixture_tree(tmp_path)
+    out = tmp_path / "corpus"
+    fetcher = _ClassFailingFetcher(src, {
+        ROWS[1]["accession"]: build_mod.FetchFailure(
+            "http", "broker http_not_found, status 404"),
+    })
+    # A planted overlap: each row stands twice in the build's
+    # input, so the second copy of the built row and the second
+    # copy of the failed row are covered when reached.
+    rows = [ROWS[0], ROWS[1], dict(ROWS[0]), dict(ROWS[1])]
+    manifest = build_mod.build_corpus(
+        rows, fetcher, out, cleaner=_double_clean)
+    assert manifest["total_rows"] == 1
+    assert manifest["fetch_failures"]["count"] == 1
+    assert manifest["covered_rows"] == {
+        "count": 2,
+        "accessions": [ROWS[0]["accession"], ROWS[1]["accession"]],
+    }
+    # The build's account closes in three classes.
+    assert (
+        manifest["total_rows"] + manifest["fetch_failures"]["count"]
+        + manifest["covered_rows"]["count"]
+    ) == len(rows)
+    # A resumed build over the same input fetches nothing and
+    # states every row as its own covered record.
+    fetcher.fetched.clear()
+    resumed = build_mod.build_corpus(
+        rows, fetcher, out, cleaner=_double_clean)
+    assert fetcher.fetched == []
+    assert resumed["covered_rows"]["count"] == len(rows)
+    assert resumed["total_rows"] == 1
+    assert resumed["fetch_failures"]["count"] == 1
+
+
 def test_build_retry_failed_refetches_and_clears_the_entry(tmp_path):
     src = _fixture_tree(tmp_path)
     out = tmp_path / "corpus"

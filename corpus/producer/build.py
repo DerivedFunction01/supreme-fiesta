@@ -482,6 +482,19 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
     intake rows the build accounts for, each term read from its own
     record. Neither record is part of the corpus identity, which
     names the built content.
+
+    The manifest also carries this build's covered record under
+    "covered_rows": the count and the accessions, one entry per
+    row in first-seen order, of the rows this build was given
+    whose accession already stood covered when the row was
+    reached (by a standing part, by the standing fetch-failure
+    record, or by a row built or failed earlier in this same
+    build). Such a row is neither built nor failed by this build,
+    and without the record it closes no account. The record is
+    the writing build's own, never merged: a resumed build
+    replaces it with its own covered rows. Per build, the account
+    closes in three classes: rows given = rows newly built +
+    rows newly failed + covered rows.
     """
     out_dir = pathlib.Path(out_dir)
     (out_dir / "parts").mkdir(parents=True, exist_ok=True)
@@ -515,8 +528,10 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
         )
         buffer.clear()
 
+    covered_rows = []
     for row in rows:
         if row["accession"] in covered:
+            covered_rows.append(row["accession"])
             continue
         try:
             record = record_for(row, fetcher, cleaner, raw_sink)
@@ -549,6 +564,10 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
         "fetch_failures": {
             "count": len(failure_entries),
             "entries": failure_entries,
+        },
+        "covered_rows": {
+            "count": len(covered_rows),
+            "accessions": covered_rows,
         },
     }
     (out_dir / spec["manifest_path"]).write_text(
