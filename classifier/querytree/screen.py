@@ -92,6 +92,115 @@ def _tokens(text):
     return TOK.findall(text.lower())
 
 
+_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"\u201c])")
+_DATE_TOKEN = re.compile(r"^(?:19[8-9]\d|20[0-2]\d)$")
+_AMOUNT_CONTEXT = frozenset({
+    "notional", "amount", "amounts", "value", "values", "fair",
+    "aggregate", "principal", "balance", "balances"})
+
+
+def split_statements(body):
+    """The body's statements, in order, split on the corpus's
+    own sentence form (the producer tokenizer's split, mirrored
+    here: sentence-final punctuation, whitespace, a capital or
+    digit opening; whitespace collapsed first)."""
+    flat = re.sub(r"\s+", " ", body).strip()
+    if not flat:
+        return []
+    return [part.strip() for part in _SENTENCE_RE.split(flat)
+            if part.strip()]
+
+
+def amount_carrying(sentence):
+    """Whether a statement carries an amount: at least one
+    numeric token that is not a date token, in amount context
+    (a notional, amount, value, fair value, aggregate,
+    principal or balance term). A bare date or count is not an
+    amount: a table caption dated December 31 carries a day
+    number and no amount, and does not speak to a position's
+    size."""
+    toks = _tokens(sentence)
+    if not any(t in _AMOUNT_CONTEXT for t in toks):
+        return False
+    return any(t.isdigit() and not _DATE_TOKEN.match(t)
+               for t in toks)
+
+
+def zero_statement(sentence):
+    """Whether a statement is an explicit-zero statement: it
+    carries at least one numeric token, every numeric token is
+    all zeros, and it carries amount context (a notional,
+    amount, value, fair value, aggregate, principal or balance
+    term). A four-digit year token in the era range is a date,
+    not an amount, and does not count either way. An explicit
+    zero states the size of a position as none; it is the
+    panel's zero face, read apart from a use claim."""
+    toks = _tokens(sentence)
+    numerics = [t for t in toks
+                if t.isdigit() and not _DATE_TOKEN.match(t)]
+    if not numerics:
+        return False
+    if any(set(t) != {"0"} for t in numerics):
+        return False
+    return any(t in _AMOUNT_CONTEXT for t in toks)
+
+
+_TERMINATED_RES = [re.compile(p) for p in (
+    r"\bterminat\w*\b", r"\bno longer outstanding\b",
+    r"\bwere settled and closed\b", r"\bhas been terminated\b")]
+_NONE_RES = [re.compile(p) for p in (
+    r"\bdid not\b", r"\bdoes not\b", r"\bdo not\b",
+    r"\bhas not\b", r"\bhave not\b", r"\bnever (used|entered|held)\b",
+    r"\bnot (use|hold|enter into|entered into)\b",
+    r"\bno\b[^.]{0,60}\boutstanding\b", r"\bnot outstanding\b",
+    r"\bnone (were|was|are|is) outstanding\b")]
+_POTENTIAL_RES = [re.compile(p) for p in (
+    r"\bmay (enter into|use|hold|engage in)\b",
+    r"\bmay from time to time\b", r"\bfrom time to time\b",
+    r"\bmight enter into\b")]
+
+
+def statement_force(sentence, bp_labels=()):
+    """One statement's force in a document's sequence, from
+    recognizers over its text and the boilerplate tagger's
+    labels for it. Precedence: terminated, then none, then
+    potential, else present. Prose has order: a potential
+    statement (a firm may use an instrument from time to time)
+    is not a use, and a later explicit statement supersedes an
+    earlier potential or generic one."""
+    low = sentence.lower()
+    if any(r.search(low) for r in _TERMINATED_RES):
+        return "terminated"
+    if ("non_use_statement" in bp_labels
+            or any(r.search(low) for r in _NONE_RES)):
+        return "none"
+    if ("policy_may_use" in bp_labels
+            or any(r.search(low) for r in _POTENTIAL_RES)):
+        return "potential"
+    return "present"
+
+
+def resolve_sequence(forces):
+    """The end state of a statement sequence: the last explicit
+    statement governs (present reads ACTIVE, none reads NONE,
+    terminated reads EXITED); a sequence of potentials only
+    reads POTENTIAL_ONLY, which is not a use; an empty sequence
+    reads None (no statement stands for the class)."""
+    state = None
+    seen = False
+    for force in forces:
+        seen = True
+        if force == "present":
+            state = "ACTIVE"
+        elif force == "none":
+            state = "NONE"
+        elif force == "terminated":
+            state = "EXITED"
+    if not seen:
+        return None
+    return state or "POTENTIAL_ONLY"
+
+
 def negation_match_form(neg):
     """One negation entry's match form, flattened from its
     authored shape. The store authors a negation as legs plus

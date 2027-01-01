@@ -370,7 +370,136 @@ class ClaimService:
             toks = set(screen_mod._tokens(body))
             fired = join["anchor"] in toks \
                 and join["other"] in toks
+        if fired and self.zero_claim(node, doc):
+            fired = False
         return fired
+
+    def zero_claim(self, node, doc):
+        """Whether the node's claim in the document rests on
+        explicit-zero statements: the document states a zero
+        position for the node's claim, the EXPLICIT_ZERO face.
+        A zero statement is not a use, so an ACTIVE_YE node
+        whose amount-carrying fire is entirely zero does not
+        claim (see _evaluate); this face records the reading
+        itself. Non-ACTIVE_YE nodes carry no zero face."""
+        if node.get("state_claim") != "ACTIVE_YE":
+            return False
+        cache = getattr(self.context, "zero_cache", None)
+        if cache is None:
+            cache = self.context.zero_cache = {}
+        key = (self.claim_key(node), doc)
+        if key in cache:
+            return cache[key]
+        body = self.bodies.get(doc)
+        result = False
+        if body:
+            statements = screen_mod.split_statements(body)
+            firing = []
+            for stmt in statements:
+                if node.get("pattern_widths"):
+                    hit = _pattern_claims(node, stmt)
+                else:
+                    outcomes = screen_mod.fire_legs(node, stmt)
+                    hit = any(o["outcome"] == "in-sentence"
+                              and o.get("threshold_met", True)
+                              for o in outcomes)
+                    if not hit:
+                        hit = screen_mod.fire_or_series(
+                            node, stmt)
+                if hit:
+                    firing.append(stmt)
+            # Only amount-carrying statements speak to a
+            # position's size: a caption or a narrative
+            # statement with no amount neither confirms nor
+            # denies one. The zero reading stands when at
+            # least one amount-carrying statement fires and
+            # every amount-carrying firing statement is zero.
+            amount_firing = [
+                s for s in firing
+                if screen_mod.amount_carrying(s)]
+            if amount_firing:
+                result = all(screen_mod.zero_statement(s)
+                             for s in amount_firing)
+            else:
+                # A body-grain fire (a pattern or join node)
+                # may rest on no single statement; it reads
+                # zero when the document's amount-carrying
+                # statements are all zero and it fires at body
+                # grain at all.
+                amount_all = [
+                    s for s in statements
+                    if screen_mod.amount_carrying(s)]
+                if amount_all and all(
+                        screen_mod.zero_statement(s)
+                        for s in amount_all):
+                    outcomes = screen_mod.fire_legs(node, body)
+                    fired = any(
+                        o["outcome"] == "in-sentence"
+                        and o.get("threshold_met", True)
+                        for o in outcomes)
+                    if not fired:
+                        fired = screen_mod.fire_or_series(
+                            node, body)
+                    if not fired and node.get("pattern_widths"):
+                        fired = _pattern_claims(node, body)
+                    join = node.get("join")
+                    if fired and join:
+                        toks = set(screen_mod._tokens(body))
+                        fired = join["anchor"] in toks \
+                            and join["other"] in toks
+                    result = bool(fired)
+        cache[key] = result
+        return result
+
+    def resolve_document(self, nodes, doc, sentences,
+                         labels_of=None):
+        """The ordering cascade over one document: per risk
+        class, the statement sequence in reading order, resolved
+        by screen.resolve_sequence. The sequence reads every
+        sentence a node of the class fires on: statement
+        visibility is not claim admission, so no partition or
+        filter stands between the sequence and the document's
+        statements (a terminated statement the partition would
+        not admit for a claim still ends the class's sequence).
+        labels_of(sentence_index) supplies the boilerplate
+        tagger's labels for a sentence, or None. Returns
+        {risk_class: end_state} for the classes carrying at
+        least one statement."""
+        if labels_of is None:
+            labels_of = lambda _i: ()
+        per_class = {}
+        for node in nodes:
+            cls = node.get("risk_class")
+            if not cls:
+                continue
+            for idx, stmt in enumerate(sentences):
+                if node.get("pattern_widths"):
+                    hit = _pattern_claims(node, stmt)
+                else:
+                    outcomes = screen_mod.fire_legs(node, stmt)
+                    hit = any(o["outcome"] == "in-sentence"
+                              and o.get("threshold_met", True)
+                              for o in outcomes)
+                    if not hit:
+                        hit = screen_mod.fire_or_series(
+                            node, stmt)
+                    if hit:
+                        negs = screen_mod.negation_outcomes(
+                            node, stmt, outcomes)
+                        if any(o["veto"] for o in negs):
+                            hit = False
+                if hit:
+                    per_class.setdefault(cls, []).append(
+                        (idx, screen_mod.statement_force(
+                            stmt, labels_of(idx))))
+        out = {}
+        for cls, seq in per_class.items():
+            seq.sort()
+            state = screen_mod.resolve_sequence(
+                [force for _idx, force in seq])
+            if state is not None:
+                out[cls] = state
+        return out
 
     def claims_of(self, node_set):
         """The union of documents a node set claims, for the
