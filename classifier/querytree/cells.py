@@ -10,6 +10,7 @@ from . import dbingest
 from . import dbread
 from . import dbstate
 from . import patterns as patterns_mod
+from . import pool as pool_mod
 from . import price as price_mod
 from . import screen as screen_mod
 
@@ -463,6 +464,88 @@ class ClaimService:
             if state is not None:
                 out[cls] = state
         return out
+
+    def evaluate_partitioned(self, node, doc, pool=None,
+                             excluded_families=None,
+                             bp_labels_of=None, reason_tags_of=None,
+                             section_pairs=None):
+        """Evaluate one node over a document's tag-partitioned pool
+        and Option C view. Reads only the node's own partition and
+        applies the node's exclude_boilerplate list in-tree. Returns
+        (fired, partition_hits)."""
+        if pool is None:
+            body = self.bodies.get(doc)
+            if not body:
+                return False, {p: [] for p in pool_mod.admitted_partitions(
+                    node.get("state_claim"))}
+            pool = pool_mod.build_pool(
+                body,
+                bp_labels_of=bp_labels_of,
+                reason_tags_of=reason_tags_of,
+                section_pairs=section_pairs,
+                excluded_families=excluded_families or (),
+            )
+        admitted = pool_mod.admitted_partitions(node.get("state_claim"))
+        view = pool_mod.view_pool(pool, excluded_families=excluded_families)
+        statements = [e["text"] for e in pool]
+        sections = [e.get("section") for e in pool]
+        has_sections = any(s is not None for s in sections)
+        partition_hits = {p: [] for p in admitted}
+        for entry in view:
+            if entry["partition"] not in admitted:
+                continue
+            if pool_mod.sentence_excluded_for_node(entry, node):
+                continue
+            stmt = entry["text"]
+            if node.get("pattern_widths"):
+                hit = _pattern_claims(node, stmt)
+            else:
+                outcomes = screen_mod.fire_legs(node, stmt)
+                hit = any(o["outcome"] == "in-sentence"
+                          and o.get("threshold_met", True)
+                          for o in outcomes)
+                if not hit:
+                    hit = screen_mod.fire_or_series(node, stmt)
+                if hit:
+                    sec = (screen_mod.section_sentences(
+                        statements, sections, entry["index"])
+                           if has_sections else None)
+                    negs = screen_mod.negation_outcomes(
+                        node, stmt, outcomes, section=sec)
+                    if any(o["veto"] for o in negs):
+                        hit = False
+            if hit:
+                partition_hits[entry["partition"]].append(entry["index"])
+        fired = any(partition_hits[p] for p in admitted)
+        return fired, partition_hits
+
+    def partition_face_of(self, node_set, pools_by_doc=None,
+                          excluded_families=None):
+        """Standard face over a node set evaluated through tag
+        partition and Option C view, plus per-partition accounting."""
+        claimed = set()
+        by_partition = {p: set() for p in pool_mod.PARTITIONS}
+        for node in node_set:
+            for doc in self.bodies:
+                pool = (pools_by_doc.get(doc)
+                        if pools_by_doc is not None else None)
+                fired, hits = self.evaluate_partitioned(
+                    node, doc, pool=pool,
+                    excluded_families=excluded_families)
+                if fired:
+                    claimed.add(doc)
+                    for part, idxs in hits.items():
+                        if idxs:
+                            by_partition[part].add(doc)
+        tp = len(claimed & self.gold_docs)
+        return {
+            "precision": tp / len(claimed) if claimed else 0.0,
+            "recall": tp / len(self.gold_docs) if self.gold_docs else 0.0,
+            "tp": tp,
+            "claimed": len(claimed),
+            "gold_positive": len(self.gold_docs),
+            "by_partition": {p: len(docs) for p, docs in by_partition.items()},
+        }
 
     def claims_of(self, node_set):
         """The union of documents a node set claims, for the
