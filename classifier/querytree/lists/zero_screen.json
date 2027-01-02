@@ -1,0 +1,44 @@
+{
+ "category": "zero_screen",
+ "status": "authored-unregistered",
+ "manifest_registered": false,
+ "pricing_status": "post-threshold",
+ "description": "Explicit-zero screen data matching the standing zero representation (screen.amount_carrying, screen.zero_statement) and ClaimService.zero_claim. Not registered in manifest.json; compilation owns manifest hashes.",
+ "standing_representation": {
+  "amount_context_tokens": [
+   "aggregate",
+   "amount",
+   "amounts",
+   "balance",
+   "balances",
+   "fair",
+   "notional",
+   "principal",
+   "value",
+   "values"
+  ],
+  "date_token_pattern": "^(?:19[8-9]\\d|20[0-2]\\d)$",
+  "zero_digit_rule": "all numeric tokens excluding date tokens consist solely of '0' digits"
+ },
+ "table_zero_tokens": [
+  "0",
+  "0.0",
+  "0.00",
+  "00",
+  "nil",
+  "none"
+ ],
+ "applies_to_state_claims": [
+  "ACTIVE_YE"
+ ],
+ "non_applicable_state_claims": [
+  "EXITED_YE",
+  "EXPLICIT_NONE",
+  "UNSPLIT_MENTION"
+ ],
+ "sources": [
+  "classifier/querytree/screen.py:amount_carrying",
+  "classifier/querytree/screen.py:zero_statement",
+  "classifier/querytree/cells.py:ClaimService.zero_claim"
+ ]
+}
