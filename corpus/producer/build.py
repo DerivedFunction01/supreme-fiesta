@@ -36,8 +36,10 @@ library forms consumed for sub-document selection.
 
 from __future__ import annotations
 
+import atexit
 import hashlib
 import json
+import multiprocessing
 import pathlib
 import tempfile
 
@@ -449,9 +451,52 @@ def _standing(out_dir, spec):
     )
 
 
+_POOL_STATE = {}
+
+
+def _pool_init(spec, cleaner):
+    """One pool worker's standing state: its own fetcher and raw
+    sink, built from the spec's plain data (the fetcher kind and
+    source, the sink kind and root, the bucket and token). The
+    production fetcher starts its own managed broker in the
+    worker; the broker's pacing is the package's own, and the
+    worker's fetcher closes at the worker's exit."""
+    if spec["fetcher"] == "archives":
+        fetcher = BrokerFetcher()
+        atexit.register(fetcher.close)
+    else:
+        fetcher = LocalFetcher(spec["src"])
+    raw_sink = None
+    if spec["sink"] == "directory":
+        raw_sink = DirectoryRawSink(spec["sink_root"])
+    elif spec["sink"] == "bucket":
+        raw_sink = BucketRawSink(
+            spec["bucket"], spec["sink_root"], token=spec["token"]
+        )
+    _POOL_STATE.update(
+        fetcher=fetcher, raw_sink=raw_sink, cleaner=cleaner
+    )
+
+
+def _pool_work(row):
+    """One row's pooled outcome: its record, or its fetch failure
+    as data (class and reason). Any other failure propagates: a
+    transport failure in a worker aborts the build, as in the
+    serial form."""
+    try:
+        record = record_for(
+            row, _POOL_STATE["fetcher"], _POOL_STATE["cleaner"],
+            _POOL_STATE["raw_sink"],
+        )
+    except FetchFailure as failure:
+        return ("failure", failure.failure_class, failure.reason)
+    return ("record", record)
+
+
 def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
                  cleaner=clean_mod.clean_to_text, raw_sink=None,
-                 skipped=(), retry_failed=False):
+                 skipped=(), retry_failed=False, workers=1,
+                 pool_spec=None):
     """Build the corpus under out_dir and return its manifest.
 
     Resumes from the standing manifest in out_dir where one stands:
@@ -495,6 +540,19 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
     replaces it with its own covered rows. Per build, the account
     closes in three classes: rows given = rows newly built +
     rows newly failed + covered rows.
+
+    The pooled form (workers above one, with pool_spec naming the
+    worker fetcher and sink as plain data) computes each uncovered
+    row's outcome (its record, or its fetch failure as data) in a
+    worker process, fetch and parse entire, and folds the outcomes
+    back in catalog order through the same accounting as the
+    serial form: the parts, the failure entries, and the covered
+    record are the serial build's, byte for byte. A row is
+    submitted once: a row covered by the standing state, and any
+    later copy of an accession already submitted in this build,
+    are covered at plan time and never fetched. A transport
+    failure in any worker propagates and aborts the build before
+    any manifest is written, as in the serial form.
     """
     out_dir = pathlib.Path(out_dir)
     (out_dir / "parts").mkdir(parents=True, exist_ok=True)
@@ -529,26 +587,54 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
         buffer.clear()
 
     covered_rows = []
+    work_rows = []
+    submitted = set()
     for row in rows:
-        if row["accession"] in covered:
-            covered_rows.append(row["accession"])
+        accession = row["accession"]
+        if accession in covered or accession in submitted:
+            covered_rows.append(accession)
             continue
-        try:
-            record = record_for(row, fetcher, cleaner, raw_sink)
-        except FetchFailure as failure:
-            failures[row["accession"]] = {
-                "accession": row["accession"],
-                "class": failure.failure_class,
-                "reason": failure.reason,
+        submitted.add(accession)
+        work_rows.append(row)
+
+    def fold(accession, outcome):
+        nonlocal total
+        if outcome[0] == "failure":
+            failures[accession] = {
+                "accession": accession,
+                "class": outcome[1],
+                "reason": outcome[2],
             }
-            covered.add(row["accession"])
-            continue
-        failures.pop(row["accession"], None)
-        buffer.append(record)
-        covered.add(row["accession"])
+            covered.add(accession)
+            return
+        failures.pop(accession, None)
+        buffer.append(outcome[1])
+        covered.add(accession)
         total += 1
         if len(buffer) >= part_rows:
             flush()
+
+    if workers > 1:
+        if pool_spec is None:
+            raise ValueError("the pooled form requires pool_spec")
+        context = multiprocessing.get_context("fork")
+        with context.Pool(
+            workers, initializer=_pool_init, initargs=(pool_spec, cleaner)
+        ) as pool:
+            outcomes = pool.map(_pool_work, work_rows)
+        for row, outcome in zip(work_rows, outcomes):
+            fold(row["accession"], outcome)
+    else:
+        for row in work_rows:
+            try:
+                outcome = (
+                    "record", record_for(row, fetcher, cleaner, raw_sink)
+                )
+            except FetchFailure as failure:
+                outcome = (
+                    "failure", failure.failure_class, failure.reason
+                )
+            fold(row["accession"], outcome)
     flush()
     failure_entries = list(failures.values())
     manifest = {

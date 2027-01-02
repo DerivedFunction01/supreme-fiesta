@@ -59,6 +59,7 @@ def main(argv=None):
     build_parser.add_argument("--src", default="")
     build_parser.add_argument("--skips", default="")
     build_parser.add_argument("--retry-failed", action="store_true")
+    build_parser.add_argument("--workers", type=int, default=1)
 
     publish_parser = sub.add_parser("publish")
     publish_parser.add_argument("--dir", required=True)
@@ -73,6 +74,7 @@ def main(argv=None):
     bucket_parser.add_argument("--src", default="")
     bucket_parser.add_argument("--skips", default="")
     bucket_parser.add_argument("--retry-failed", action="store_true")
+    bucket_parser.add_argument("--workers", type=int, default=1)
 
     intake_parser = sub.add_parser("intake")
     intake_parser.add_argument("--out", required=True)
@@ -90,6 +92,8 @@ def main(argv=None):
                 fetcher, args.out,
                 skipped=_skipped_accessions(args.skips),
                 retry_failed=args.retry_failed,
+                workers=args.workers, fetcher_kind=args.fetcher,
+                fetcher_src=args.src,
             )
         out = {"built": args.out, "rows": manifest["total_rows"],
                "parts": len(manifest["parts"]),
@@ -102,6 +106,8 @@ def main(argv=None):
                 fetcher, args.cache_dir, bucket=args.bucket or None,
                 skipped=_skipped_accessions(args.skips),
                 retry_failed=args.retry_failed,
+                workers=args.workers, fetcher_kind=args.fetcher,
+                fetcher_src=args.src,
             )
         out = {"built": args.cache_dir, "rows": manifest["total_rows"],
                "parts": len(manifest["parts"]),

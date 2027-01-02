@@ -989,6 +989,83 @@ def test_build_covered_rows_close_the_three_class_account(tmp_path):
     assert resumed["fetch_failures"]["count"] == 1
 
 
+def test_pooled_build_matches_the_serial_build(tmp_path):
+    src = _fixture_tree(tmp_path)
+    rows = [ROWS[0], ROWS[1], dict(ROWS[0]), ROWS[2], dict(ROWS[1])]
+    serial_dir = tmp_path / "serial"
+    pooled_dir = tmp_path / "pooled"
+    serial = cache_mod.build_local(
+        rows, build_mod.LocalFetcher(src), serial_dir,
+        cleaner=_double_clean)
+    pooled = cache_mod.build_local(
+        rows, build_mod.LocalFetcher(src), pooled_dir,
+        cleaner=_double_clean, workers=4, fetcher_kind="local",
+        fetcher_src=str(src))
+    # The pooled manifest is the serial build's, entire: parts,
+    # totals, failures, and the covered record.
+    assert pooled == serial
+    for part in serial["parts"]:
+        assert (
+            (pooled_dir / part["path"]).read_bytes()
+            == (serial_dir / part["path"]).read_bytes()
+        )
+    # The account closes in three classes: the planted duplicates
+    # are covered at plan time and no accession is built twice.
+    assert serial["total_rows"] == 3
+    assert serial["fetch_failures"]["count"] == 0
+    assert serial["covered_rows"]["count"] == 2
+    assert (
+        serial["total_rows"] + serial["fetch_failures"]["count"]
+        + serial["covered_rows"]["count"]
+    ) == len(rows)
+
+
+@requires_package
+def test_pooled_build_folds_fetch_failures_in_catalog_order(tmp_path):
+    from edgar_sec.domain.document.path_facts import (
+        PLACEHOLDER_PRIMARY_FILENAMES,
+    )
+
+    placeholder = sorted(PLACEHOLDER_PRIMARY_FILENAMES)[0]
+    stub = {
+        "cik": "0000000123", "form": "10-K",
+        "file_date": "2024-03-01", "period_of_report": "2023-12-31",
+        "primary_document": placeholder, "archive_url": "",
+        "archive_url_constructed": True,
+        "document_path_source": "document_path",
+        "document_path": placeholder,
+    }
+    rows = [
+        dict(stub, accession=_accession("0000000123", "24", "000011")),
+        dict(stub, accession=_accession("0000000456", "23", "000012")),
+        dict(stub, accession=_accession("0000000123", "24", "000011")),
+    ]
+    spec = {
+        "fetcher": "archives", "src": "", "sink": "directory",
+        "bucket": None, "token": None,
+    }
+    serial_dir = tmp_path / "serial"
+    pooled_dir = tmp_path / "pooled"
+    spec["sink_root"] = str(pooled_dir / "raw")
+    serial = build_mod.build_corpus(
+        rows, build_mod.BrokerFetcher(), serial_dir,
+        cleaner=_double_clean)
+    pooled = build_mod.build_corpus(
+        rows, build_mod.BrokerFetcher(), pooled_dir,
+        cleaner=_double_clean, workers=3, pool_spec=spec)
+    # The stub rows fail placeholder-unresolved before any
+    # transport, in the workers as in the serial form: the
+    # failure entries and the covered record are identical.
+    assert pooled == serial
+    assert serial["total_rows"] == 0
+    assert serial["fetch_failures"]["count"] == 2
+    assert serial["covered_rows"]["count"] == 1
+    assert (
+        serial["total_rows"] + serial["fetch_failures"]["count"]
+        + serial["covered_rows"]["count"]
+    ) == len(rows)
+
+
 def test_build_retry_failed_refetches_and_clears_the_entry(tmp_path):
     src = _fixture_tree(tmp_path)
     out = tmp_path / "corpus"
