@@ -30,17 +30,17 @@ carries entry identities, positions, and counts, not text.
 
 from __future__ import annotations
 
-import re
-
 from classifier.querytree import trie as trie_mod
+from corpus.producer import tokenize as tokenize_mod
 
 from . import lists as lists_mod
 
 REGEX_WINDOW_MAX = 8
 
-_CORPUS_STREAM_PATTERN = re.compile(
-    r"[a-z]+(?:['\u2019\-][a-z]+)*|\d[\d,]*(?:\.\d+)?%?|\$|€|£", re.I
-)
+_CORPUS_STREAM_PATTERN = tokenize_mod.TOKEN_RE
+"""The corpus stream pattern: the tokenizer module's compiled
+token form, the pattern's one home, registered here under the
+corpus stream name."""
 
 if "corpus" not in trie_mod.STREAMS:
     trie_mod.STREAMS["corpus"] = _CORPUS_STREAM_PATTERN

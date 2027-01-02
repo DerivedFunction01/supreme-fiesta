@@ -5,9 +5,9 @@ each part's sha256 against the manifest before reading it (the
 read in corpus/consumer/read.py), runs the compiled word lists
 over the corpus token stream (corpus/consumer/match.py), and
 publishes the hit rows as one DAG node under the pair identity
-(corpus identity, list-set identity) under Step 4's publication
-discipline (corpus/consumer/store.py). The producer's two forms
-are indistinguishable here: a bucket mirror and a local build
+(corpus identity, list-set identity) under the publication
+discipline whose home is corpus/producer/publication.py, staged
+by corpus/consumer/store.py. A bucket mirror and a local build
 present the same manifest and parts, and this act reads only
 those.
 
@@ -23,6 +23,8 @@ manifest_sha256, and the row and document counts.
 from __future__ import annotations
 
 import pathlib
+
+from corpus.producer import publication as publication_mod
 
 from . import lists as lists_mod
 from . import match as match_mod
@@ -46,7 +48,7 @@ def build_hit_store(corpus_dir, hit_root, lists_dir=None,
     record.update({
         "documents": len(records),
         "list_counts": list_set.counts(),
-        "pair": store_mod.canonical_pair(
+        "pair": publication_mod.canonical_pair(
             corpus_identity, list_set.identity
         ),
     })
@@ -68,7 +70,7 @@ def publish_extension(corpus_dir, hit_root, lists_dir, corpus_identity,
     a new pair and publishes as a checkpoint, never a delta."""
     corpus = read_mod.Corpus(corpus_dir)
     list_set = lists_mod.load_list_set(lists_dir)
-    parent = store_mod.manifest_record(hit_root, parent_snapshot_id)
+    parent = publication_mod.manifest_record(hit_root, parent_snapshot_id)
     if parent["metadata"].get("list_set_identity") != list_set.identity:
         raise ValueError(
             "extension list set does not match the parent node's pair"
@@ -82,7 +84,7 @@ def publish_extension(corpus_dir, hit_root, lists_dir, corpus_identity,
     record.update({
         "documents": len(records),
         "list_counts": list_set.counts(),
-        "pair": store_mod.canonical_pair(
+        "pair": publication_mod.canonical_pair(
             corpus_identity, list_set.identity
         ),
     })

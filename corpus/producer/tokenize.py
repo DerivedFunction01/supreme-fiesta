@@ -15,9 +15,13 @@ from __future__ import annotations
 import re
 
 _SENTENCE_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"\u201c])")
-_TOKEN_RE = re.compile(
+TOKEN_RE = re.compile(
     r"[a-z]+(?:['\u2019\-][a-z]+)*|\d[\d,]*(?:\.\d+)?%?|\$|€|£", re.I
 )
+"""The corpus token form, the pattern's one home: the consumer's
+list-entry rendering and its corpus stream registration match
+through this compiled pattern, so the token form the schema
+declares has exactly one definition."""
 
 
 def split_sentences(text):
@@ -30,7 +34,7 @@ def split_sentences(text):
 
 def tokens_of(sentence):
     """One sentence's tokens, lowercased, in order."""
-    return [match.group(0).lower() for match in _TOKEN_RE.finditer(sentence)]
+    return [match.group(0).lower() for match in TOKEN_RE.finditer(sentence)]
 
 
 def tokenize_text(text):

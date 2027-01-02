@@ -1,27 +1,31 @@
 """Corpus publication: the built parts and manifest to the bucket.
 
-Creates the corpus bucket where it does not stand, then uploads the
-corpus through the hub API in the ordered form every publication in
-this package follows: parts first (and the raw documents the build
-holds, where a local directory carries them), the manifest last, in
-its own final batch. The manifest is the corpus identity, so a torn
-upload leaves the previous manifest standing as the identity and
-readers on the previous corpus; no reader can see a manifest naming
-parts that have not landed. Where a previous manifest is named, only
-the parts it does not already cover upload.
+Uploads ride the published package's bucket provider (its put
+forms), in the ordered form every publication in this package
+follows: parts first (and the raw documents the build holds, where
+a local directory carries them), the manifest last, in its own
+final call. The manifest is the corpus identity, so a torn upload
+leaves the previous manifest standing as the identity and readers
+on the previous corpus; no reader can see a manifest naming parts
+that have not landed. Where a previous manifest is named, only the
+parts it does not already cover upload.
 
-The same ordered form uploads a DAG snapshots root (upload_dag_root):
-every part and node file first, the catalog file last, so a torn
-upload leaves readers on the previous tip. Publication is a venue act in
-production; this module is its code, exercised here only against
-fixture directories and a stand-in hub client.
+The same ordered form uploads a DAG snapshots root
+(upload_dag_root): every part and node file first, the catalog
+file last, so a torn upload leaves readers on the previous tip.
+The bucket itself stands before any publish: bucket stand-up is
+an administrative act under the bucket discipline, not a publish
+side effect, and the provider contract carries no creation form.
+Publication is a venue act in production; this module is its
+code, exercised here only against fixture directories and a
+stand-in provider.
 """
 
 from __future__ import annotations
 
 import json
-import os
 import pathlib
+
 
 def _catalog_names():
     """The catalog file name and its sidecar names, from the
@@ -35,10 +39,12 @@ def _catalog_names():
     )
 
 
-def _api(token):
-    from huggingface_hub import HfApi
+def _provider(bucket, token=None):
+    """The published package's bucket provider over one bucket:
+    the upload surface every publication in this package rides."""
+    from edgar_sec.infra.storage.remote.factory import build_provider
 
-    return HfApi(token=token or os.environ.get("HF_TOKEN"))
+    return build_provider("huggingface-bucket", bucket, token=token)
 
 
 def ordered_adds(local_dir, manifest, previous_manifest=None):
@@ -63,12 +69,12 @@ def ordered_adds(local_dir, manifest, previous_manifest=None):
     return adds
 
 
-def publish_dir(local_dir, bucket=None, token=None, api=None,
+def publish_dir(local_dir, bucket=None, token=None, provider=None,
                 previous_manifest=None):
     """Publish a built corpus directory to its bucket.
 
     Returns the manifest as published. The bucket is the schema's
-    unless one is named; the hub client is injectable for fixture
+    unless one is named; the provider is injectable for fixture
     runs. Uploads order parts first and the manifest last.
     """
     local_dir = pathlib.Path(local_dir)
@@ -76,22 +82,19 @@ def publish_dir(local_dir, bucket=None, token=None, api=None,
     from . import build as build_mod
 
     bucket, prefix = build_mod.bucket_parts(bucket or manifest["bucket"])
-    api = api or _api(token)
-    api.create_bucket(bucket, exist_ok=True)
+    provider = provider or _provider(bucket, token)
     adds = []
     for local, dest in ordered_adds(local_dir, manifest, previous_manifest):
         if dest.startswith("raw/"):
-            adds.append((local, dest))
+            adds.append((dest, pathlib.Path(local)))
         elif prefix:
-            adds.append((local, prefix + "/" + dest))
+            adds.append((prefix + "/" + dest, pathlib.Path(local)))
         else:
-            adds.append((local, dest))
+            adds.append((dest, pathlib.Path(local)))
     if adds:
-        api.batch_bucket_files(bucket, add=adds)
+        provider.put_many(adds)
     manifest_dest = prefix + "/catalog.json" if prefix else "catalog.json"
-    api.batch_bucket_files(
-        bucket, add=[(str(local_dir / "catalog.json"), manifest_dest)]
-    )
+    provider.put(manifest_dest, local_dir / "catalog.json")
     return manifest
 
 
@@ -105,11 +108,12 @@ def _checkpoint_catalog(catalog_path):
         con.execute("PRAGMA wal_checkpoint(TRUNCATE)")
 
 
-def upload_dag_root(local_root, bucket, token=None, api=None, prefix=""):
+def upload_dag_root(local_root, bucket, token=None, provider=None,
+                    prefix=""):
     """Upload one DAG snapshots root to a bucket, ordered: every
     part and node file first, in path order, then the catalog
-    file last in its own batch. Returns the destination paths in
-    upload order. A failure before the catalog batch leaves the
+    file last in its own call. Returns the destination paths in
+    upload order. A failure before the catalog call leaves the
     bucket's catalog at the previous tip; the parts that did land
     are unreferenced until a catalog names them."""
     local_root = pathlib.Path(local_root)
@@ -120,7 +124,7 @@ def upload_dag_root(local_root, bucket, token=None, api=None, prefix=""):
             "DAG snapshots root carries no catalog: " + str(local_root)
         )
     _checkpoint_catalog(catalog_path)
-    api = api or _api(token)
+    provider = provider or _provider(bucket, token)
     adds = []
     for path in sorted(local_root.rglob("*")):
         if not path.is_file() or path.name in sidecars:
@@ -130,10 +134,8 @@ def upload_dag_root(local_root, bucket, token=None, api=None, prefix=""):
         if path == catalog_path:
             continue
         dest = prefix + path.relative_to(local_root).as_posix()
-        adds.append((str(path), dest))
+        adds.append((dest, path))
     if adds:
-        api.batch_bucket_files(bucket, add=adds)
-    api.batch_bucket_files(
-        bucket, add=[(str(catalog_path), prefix + db_name)]
-    )
-    return [dest for _, dest in adds] + [prefix + db_name]
+        provider.put_many(adds)
+    provider.put(prefix + db_name, catalog_path)
+    return [dest for dest, _ in adds] + [prefix + db_name]

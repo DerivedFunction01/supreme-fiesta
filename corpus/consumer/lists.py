@@ -43,9 +43,8 @@ import json
 import pathlib
 import re
 
-_TOKEN_RE = re.compile(
-    r"[a-z]+(?:['\u2019\-][a-z]+)*|\d[\d,]*(?:\.\d+)?%?|\$|€|£", re.I
-)
+from corpus.producer import tokenize as tokenize_mod
+
 
 def default_lists_dir():
     """The standing compiled set's directory: the lists package
@@ -62,10 +61,9 @@ def entry_tokens(text):
     numbers kept whole, currency signs as their own tokens. This
     renders list entries, the consumer's own input; corpus text is
     never tokenized here, the corpus token stream arrives already
-    tokenized in the corpus records."""
-    return tuple(
-        match.group(0).lower() for match in _TOKEN_RE.finditer(text)
-    )
+    tokenized in the corpus records. The token form itself is the
+    tokenizer module's, the pattern's one home."""
+    return tuple(tokenize_mod.tokens_of(text))
 
 
 class Entry:

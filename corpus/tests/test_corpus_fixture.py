@@ -228,16 +228,21 @@ def test_catalog_derives_flat_accession_rows_in_the_materialized_form():
         assert flat_resolved[field] == hyphenated_resolved[field]
 
 
-class _FakeApi:
+class _FakeProvider:
+    """A stand-in remote-object provider: put_many batches of
+    (dest, source) entries and single puts, recorded by
+    destination."""
+
     def __init__(self):
-        self.created = []
-        self.added = []
+        self.batches = []
+        self.puts = []
+        self.name = "fake provider"
 
-    def create_bucket(self, bucket, exist_ok=False):
-        self.created.append((bucket, exist_ok))
+    def put_many(self, entries):
+        self.batches.append([dest for dest, _ in entries])
 
-    def batch_bucket_files(self, bucket, add=None):
-        self.added.append((bucket, add))
+    def put(self, relative_path, source):
+        self.puts.append(relative_path)
 
 
 def test_publish_against_a_stand_in_client(tmp_path):
@@ -246,14 +251,11 @@ def test_publish_against_a_stand_in_client(tmp_path):
     rows = list(catalog_mod.read_catalog_rows(catalog))
     build_mod.build_corpus(rows, build_mod.LocalFetcher(src), out,
                            cleaner=CLEANER)
-    api = _FakeApi()
-    manifest = publish_mod.publish_dir(out, api=api)
-    bucket, prefix = build_mod.bucket_parts(manifest["bucket"])
-    assert api.created == [(bucket, True)]
-    added_paths = [dest for _, dest in api.added[0][1]]
-    assert added_paths == [prefix + "/parts/part-0000.jsonl"]
-    final_paths = [dest for _, dest in api.added[-1][1]]
-    assert final_paths == [prefix + "/catalog.json"]
+    provider = _FakeProvider()
+    manifest = publish_mod.publish_dir(out, provider=provider)
+    prefix = build_mod.bucket_parts(manifest["bucket"])[1]
+    assert provider.batches[0] == [prefix + "/parts/part-0000.jsonl"]
+    assert provider.puts == [prefix + "/catalog.json"]
 
 
 def test_build_records_carry_the_stepped_resolution_fields(tmp_path):

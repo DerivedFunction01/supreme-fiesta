@@ -1,20 +1,10 @@
-"""The bucket set's one-time transfer acts, in code.
+"""The register's one-time migration acts, in code.
 
-This module carries Step 3's acts for the derivatives-user bucket
-set: the stand-up of the two buckets, the transfer of the filing
-catalog's DAG snapshots root into the working bucket's catalog/
-prefix, and the gold register's migration into two DAG snapshots
-roots under its own bucket, one per tranche, executing the register
-RelationSpec declarations in dag_specs under the publication
-discipline in publication and publish (parts first, catalog last).
-
-Catalog transfer form: the snapshots root moves by server-side
-copy on the hub (batch_bucket_files copy, by xet hash), so no part
-bytes pass through this machine; the catalog file copies last, in
-its own batch, so a torn transfer leaves readers on no catalog at
-all rather than a catalog naming parts that have not landed. The
-dataset repo's .gitattributes does not transfer: it is git
-metadata, not part of the snapshots root.
+This module carries the gold register's migration into two DAG
+snapshots roots under its own bucket, one per tranche, executing
+the register RelationSpec declarations in dag_specs under the
+publication discipline in publication and publish (parts first,
+catalog last).
 
 Register data mapping, executed on the dag_specs declarations
 (the declarations govern each relation's primary key, merge
@@ -67,7 +57,6 @@ import pathlib
 from . import dag_specs, population, publication
 from . import publish as publish_mod
 
-SOURCE_CATALOG_DATASET = "open-edgar-sec/filing-catalog"
 SOURCE_REGISTER_BUCKET = "open-edgar-sec/derivative-gold-register"
 SOURCE_REGISTER_MANIFEST = "catalog.json"
 REGISTER_RELATION_FILES = (
@@ -77,7 +66,6 @@ REGISTER_RELATION_FILES = (
 UNSEEN_RESOLVING_LANE = "unseen-manual-read"
 GEN_RISK_CLASS = "GEN"
 ROOT_PREFIXES = {"seen": "seen/", "unseen": "unseen/"}
-_COPY_BATCH = 100
 
 
 def _sha256_file(path):
@@ -86,62 +74,6 @@ def _sha256_file(path):
         for chunk in iter(lambda: handle.read(1 << 20), b""):
             digest.update(chunk)
     return digest.hexdigest()
-
-
-def ensure_buckets(api):
-    """Stand up the two designed buckets, in enumeration order."""
-    stood = []
-    for bucket in (population.REGISTER_BUCKET, population.WORKING_BUCKET):
-        api.create_bucket(bucket, exist_ok=True)
-        stood.append(bucket)
-    return stood
-
-
-def transfer_catalog_root(api, bucket=None):
-    """Transfer the filing catalog's snapshots root into the
-    working bucket's catalog/ prefix, server-side, catalog last.
-
-    Returns the destination paths in transfer order. Files with no
-    xet hash on the source dataset are refused by name: the root
-    transfers whole or not at all.
-    """
-    bucket = bucket or population.WORKING_BUCKET
-    prefix = population.paths_for(bucket)[0]["prefix"]
-    infos = [
-        item for item in api.list_repo_tree(
-            SOURCE_CATALOG_DATASET, repo_type="dataset",
-            recursive=True, expand=True,
-        )
-        if getattr(item, "path", None) and hasattr(item, "xet_hash")
-    ]
-    copies = []
-    catalog_copy = None
-    for info in infos:
-        if info.path == ".gitattributes":
-            continue
-        if not info.xet_hash:
-            raise RuntimeError(
-                "catalog transfer source carries no xet hash: " + info.path
-            )
-        entry = (
-            "dataset", SOURCE_CATALOG_DATASET, info.xet_hash,
-            prefix + info.path,
-        )
-        if info.path == publish_mod.CATALOG_DB_NAME:
-            catalog_copy = entry
-        else:
-            copies.append(entry)
-    if catalog_copy is None:
-        raise RuntimeError("catalog transfer source carries no catalog")
-    copies.sort(key=lambda entry: entry[3])
-    moved = []
-    for start in range(0, len(copies), _COPY_BATCH):
-        batch = copies[start:start + _COPY_BATCH]
-        api.batch_bucket_files(bucket, copy=batch)
-        moved.extend(entry[3] for entry in batch)
-    api.batch_bucket_files(bucket, copy=[catalog_copy])
-    moved.append(catalog_copy[3])
-    return moved
 
 
 def tranche_keys(source_dir):
@@ -296,7 +228,8 @@ def build_register_root(source_dir, tranche, keys, root_dir,
     )
 
 
-def migrate_register(api, source_dir, work_dir, bucket=None):
+def migrate_register(source_dir, work_dir, bucket=None, token=None,
+                     provider=None):
     """The register migration entire: download-side relations in
     source_dir, both roots built under work_dir and uploaded to
     the register bucket under their tranche prefixes, parts first
@@ -316,7 +249,8 @@ def migrate_register(api, source_dir, work_dir, bucket=None):
         record["tranche"] = tranche
         record["filing_keys"] = len(tranches[tranche])
         record["uploaded"] = publish_mod.upload_dag_root(
-            root_dir, bucket, api=api, prefix=ROOT_PREFIXES[tranche],
+            root_dir, bucket, token=token, provider=provider,
+            prefix=ROOT_PREFIXES[tranche],
         )
         records[tranche] = record
     return records

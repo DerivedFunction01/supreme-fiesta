@@ -31,6 +31,7 @@ from corpus.consumer import match as match_mod
 from corpus.consumer import read as read_mod
 from corpus.consumer import store as store_mod
 from corpus.producer import build as build_mod
+from corpus.producer import publication as publication_mod
 
 HAS_PACKAGE = importlib.util.find_spec("edgar_sec") is not None
 requires_package = pytest.mark.skipif(
@@ -250,11 +251,11 @@ def test_hit_store_pinned_read_back_reproduces_the_match(tmp_path):
     assert record["corpus_identity"] == corpus_identity
     assert record["list_set_identity"] == set_hash
     assert record["kind"] == "checkpoint"
-    assert record["snapshot_id"] == store_mod.hit_snapshot_id(
+    assert record["snapshot_id"] == publication_mod.hit_snapshot_id(
         corpus_identity, set_hash
     )
     assert record["manifest_sha256"]
-    assert store_mod.find_hit_snapshot(
+    assert publication_mod.find_hit_snapshot(
         hit_root, corpus_identity, set_hash
     ) == record["snapshot_id"]
     rows = store_mod.read_local(
@@ -276,10 +277,10 @@ def test_mismatched_pair_is_unresolvable(tmp_path):
         created_at="2026-01-01T00:00:00Z",
     )
     corpus_identity = read_mod.Corpus(corpus_dir).identity()
-    assert store_mod.find_hit_snapshot(
+    assert publication_mod.find_hit_snapshot(
         hit_root, corpus_identity, "0" * 64
     ) is None
-    assert store_mod.find_hit_snapshot(
+    assert publication_mod.find_hit_snapshot(
         hit_root, "0" * 64, set_hash
     ) is None
     with pytest.raises(LookupError, match="no hit store resolvable"):
@@ -325,28 +326,34 @@ def test_delta_extension_merges_under_the_extended_pair(tmp_path):
     assert pinned == base_rows
 
 
-class FakeBucketApi:
-    """A stand-in hub client with bucket semantics, as the producer
-    controls carry: objects keyed by destination path, batch
-    uploads of (local, dest) pairs, and a destination whose batch
-    raises, simulating a torn upload."""
+class FakeProvider:
+    """A stand-in remote-object provider with bucket semantics:
+    objects keyed by destination path, put_many batches of
+    (dest, source) entries, and a destination whose batch raises,
+    simulating a torn upload. Downloads serve the same store at
+    the hub seam the package's bucket provider calls."""
 
     def __init__(self, fail_on_dest=None):
         self.store = {}
         self.batches = []
         self.fail_on_dest = fail_on_dest
+        self.name = "fake provider"
 
-    def batch_bucket_files(self, bucket, add=None):
-        add = list(add or [])
-        for _, dest in add:
+    def put_many(self, entries):
+        entries = list(entries)
+        for dest, _source in entries:
             if dest == self.fail_on_dest:
                 raise RuntimeError("interrupted before " + dest)
-        for local, dest in add:
-            self.store[dest] = pathlib.Path(local).read_bytes()
-        self.batches.append([dest for _, dest in add])
+        for dest, source in entries:
+            self.store[dest] = pathlib.Path(source).read_bytes()
+        self.batches.append([dest for dest, _ in entries])
 
-    def download_bucket_files(self, bucket, files):
-        for source, dest in files:
+    def put(self, relative_path, source):
+        self.put_many([(relative_path, source)])
+
+    def download(self, bucket, files=None,
+                 raise_on_missing_files=False, token=None):
+        for source, dest in files or []:
             dest_path = pathlib.Path(dest)
             dest_path.parent.mkdir(parents=True, exist_ok=True)
             dest_path.write_bytes(self.store[source])
@@ -365,20 +372,17 @@ def test_upload_orders_parts_first_and_catalog_last(
         corpus_dir, hit_root, lists_dir,
         created_at="2026-01-01T00:00:00Z",
     )
-    api = FakeBucketApi()
+    provider = FakeProvider()
     dests = store_mod.upload_hit_root(
-        hit_root, "fictional/working", api=api
+        hit_root, "fictional/working", provider=provider
     )
     assert dests[-1] == "hitcache/" + _catalog_name()
-    assert api.batches[-1] == ["hitcache/" + _catalog_name()]
+    assert provider.batches[-1] == ["hitcache/" + _catalog_name()]
     assert any(
         dest.endswith("part-00000.parquet") for dest in dests[:-1]
     )
-    def _download(bucket_id, files, **_kwargs):
-        api.download_bucket_files(bucket_id, files)
-
     monkeypatch.setattr(
-        "huggingface_hub.download_bucket_files", _download
+        "huggingface_hub.download_bucket_files", provider.download
     )
     cache = tmp_path / "reader-cache"
     reader = store_mod.HitStoreReader(

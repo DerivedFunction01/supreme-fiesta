@@ -3,7 +3,7 @@
 A catalog row names one filing occurrence: its accession, CIK, form,
 file date, period of report, and the documents to fetch (the primary
 document, and Exhibit 13 where the row names one). Rows arrive as a
-JSON-lines export of the filing catalog or through the catalog DAG
+JSON-lines export of the filing catalog or through the plan
 intake; the fields read here are the ones corpus/schema.json
 declares.
 
@@ -131,7 +131,7 @@ def validate_row(row):
 
     A row missing a required field is refused: the accession it
     cannot name is a row the build cannot fetch. Every intake form
-    (a JSON-lines export, the catalog DAG intake in catalog_intake)
+    (a JSON-lines export, the plan intake in catalog_intake)
     validates through this one home, and resolution runs here so
     both forms emit one shape.
     """

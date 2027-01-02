@@ -5,16 +5,22 @@ manifest the schema names. Each part's sha256 is verified against
 the manifest before the part is read; a mismatch is refused by name.
 Records are validated against the schema's declared fields as they
 stream.
+
+The bucket field's parse and the corpus identity are the build
+module's (corpus/producer/build.py): one home carries each, and
+this module reads through them rather than restating them. The
+bucket open materializes through the published package's bucket
+provider, manifest first, then the parts it names.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
-import os
 import pathlib
 
 from corpus.paths import SCHEMA_PATH
+from corpus.producer import build as build_mod
 
 
 def schema():
@@ -23,15 +29,8 @@ def schema():
 
 def bucket_parts(field=None):
     """Split the schema bucket field into (bucket id, prefix): the
-    field names the corpus placement as org, bucket, then the
-    prefix segments; a field with no prefix segment names a bare
-    bucket. The consumer's parse of the shared contract, matching
-    the producer's."""
-    field = field if field is not None else schema()["bucket"]
-    segments = field.split("/")
-    if len(segments) >= 3:
-        return "/".join(segments[:2]), "/".join(segments[2:])
-    return field, ""
+    build module's parse, the field's one home."""
+    return build_mod.bucket_parts(field)
 
 
 class Corpus:
@@ -50,27 +49,9 @@ class Corpus:
         self._fields = spec["document_record_fields"]
 
     def identity(self):
-        """The corpus identity of this corpus's manifest: a hash
-        over the schema name and version and every part's path,
-        rows, and sha256, in manifest order, with the total row
-        count. The form is spec section 4.3's: a corpus is its
-        manifest, and any part change mints a new identity. This
-        is the consumer's read of the identity over the shared
-        manifest contract; it imports nothing from the producer."""
-        payload = {
-            "schema": self.manifest["schema"],
-            "version": self.manifest["version"],
-            "parts": [
-                {"path": part["path"], "rows": part["rows"],
-                 "sha256": part["sha256"]}
-                for part in self.manifest["parts"]
-            ],
-            "total_rows": self.manifest["total_rows"],
-        }
-        canonical = json.dumps(
-            payload, sort_keys=True, separators=(",", ":")
-        )
-        return hashlib.sha256(canonical.encode()).hexdigest()
+        """The corpus identity of this corpus's manifest: the build
+        module's identity over the manifest, the form's one home."""
+        return build_mod.corpus_identity(self.manifest)
 
     def records(self):
         """Yield the corpus's document records, in manifest order."""
@@ -91,32 +72,32 @@ class Corpus:
                 yield record
 
 
-def open_bucket(bucket=None, local_dir=None, token=None):
+def open_bucket(bucket=None, local_dir=None, token=None, provider=None):
     """Download the corpus bucket into a local directory and open it.
 
-    Downloads the manifest and the parts it names, then reads through
-    the same verified path as a local mirror.
+    Downloads the manifest and the parts it names through the
+    published package's bucket provider, then reads through the
+    same verified path as a local mirror. A bucket carrying no
+    corpus refuses at the manifest fetch, in the provider's form.
     """
-    from huggingface_hub import HfApi
+    from edgar_sec.infra.storage.remote.factory import build_provider
 
     spec = schema()
-    bucket, prefix = bucket_parts(bucket)
+    bucket, prefix = build_mod.bucket_parts(bucket)
     local_dir = pathlib.Path(local_dir)
     local_dir.mkdir(parents=True, exist_ok=True)
-    api = HfApi(token=token or os.environ.get("HF_TOKEN"))
+    provider = provider or build_provider(
+        "huggingface-bucket", bucket, token=token
+    )
     manifest_src = (
         prefix + "/" + spec["manifest_path"] if prefix
         else spec["manifest_path"]
     )
-    api.download_bucket_files(
-        bucket, [(manifest_src, str(local_dir / spec["manifest_path"]))]
-    )
+    provider.fetch(manifest_src, local_dir / spec["manifest_path"])
     manifest = json.loads((local_dir / spec["manifest_path"]).read_text())
-    files = []
     for part in manifest["parts"]:
         dest = local_dir / part["path"]
         dest.parent.mkdir(parents=True, exist_ok=True)
         src = prefix + "/" + part["path"] if prefix else part["path"]
-        files.append((src, str(dest)))
-    api.download_bucket_files(bucket, files)
+        provider.fetch(src, dest)
     return Corpus(local_dir)

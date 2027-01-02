@@ -1,10 +1,10 @@
-"""Fixture controls for the producer completion: both cache forms,
-resume, the catalog DAG intake, the DAG declarations, and the
-publication discipline.
+"""Fixture controls for the producer completion: the local build
+and publish forms, resume, the plan intake, the DAG declarations,
+and the publication discipline.
 
 Fictional throughout: three catalog rows, small filing documents,
-a stand-in bucket, and a fixture catalog DAG built with the
-published package's own machinery. The DAG controls run against
+a stand-in bucket, and a fixture target-plan bundle in the
+published package's bundle form. The DAG controls run against
 the published package's real functions and skip where the dependency
 is not importable in the test environment, as the standing leakage
 check does. No live connections, no real sleeps.
@@ -58,17 +58,6 @@ def _catalog_name():
     return CATALOG_DB_NAME
 
 
-def _directory_provider(root):
-    """The published package's local directory provider over a
-    fixture snapshots root: the provider form the intake reads
-    through."""
-    from edgar_sec.infra.storage.remote.local import (
-        LocalDirectoryProvider,
-    )
-
-    return LocalDirectoryProvider(root)
-
-
 ROWS = [
     {"accession": _accession("0000000123", "24", "000001"),
      "cik": "0000000123",
@@ -113,27 +102,29 @@ class _CountingFetcher:
         return self.inner.fetch(row)
 
 
-class FakeBucketApi:
-    """A stand-in hub client with bucket semantics: objects keyed by
-    destination path, batch uploads of (local, dest) pairs, and
-    downloads of (source, local) pairs. fail_on_dest names a
-    destination whose batch raises, simulating a torn upload.
-    missing_download names the download contract for an absent
-    source: "raise" raises FileNotFoundError; "skip" is the hub's
-    default form, where the file is skipped, no local file is
-    created, and nothing is raised."""
+class FakeHub:
+    """Stand-in hub bucket functions, at the seam the published
+    package's bucket provider calls: batch uploads of (local,
+    dest) pairs recording into a store keyed by destination path,
+    and downloads of (source, local) pairs out of the same store.
+    fail_on_dest names a destination whose batch raises,
+    simulating a torn upload. install monkeypatches the two hub
+    functions the provider imports at call time."""
 
-    def __init__(self, fail_on_dest=None, missing_download="raise"):
+    def __init__(self, fail_on_dest=None):
         self.store = {}
-        self.created = []
         self.batches = []
         self.fail_on_dest = fail_on_dest
-        self.missing_download = missing_download
 
-    def create_bucket(self, bucket, exist_ok=False):
-        self.created.append((bucket, exist_ok))
+    def install(self, monkeypatch):
+        monkeypatch.setattr(
+            "huggingface_hub.batch_bucket_files", self.batch
+        )
+        monkeypatch.setattr(
+            "huggingface_hub.download_bucket_files", self.download
+        )
 
-    def batch_bucket_files(self, bucket, add=None):
+    def batch(self, bucket, add=None, token=None):
         add = list(add or [])
         for _, dest in add:
             if dest == self.fail_on_dest:
@@ -142,42 +133,44 @@ class FakeBucketApi:
             self.store[dest] = pathlib.Path(local).read_bytes()
         self.batches.append([dest for _, dest in add])
 
-    def download_bucket_files(self, bucket, files):
-        for source, dest in files:
+    def download(self, bucket, files=None,
+                 raise_on_missing_files=False, token=None):
+        for source, dest in files or []:
             if source not in self.store:
-                if self.missing_download == "skip":
-                    continue
                 raise FileNotFoundError(source)
             dest_path = pathlib.Path(dest)
             dest_path.parent.mkdir(parents=True, exist_ok=True)
             dest_path.write_bytes(self.store[source])
 
 
-def test_both_forms_produce_the_identical_manifest(tmp_path, monkeypatch):
+def _bucket_provider(bucket="fictional/working"):
+    """The published package's bucket provider over the fake hub:
+    the provider form the publish and read acts ride."""
+    from edgar_sec.infra.storage.remote.factory import build_provider
+
+    return build_provider("huggingface-bucket", bucket)
+
+
+def test_local_build_and_publish_produce_the_identical_manifest(
+    tmp_path, monkeypatch
+):
     src = _fixture_tree(tmp_path)
     local_dir = tmp_path / "local"
     local_manifest = cache_mod.build_local(
         ROWS, build_mod.LocalFetcher(src), local_dir, cleaner=_double_clean,
     )
-    api = FakeBucketApi()
-
-    def _upload(bucket_id, add=None, **_kwargs):
-        api.batch_bucket_files(bucket_id, add=add)
-
-    monkeypatch.setattr("huggingface_hub.batch_bucket_files", _upload)
-    bucket_manifest = cache_mod.build_bucket_cached(
-        ROWS, build_mod.LocalFetcher(src), tmp_path / "cached",
-        bucket="fictional/working", api=api, cleaner=_double_clean,
+    hub = FakeHub()
+    hub.install(monkeypatch)
+    published = publish_mod.publish_dir(
+        local_dir, bucket="fictional/working",
+        provider=_bucket_provider(),
     )
-    assert bucket_manifest == local_manifest
-    assert (tmp_path / "cached" / "catalog.json").read_bytes() == (
-        local_dir / "catalog.json"
-    ).read_bytes()
+    assert published == local_manifest
     for part in local_manifest["parts"]:
-        assert api.store[part["path"]] == (local_dir / part["path"]).read_bytes()
-    assert api.store["raw/" + ROWS[0]["accession"] + "/filing.htm"] == BODY.encode()
+        assert hub.store[part["path"]] == (local_dir / part["path"]).read_bytes()
+    assert hub.store["raw/" + ROWS[0]["accession"] + "/filing.htm"] == BODY.encode()
     assert (local_dir / "raw" / ROWS[0]["accession"] / "filing.htm").read_bytes() == BODY.encode()
-    assert api.batches[-1] == ["catalog.json"]
+    assert hub.batches[-1] == ["catalog.json"]
 
 
 def test_resumed_build_produces_only_the_uncovered_parts(tmp_path):
@@ -209,26 +202,31 @@ def test_resumed_build_produces_only_the_uncovered_parts(tmp_path):
     assert build_mod.corpus_identity(resumed) != build_mod.corpus_identity(first)
 
 
-def test_resumed_bucket_form_uploads_only_uncovered_parts(
+def test_resumed_publish_uploads_only_uncovered_parts(
     tmp_path, monkeypatch
 ):
     src = _fixture_tree(tmp_path)
-    api = FakeBucketApi()
-
-    def _upload(bucket_id, add=None, **_kwargs):
-        api.batch_bucket_files(bucket_id, add=add)
-
-    monkeypatch.setattr("huggingface_hub.batch_bucket_files", _upload)
-    cache_mod.build_bucket_cached(
-        ROWS[:1], build_mod.LocalFetcher(src), tmp_path / "c1",
-        bucket="fictional/working", api=api, cleaner=_double_clean,
+    hub = FakeHub()
+    hub.install(monkeypatch)
+    cache_dir = tmp_path / "cached"
+    first = cache_mod.build_local(
+        ROWS[:1], build_mod.LocalFetcher(src), cache_dir,
+        cleaner=_double_clean,
     )
-    api.batches.clear()
-    manifest = cache_mod.build_bucket_cached(
-        ROWS[:2], build_mod.LocalFetcher(src), tmp_path / "c2",
-        bucket="fictional/working", api=api, cleaner=_double_clean,
+    publish_mod.publish_dir(
+        cache_dir, bucket="fictional/working",
+        provider=_bucket_provider(),
     )
-    uploaded = [dest for batch in api.batches for dest in batch]
+    hub.batches.clear()
+    manifest = cache_mod.build_local(
+        ROWS[:2], build_mod.LocalFetcher(src), cache_dir,
+        cleaner=_double_clean,
+    )
+    publish_mod.publish_dir(
+        cache_dir, bucket="fictional/working",
+        provider=_bucket_provider(), previous_manifest=first,
+    )
+    uploaded = [dest for batch in hub.batches for dest in batch]
     assert "parts/part-0000.jsonl" not in uploaded
     assert "parts/part-0001.jsonl" in uploaded
     assert uploaded[-1] == "catalog.json"
@@ -238,40 +236,40 @@ def test_resumed_bucket_form_uploads_only_uncovered_parts(
 def test_interrupted_corpus_publish_leaves_the_previous_identity(
     tmp_path, monkeypatch
 ):
-    src = _fixture_tree(tmp_path)
-    api = FakeBucketApi()
-
-    def _upload(bucket_id, add=None, **_kwargs):
-        api.batch_bucket_files(bucket_id, add=add)
-
-    monkeypatch.setattr("huggingface_hub.batch_bucket_files", _upload)
-    first = cache_mod.build_bucket_cached(
-        ROWS[:1], build_mod.LocalFetcher(src), tmp_path / "c1",
-        bucket="fictional/working", api=api, cleaner=_double_clean,
+    from edgar_sec.infra.storage.remote.provider import (
+        RemoteUploadError,
     )
-    api.fail_on_dest = "catalog.json"
-    with pytest.raises(RuntimeError, match="interrupted"):
-        cache_mod.build_bucket_cached(
-            ROWS[:2], build_mod.LocalFetcher(src), tmp_path / "c2",
-            bucket="fictional/working", api=api, cleaner=_double_clean,
+
+    src = _fixture_tree(tmp_path)
+    hub = FakeHub()
+    hub.install(monkeypatch)
+    cache_dir = tmp_path / "cached"
+    first = cache_mod.build_local(
+        ROWS[:1], build_mod.LocalFetcher(src), cache_dir,
+        cleaner=_double_clean,
+    )
+    publish_mod.publish_dir(
+        cache_dir, bucket="fictional/working",
+        provider=_bucket_provider(),
+    )
+    hub.fail_on_dest = "catalog.json"
+    cache_mod.build_local(
+        ROWS[:2], build_mod.LocalFetcher(src), cache_dir,
+        cleaner=_double_clean,
+    )
+    with pytest.raises(RemoteUploadError, match="interrupted"):
+        publish_mod.publish_dir(
+            cache_dir, bucket="fictional/working",
+            provider=_bucket_provider(), previous_manifest=first,
         )
     mirror = tmp_path / "mirror"
-    cache = cache_mod.BucketCorpusCache(bucket="fictional/working", api=api)
-    standing = cache.materialize(mirror)
-    assert standing == first
-    records = list(read_mod.Corpus(mirror).records())
+    corpus = read_mod.open_bucket(
+        bucket="fictional/working", local_dir=mirror,
+        provider=_bucket_provider(),
+    )
+    assert corpus.manifest == first
+    records = list(corpus.records())
     assert [r["accession"] for r in records] == [ROWS[0]["accession"]]
-
-
-@pytest.mark.parametrize("missing_download", ["raise", "skip"])
-def test_materialize_reads_an_absent_manifest_as_no_corpus(
-    tmp_path, missing_download
-):
-    api = FakeBucketApi(missing_download=missing_download)
-    cache = cache_mod.BucketCorpusCache(bucket="fictional/working", api=api)
-    cache_dir = tmp_path / "cache"
-    assert cache.materialize(cache_dir) is None
-    assert not (cache_dir / "catalog.json").exists()
 
 
 def test_dag_declarations_match_the_plan():
@@ -335,11 +333,11 @@ def test_snapshot_ids_name_their_identities():
 
 def test_population_paths_cover_every_prefix():
     paths = population_mod.POPULATION_PATHS
-    working = {
+    corpus = {
         p["prefix"] for p in paths
-        if p["bucket"] == population_mod.WORKING_BUCKET
+        if p["bucket"] == population_mod.CORPUS_BUCKET
     }
-    assert working == {"catalog/", "raw/", "corpus/", "hitcache/"}
+    assert corpus == {"raw/", "corpus/", "hitcache/"}
     register = [
         p for p in paths if p["bucket"] == population_mod.REGISTER_BUCKET
     ]
@@ -441,7 +439,12 @@ def test_hit_pair_identity_checkpoint_and_delta(tmp_path):
 def test_interrupted_dag_upload_leaves_readers_on_the_previous_tip(
     tmp_path, monkeypatch
 ):
-    from corpus.producer import catalog_intake as intake_mod
+    from edgar_sec.infra.storage.dag.working.publication import (
+        read_pointer,
+    )
+    from edgar_sec.infra.storage.remote.provider import (
+        RemoteUploadError,
+    )
 
     root_v1 = tmp_path / "root-v1"
     part = _write_part(
@@ -457,9 +460,12 @@ def test_interrupted_dag_upload_leaves_readers_on_the_previous_tip(
         schema_versions={"hits": "1.0.0"}, created_at="2026-01-01T00:00:00Z",
     )
     publication_mod.publish_snapshot(root_v1, manifest, None)
-    api = FakeBucketApi()
-    publish_mod.upload_dag_root(root_v1, "fictional/working", api=api)
-    assert api.batches[-1] == [_catalog_name()]
+    hub = FakeHub()
+    hub.install(monkeypatch)
+    publish_mod.upload_dag_root(
+        root_v1, "fictional/working", provider=_bucket_provider()
+    )
+    assert hub.batches[-1] == [_catalog_name()]
 
     root_v2 = tmp_path / "root-v2"
     part2 = _write_part(
@@ -479,29 +485,31 @@ def test_interrupted_dag_upload_leaves_readers_on_the_previous_tip(
         ),
         None,
     )
-    api.fail_on_dest = _catalog_name()
-    with pytest.raises(RuntimeError, match="interrupted"):
-        publish_mod.upload_dag_root(root_v2, "fictional/working", api=api)
+    hub.fail_on_dest = _catalog_name()
+    with pytest.raises(RemoteUploadError, match="interrupted"):
+        publish_mod.upload_dag_root(
+            root_v2, "fictional/working", provider=_bucket_provider()
+        )
 
-    def _download(bucket_id, files, **_kwargs):
-        api.download_bucket_files(bucket_id, files)
-
-    monkeypatch.setattr(
-        "huggingface_hub.download_bucket_files", _download
-    )
-    cache = tmp_path / "reader-cache"
-    intake = intake_mod.CatalogIntake(
-        intake_mod.bucket_provider("fictional/working", prefix=""),
-        cache,
-    )
-    assert intake.tip_snapshot_id() == "snap-one"
+    mirror = tmp_path / "reader-mirror"
+    for dest, data in hub.store.items():
+        target = mirror / dest
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    assert read_pointer(mirror)["snapshot_id"] == "snap-one"
 
 
-def _catalog_fixture_root(tmp_path, targets):
-    """A fixture catalog DAG root over the given filing_targets
-    rows (dicts of the target fields the intake reads), published
-    as one snapshot through the package's own machinery, in the
-    standing intake control's form."""
+def _plan_fixture_root(tmp_path, targets):
+    """A fixture target-plan bundle over the given filing_targets
+    rows (dicts of the target fields the intake reads), in the
+    published package's bundle form: a plan record naming its
+    target parts with their digests, a selection report, locator
+    groups, and one target part per form partition carrying the
+    catalog's target schema entire."""
+    import json as json_mod
+
+    import pyarrow as pa
+    import pyarrow.parquet as pq
     from edgar_sec.domain.document.path_facts import (
         PLACEHOLDER_PRIMARY_FILENAMES,
     )
@@ -509,14 +517,13 @@ def _catalog_fixture_root(tmp_path, targets):
         is_primary_exhibit_filename,
     )
     from edgar_sec.domain.filing_catalog.schemas import TARGET_SCHEMA
-    from edgar_sec.infra.storage.dag.working.key_index import (
-        build_index_parts,
+    from edgar_sec.pipelines.filing_catalog.paths import (
+        form_partition_directory,
     )
 
     from corpus.producer import catalog_intake as intake_mod
 
-    root = tmp_path / "catalog-root"
-    snapshot_id = "catalog-fixture-skips"
+    bundle = tmp_path / "plan-bundle"
     count = len(targets)
 
     def materialized(target):
@@ -545,15 +552,15 @@ def _catalog_fixture_root(tmp_path, targets):
                     "primary_exhibit_like",
                     is_primary_exhibit_filename(primary)),
             }
-        bundle = target["accession"] + ".txt"
+        bundle_name = target["accession"] + ".txt"
         return {
-            "document_path": target.get("document_path", bundle),
+            "document_path": target.get("document_path", bundle_name),
             "document_path_source": target.get(
                 "document_path_source", "submission_bundle"),
             "archive_url": target.get(
                 "archive_url",
                 f"https://example.invalid/"
-                f"{target['accession']}/{bundle}"),
+                f"{target['accession']}/{bundle_name}"),
             "primary_exhibit_like": target.get(
                 "primary_exhibit_like", False),
         }
@@ -585,27 +592,51 @@ def _catalog_fixture_root(tmp_path, targets):
                 else [True] * count
             )
     assert set(rows) == set(TARGET_SCHEMA.names)
-    part = _write_part(
-        root, snapshot_id, "filing_targets", rows, TARGET_SCHEMA
+    table = pa.table(rows, schema=TARGET_SCHEMA)
+    forms = []
+    for target in targets:
+        if target["form"] not in forms:
+            forms.append(target["form"])
+    target_parts = []
+    counts = {}
+    for form in forms:
+        indices = [
+            i for i, t in enumerate(targets) if t["form"] == form
+        ]
+        part_table = table.take(pa.array(indices))
+        relative = (
+            "targets/" + form_partition_directory(form)
+            + "/data.parquet"
+        )
+        part_path = bundle / relative
+        part_path.parent.mkdir(parents=True, exist_ok=True)
+        pq.write_table(part_table, part_path)
+        data = part_path.read_bytes()
+        counts[form] = len(indices)
+        target_parts.append({
+            "form": form,
+            "path": relative,
+            "row_count": len(indices),
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "byte_size": len(data),
+        })
+    locator = pa.table({
+        "document_locator_key": [f"loc-{i + 1}" for i in range(count)],
+    })
+    pq.write_table(locator, bundle / "locator_groups.parquet")
+    (bundle / "selection_report.json").write_text("{}\n")
+    plan = {
+        "plan_id": "fixture-plan",
+        "catalog_id": "fixture-catalog",
+        "scope": "deterministic",
+        "plan_schema_version": "1.4",
+        "counts": counts,
+        "target_parts": target_parts,
+    }
+    (bundle / "plan.json").write_text(
+        json_mod.dumps(plan, indent=1) + "\n"
     )
-    spec = dag_specs.catalog_relation_specs()[0]
-    staging = root / snapshot_id
-    index_relations = build_index_parts(
-        [(root / part["path"], part["path"])], spec, staging,
-        path_prefix=f"{snapshot_id}/",
-    )
-    relations = {"filing_targets": [part], **index_relations}
-    manifest = publication_mod.build_manifest(
-        snapshot_id, "checkpoint", relations,
-        schema_versions={"filing_targets": "1.2.0",
-                         "company_profiles": "1.0.0"},
-        created_at="2026-01-01T00:00:00Z",
-    )
-    publication_mod.publish_snapshot(root, manifest, None)
-    publish_mod._checkpoint_catalog(root / _catalog_name())
-    return intake_mod.CatalogIntake(
-        _directory_provider(root), tmp_path / "cache"
-    )
+    return intake_mod.PlanIntake(bundle)
 
 
 def _target(row, **overrides):
@@ -622,15 +653,15 @@ def _target(row, **overrides):
 
 
 @requires_package
-def test_catalog_intake_collects_an_empty_primary_document_row_as_a_bundle_row(tmp_path):
+def test_plan_intake_collects_an_empty_primary_document_row_as_a_bundle_row(tmp_path):
     empty_accession = _accession("0000000999", "26", "000009")
-    intake = _catalog_fixture_root(tmp_path, [
+    intake = _plan_fixture_root(tmp_path, [
         _target(ROWS[0]),
         _target(ROWS[1], accession=empty_accession,
                 primary_document=""),
         _target(ROWS[2]),
     ])
-    rows = intake.all_rows()
+    rows = intake.rows()
     assert [r["accession"] for r in rows] == [
         ROWS[0]["accession"], empty_accession, ROWS[2]["accession"],
     ]
@@ -646,88 +677,39 @@ def test_catalog_intake_collects_an_empty_primary_document_row_as_a_bundle_row(t
 
 
 @requires_package
-def test_catalog_intake_refuses_other_validation_failures(tmp_path):
-    intake = _catalog_fixture_root(tmp_path, [
+def test_plan_intake_refuses_other_validation_failures(tmp_path):
+    intake = _plan_fixture_root(tmp_path, [
         _target(ROWS[0], form=""),
     ])
     with pytest.raises(ValueError, match="missing required fields"):
-        intake.all_rows()
+        intake.rows()
     assert intake.skipped == []
 
-    intake = _catalog_fixture_root(tmp_path / "second", [
+    intake = _plan_fixture_root(tmp_path / "second", [
         _target(ROWS[0], form="", primary_document=""),
     ])
     with pytest.raises(ValueError, match="missing required fields"):
-        intake.all_rows()
+        intake.rows()
     assert intake.skipped == []
 
 
 @requires_package
-def test_catalog_intake_reads_rows_through_the_remote_root(tmp_path):
-    from edgar_sec.domain.filing_catalog.schemas import TARGET_SCHEMA
-    from edgar_sec.infra.storage.dag.working.key_index import (
-        build_index_parts,
-    )
-
-    from corpus.producer import catalog_intake as intake_mod
-
-    root = tmp_path / "catalog-root"
-    snapshot_id = "catalog-fixture-1"
-    rows = {
-        "occurrence_id": ["occ-1", "occ-2"],
-        "document_locator_key": ["loc-1", "loc-2"],
-        "source_cik": ["0000000123", "0000000456"],
-        "accession": [ROWS[0]["accession"], ROWS[1]["accession"]],
-        "form": ["10-K", "10-K"],
-        "filing_date": ["2024-03-01", "2023-02-15"],
-        "report_date": ["2023-12-31", "2022-12-31"],
-        "primary_document": ["filing.htm", "filing.htm"],
-        "document_path": ["filing.htm", "filing.htm"],
-        "archive_url": ["https://example.invalid/1", "https://example.invalid/2"],
-        "document_path_source": ["primary_document", "primary_document"],
-        "primary_exhibit_like": [False, False],
-        "reported_size": [100, 200],
-    }
-    for name in TARGET_SCHEMA.names:
-        if name.startswith("is_"):
-            rows[name] = (
-                [False, False] if name.endswith("numeric")
-                else [True, True]
-            )
-    names = TARGET_SCHEMA.names
-    assert set(rows) == set(names), set(names) ^ set(rows)
-    part = _write_part(root, snapshot_id, "filing_targets", rows, TARGET_SCHEMA)
-    spec = dag_specs.catalog_relation_specs()[0]
-    staging = root / snapshot_id
-    index_relations = build_index_parts(
-        [(root / part["path"], part["path"])], spec, staging,
-        path_prefix=f"{snapshot_id}/",
-    )
-    relations = {"filing_targets": [part], **index_relations}
-    manifest = publication_mod.build_manifest(
-        snapshot_id, "checkpoint", relations,
-        schema_versions={"filing_targets": "1.2.0",
-                         "company_profiles": "1.0.0"},
-        created_at="2026-01-01T00:00:00Z",
-    )
-    publication_mod.publish_snapshot(root, manifest, None)
-    publish_mod._checkpoint_catalog(root / _catalog_name())
-
-    intake = intake_mod.CatalogIntake(
-        _directory_provider(root), tmp_path / "cache"
-    )
-    assert intake.tip_snapshot_id() == snapshot_id
-    picked = intake.rows_for_accessions([ROWS[1]["accession"]])
-    assert len(picked) == 1
-    assert picked[0]["cik"] == "0000000456"
-    assert picked[0]["file_date"] == "2023-02-15"
-    assert picked[0]["period_of_report"] == "2022-12-31"
-    assert catalog_mod.validate_row(picked[0]) == picked[0]
-    all_rows = intake.all_rows()
-    assert [r["accession"] for r in all_rows] == [
-        ROWS[0]["accession"], ROWS[1]["accession"],
+def test_plan_intake_names_its_plan_and_collects_the_locatorless_row(tmp_path):
+    intake = _plan_fixture_root(tmp_path, [
+        _target(ROWS[0]),
+        _target(ROWS[1], accession=" ",
+                primary_document="", document_path=None,
+                archive_url=None),
+    ])
+    assert intake.verify() is True
+    assert intake.plan_id() == "fixture-plan"
+    assert intake.scope() == "deterministic"
+    rows = intake.rows()
+    assert [r["accession"] for r in rows] == [ROWS[0]["accession"]]
+    assert intake.skipped == [
+        {"accession": " ", "missing": ["document_path"]}
     ]
-    assert (tmp_path / "cache" / _catalog_name()).is_file()
+    assert catalog_mod.validate_row(rows[0]) == rows[0]
 
 
 class _FakeBrokerClient:

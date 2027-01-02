@@ -1,18 +1,25 @@
 """Producer entry point: python3 -m corpus.producer <command>.
 
-Commands: build (catalog rows to a local corpus directory: the
-local form, resuming from any standing manifest in the directory),
-build-bucket (the bucket-cached form: resume from the bucket's
-manifest in a cache directory, publish the new parts and the
-manifest last), publish (a built directory to its bucket), intake
-(catalog rows from the filing catalog's DAG snapshot, through the
-remote root form, to a JSON-lines file the build commands read;
-the rows the intake collects as unfetchable land in a skips file
-beside it, and a build given that file through --skips carries
-them into the manifest's skip record).
-The builds' fetcher is local (a directory by accession) or archives
-(the production form: broker-mediated transport over the package's
-managed SEC broker, venue work only).
+Commands: intake (a population's rows from its published target
+plan, to a JSON-lines file the build commands read; the rows the
+intake collects as unfetchable land in a skips file beside it, and
+a build given that file through --skips carries them into the
+manifest's skip record), build (catalog rows to a local corpus
+directory, resuming from any standing manifest in the directory:
+the production population's form, ending at its local manifest),
+build-bucket (the training population's form: its plan's rows
+built locally in a cache directory, then published to the corpus
+bucket, parts first and the manifest last, uploading only the
+parts the previously published manifest does not cover), publish
+(a built directory to its bucket).
+
+A population enters only as a target plan: the filing catalog
+pipeline's planning surface publishes the plan bundle (the
+production plan over the current catalog; the register
+population's seed-form plan), and the intake reads the bundle.
+The builds' fetcher is local (a directory by accession) or
+archives (the production transport form: broker-mediated over the
+package's managed SEC broker, venue work only).
 """
 
 import argparse
@@ -47,6 +54,15 @@ def _skipped_accessions(path):
     )
 
 
+def _plan_rows(plan_dir):
+    """One population's rows and skipped accessions, from its
+    published target-plan bundle through the plan intake."""
+    intake = intake_mod.PlanIntake(plan_dir)
+    rows = intake.rows()
+    skipped = tuple(entry["accession"] for entry in intake.skipped)
+    return intake, rows, skipped
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="corpus.producer")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -66,22 +82,18 @@ def main(argv=None):
     publish_parser.add_argument("--bucket", default="")
 
     bucket_parser = sub.add_parser("build-bucket")
-    bucket_parser.add_argument("--catalog", required=True)
+    bucket_parser.add_argument("--plan", required=True)
     bucket_parser.add_argument("--cache-dir", required=True)
     bucket_parser.add_argument("--bucket", default="")
     bucket_parser.add_argument("--fetcher", choices=["local", "archives"],
                                default="local")
     bucket_parser.add_argument("--src", default="")
-    bucket_parser.add_argument("--skips", default="")
     bucket_parser.add_argument("--retry-failed", action="store_true")
     bucket_parser.add_argument("--workers", type=int, default=1)
 
     intake_parser = sub.add_parser("intake")
+    intake_parser.add_argument("--plan", required=True)
     intake_parser.add_argument("--out", required=True)
-    intake_parser.add_argument("--cache", required=True)
-    intake_parser.add_argument("--source-dir", default="")
-    intake_parser.add_argument("--bucket", default="")
-    intake_parser.add_argument("--accessions", default="")
     intake_parser.add_argument("--skips-out", default="")
 
     args = parser.parse_args(argv)
@@ -100,38 +112,33 @@ def main(argv=None):
                "skipped": manifest["skipped_rows"]["count"],
                "failed": manifest["fetch_failures"]["count"]}
     elif args.command == "build-bucket":
+        intake, rows, skipped = _plan_rows(args.plan)
+        cache_dir = pathlib.Path(args.cache_dir)
+        standing_path = cache_dir / "catalog.json"
+        previous = (
+            json.loads(standing_path.read_text())
+            if standing_path.is_file() else None
+        )
         with _fetcher(args) as fetcher:
-            manifest = cache_mod.build_bucket_cached(
-                catalog_mod.read_catalog_rows(args.catalog),
-                fetcher, args.cache_dir, bucket=args.bucket or None,
-                skipped=_skipped_accessions(args.skips),
+            manifest = cache_mod.build_local(
+                rows, fetcher, cache_dir,
+                skipped=skipped,
                 retry_failed=args.retry_failed,
                 workers=args.workers, fetcher_kind=args.fetcher,
                 fetcher_src=args.src,
             )
+        publish_mod.publish_dir(
+            cache_dir, bucket=args.bucket or None,
+            previous_manifest=previous,
+        )
         out = {"built": args.cache_dir, "rows": manifest["total_rows"],
                "parts": len(manifest["parts"]),
                "skipped": manifest["skipped_rows"]["count"],
                "failed": manifest["fetch_failures"]["count"],
-               "bucket": args.bucket or manifest["bucket"]}
+               "bucket": args.bucket or manifest["bucket"],
+               "plan": intake.plan_id()}
     elif args.command == "intake":
-        if args.source_dir:
-            from edgar_sec.infra.storage.remote.local import (
-                LocalDirectoryProvider,
-            )
-
-            provider = LocalDirectoryProvider(args.source_dir)
-        else:
-            provider = intake_mod.bucket_provider(
-                args.bucket or build_mod.schema()["bucket"]
-            )
-        intake = intake_mod.CatalogIntake(provider, args.cache)
-        if args.accessions:
-            rows = intake.rows_for_accessions(
-                [a.strip() for a in args.accessions.split(",") if a.strip()]
-            )
-        else:
-            rows = intake.all_rows()
+        intake, rows, _skipped = _plan_rows(args.plan)
         with pathlib.Path(args.out).open("w") as handle:
             handle.writelines(
                 json.dumps(row, sort_keys=True) + "\n" for row in rows
@@ -142,7 +149,7 @@ def main(argv=None):
         )
         out = {"intake": args.out, "rows": len(rows),
                "skipped": len(intake.skipped), "skips": skips_out,
-               "tip": intake.tip_snapshot_id()}
+               "plan": intake.plan_id(), "scope": intake.scope()}
     else:
         manifest = publish_mod.publish_dir(args.dir, args.bucket or None)
         out = {"published": manifest["bucket"], "rows": manifest["total_rows"],

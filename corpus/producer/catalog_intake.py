@@ -1,86 +1,67 @@
-"""Catalog-row intake: the producer's in-repo producer of catalog
-rows, from the filing catalog's DAG snapshot.
+"""Population intake: the producer's rows, from a published
+target plan.
 
-Rows arrive from the filing catalog's DAG snapshots root at its
-bucket home under the working bucket's catalog/ prefix, read through
-the published package's RemoteCatalogRoot form, never from an
-untracked scratch script. The read sequence is the remote root's
-own: the root fetches the catalog file into its local cache when
-the cache lacks it (the freshness act), point reads prune parts by the
-declared accession index key and materialize only the located parts,
-digest-verified, and resolution runs unchanged on the cache.
+A population enters the producer as a target plan: an immutable,
+content-addressed bundle published by the filing catalog
+pipeline's planning surface (edgar_sec.pipelines.filing_catalog),
+never as a read over the whole catalog. The deterministic and
+policy scopes slice the current catalog by forms, suffixes, date
+selection, and limits, stratified by era and form-by-era quota;
+the seed scope carries a named accession set. Both of this
+programme's populations arrive in that form: the production plan
+over the current catalog, and the register population's seed-form
+plan. A selection the planning scopes cannot express is not
+authored here; it is an absence on the package's planning surface.
 
-The producer does not republish the catalog: later snapshots arrive
-by the catalog pipeline's own publication to the bucket, and this
-intake only reads. Providers are the package's fetch-by-path form:
-the bucket provider is the published package's bucket provider,
-built through its factory and composed with the working bucket's
-catalog/ prefix; the directory provider is the published package's
-LocalDirectoryProvider over a local snapshots root (the fixture and
-staging form). Rows map from the catalog's target schema fields to
-the corpus schema's catalog-row fields, carrying the catalog's
-materialized resolution columns (document_path,
-document_path_source, archive_url, primary_exhibit_like) beside the
-standing fields, and validate through the catalog module, the one
-validation home: a row with no derivable locator at all is
-collected into the intake's skip record (see CatalogIntake.skipped)
-and the intake proceeds over the remaining rows; every other
-validation failure refuses the intake.
+A plan bundle carries its selection as target parts (one parquet
+part per form partition, the catalog's filing_targets rows entire)
+beside its plan record and its locator groups. This intake
+verifies the bundle through the package's own completeness check,
+reads the target parts in the plan's recorded order, and maps
+each target to the corpus catalog-row fields through the catalog
+module, the one validation home: a row with no derivable locator
+at all is collected into the intake's skip record (see
+PlanIntake.skipped) and the intake proceeds over the remaining
+rows; every other validation failure refuses the intake. The
+producer does not republish the catalog and does not republish
+plans: later plans arrive by the catalog pipeline's own planning
+acts, and this intake only reads them.
 """
 
 from __future__ import annotations
 
+import json
 import pathlib
 
 from . import catalog as catalog_mod
 
-CATALOG_PREFIX = "catalog/"
-TARGET_RELATION = "filing_targets"
-INDEX_KEY = "accession"
 
-
-class PrefixedProvider:
-    """One provider composed with a bucket prefix: the wrapped
-    provider addresses a bucket-rooted store, and this root lives
-    under a prefix of a shared bucket, so fetches join the prefix
-    before delegating. Carries no hub logic of its own: the
-    download, the token, and the failure form are the wrapped
-    provider's."""
-
-    def __init__(self, provider, prefix=CATALOG_PREFIX):
-        self.provider = provider
-        self.prefix = prefix
-
-    @property
-    def name(self):
-        return self.provider.name + " prefix " + self.prefix
-
-    def fetch(self, relative_path, dest):
-        return self.provider.fetch(self.prefix + relative_path, dest)
-
-
-def bucket_provider(bucket, token=None, prefix=CATALOG_PREFIX):
-    """The catalog root's bucket provider: the published package's
-    bucket provider, built through its factory and composed with
-    the catalog/ prefix the snapshots root lives under in the
-    working bucket."""
-    from edgar_sec.infra.storage.remote.factory import build_provider
-
-    return PrefixedProvider(
-        build_provider("huggingface-bucket", bucket, token=token),
-        prefix=prefix,
-    )
-
-
-def _remote_root_class():
+def _plan_surface():
+    """The published package's filing-catalog planning surface,
+    imported at call time: the bundle completeness check, the
+    selection fingerprint, and the plan file name constants the
+    bundle's form is stated in."""
     try:
-        from edgar_sec.infra.storage.remote.root import RemoteCatalogRoot
+        from edgar_sec.foundation.runtime.paths import (
+            DATA_FILE_NAME,
+            PLAN_FILE_NAME,
+        )
+        from edgar_sec.pipelines.filing_catalog.paths import (
+            PLAN_TARGETS_DIR,
+        )
+        from edgar_sec.pipelines.filing_catalog.publication import (
+            plan_bundle_complete,
+            plan_fingerprint_from_plan,
+        )
     except ImportError as exc:
         raise RuntimeError(
-            "catalog intake requires the published dependency "
+            "plan intake requires the published dependency "
             "(the pin stands in pyproject.toml)"
         ) from exc
-    return RemoteCatalogRoot
+    return (
+        PLAN_FILE_NAME, DATA_FILE_NAME, PLAN_TARGETS_DIR,
+        plan_bundle_complete, plan_fingerprint_from_plan,
+    )
 
 
 def map_target(target):
@@ -113,63 +94,89 @@ def row_of_target(target):
     return catalog_mod.validate_row(map_target(target))
 
 
-class CatalogIntake:
-    """The intake over one catalog snapshots root: a provider and a
-    local cache directory, read through the remote root form. Rows
-    with no derivable locator at all (the one skippable defect)
-    collect in self.skipped, in read order, each entry naming the
+class PlanIntake:
+    """The intake over one published target-plan bundle: its plan
+    record, its completeness under the package's check, and its
+    target rows as validated corpus catalog rows. Rows with no
+    derivable locator at all (the one skippable defect) collect
+    in self.skipped, in read order, each entry naming the
     accession and the missing field; the reads return only the
     buildable rows."""
 
-    def __init__(self, provider, cache_root, branch=None):
-        self.provider = provider
-        self.cache_root = pathlib.Path(cache_root)
-        self.branch = branch
-        self._root = None
+    def __init__(self, plan_dir):
+        self.plan_dir = pathlib.Path(plan_dir)
+        (plan_file, _data_file, _targets_dir, _complete, _fingerprint) = (
+            _plan_surface()
+        )
+        meta_path = self.plan_dir / plan_file
+        if not meta_path.is_file():
+            raise FileNotFoundError(
+                "plan bundle carries no plan record: " + str(self.plan_dir)
+            )
+        self._meta = json.loads(meta_path.read_text())
         self.skipped = []
 
-    def root(self):
-        if self._root is None:
-            RemoteCatalogRoot = _remote_root_class()
-            self._root = RemoteCatalogRoot(
-                self.provider, self.cache_root, branch=self.branch
+    def meta(self):
+        """The bundle's plan record, as published."""
+        return dict(self._meta)
+
+    def plan_id(self):
+        """The plan's content-addressed identity, as its record
+        names it."""
+        return self._meta.get("plan_id")
+
+    def scope(self):
+        """The planning scope the bundle was selected under."""
+        return self._meta.get("scope")
+
+    def verify(self):
+        """The bundle's completeness under the package's own
+        check: every required file standing, every recorded target
+        part present with its recorded rows, bytes, and digest."""
+        (_f, _d, _t, plan_bundle_complete, _fp) = _plan_surface()
+        if not plan_bundle_complete(self.plan_dir, self.scope() or ""):
+            raise ValueError(
+                "plan bundle is incomplete: " + str(self.plan_dir)
             )
-        return self._root
+        return True
 
-    def refresh(self):
-        """The freshness act, forced: drop the cached catalog file
-        so the next read fetches the bucket's current catalog. Parts
-        already materialized stay; their digests re-verify on use.
-        The catalog file name is the published package's, from its
-        DAG paths module."""
-        from edgar_sec.infra.storage.dag.paths import CATALOG_DB_NAME
+    def fingerprint(self):
+        """The bundle's selection fingerprint, recomputed through
+        the package's form over its plan record and locator keys."""
+        (_f, _d, _t, _c, plan_fingerprint_from_plan) = _plan_surface()
+        return plan_fingerprint_from_plan(self.plan_dir, self._meta)
 
-        for name in (CATALOG_DB_NAME, CATALOG_DB_NAME + "-wal",
-                     CATALOG_DB_NAME + "-shm"):
-            (self.cache_root / name).unlink(missing_ok=True)
-        self._root = None
-
-    def tip_snapshot_id(self):
-        """The snapshot id the branch pointer names in the fetched
-        catalog."""
-        return self.root().tip_snapshot_id()
+    def _target_part_paths(self):
+        """The bundle's target parts, in the plan's recorded
+        order: the plan record's target_parts entries where it
+        carries them, else the targets partitions in path order."""
+        recorded = self._meta.get("target_parts")
+        if recorded:
+            return [self.plan_dir / part["path"] for part in recorded]
+        (_f, data_file, targets_dir, _c, _fp) = _plan_surface()
+        return sorted(
+            self.plan_dir.glob(
+                targets_dir + "/form=*/" + data_file
+            )
+        )
 
     def _collect_skip(self, skip):
         if all(entry["accession"] != skip["accession"]
                for entry in self.skipped):
             self.skipped.append(skip)
 
-    def _read_rows(self, paths, accessions=None):
+    def rows(self):
+        """Every row the plan selects, in target-part order: the
+        completeness check first, then each part's targets mapped
+        and validated through the catalog module, the skip record
+        collecting the rows with no derivable locator."""
         import pyarrow.parquet as pq
 
+        self.verify()
         rows = []
-        for path in paths:
+        for path in self._target_part_paths():
             table = pq.read_table(path)
             for target in table.to_pylist():
-                if accessions is not None and (
-                    target["accession"] not in accessions
-                ):
-                    continue
                 row, skip = catalog_mod.partition_row(
                     map_target(target)
                 )
@@ -178,28 +185,3 @@ class CatalogIntake:
                     continue
                 rows.append(row)
         return rows
-
-    def rows_for_accessions(self, accessions):
-        """The catalog rows for the named accessions: the declared
-        accession key index locates the source rows, only the
-        located parts materialize, digest-verified, and the rows
-        read from them in accession order."""
-        wanted = list(dict.fromkeys(accessions))
-        if not wanted:
-            return []
-        located = self.root().resolve_key(
-            TARGET_RELATION, INDEX_KEY, wanted
-        )
-        part_paths = sorted(
-            {loc[0] for locs in located.values() for loc in locs}
-        )
-        paths = [self.cache_root / part_path for part_path in part_paths]
-        rows = self._read_rows(paths, set(wanted))
-        order = {accession: i for i, accession in enumerate(wanted)}
-        rows.sort(key=lambda row: order[row["accession"]])
-        return rows
-
-    def all_rows(self):
-        """Every catalog row at the pinned tip, in part order."""
-        paths = self.root().resolve_relation(TARGET_RELATION)
-        return self._read_rows(list(paths))
