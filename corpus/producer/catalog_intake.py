@@ -129,22 +129,27 @@ class PlanIntake:
                for entry in self.skipped):
             self.skipped.append(skip)
 
+    def iter_rows(self, batch_size=1024):
+        """Yield rows the plan selects, in target-part order, reading
+        one Arrow batch per target part at a time so no plan-wide list
+        stands in memory."""
+        import pyarrow.parquet as pq
+
+        self.verify()
+        for path in self._target_part_paths():
+            parquet_file = pq.ParquetFile(path)
+            for batch in parquet_file.iter_batches(batch_size=batch_size):
+                for target in batch.to_pylist():
+                    row, skip = catalog_mod.partition_row(
+                        map_target(target)
+                    )
+                    if skip is not None:
+                        self._collect_skip(skip)
+                        continue
+                    yield row
+
     def rows(self):
         """Every row the plan selects, in target-part order: the
         completeness check first, then each part's targets mapped and
         validated through the catalog module."""
-        import pyarrow.parquet as pq
-
-        self.verify()
-        rows = []
-        for path in self._target_part_paths():
-            table = pq.read_table(path)
-            for target in table.to_pylist():
-                row, skip = catalog_mod.partition_row(
-                    map_target(target)
-                )
-                if skip is not None:
-                    self._collect_skip(skip)
-                    continue
-                rows.append(row)
-        return rows
+        return list(self.iter_rows())

@@ -35,13 +35,11 @@ def _skipped_accessions(path):
     )
 
 
-def _plan_rows(plan_dir):
-    """One population's rows and skipped accessions, from its
+def _plan_stream(plan_dir):
+    """One population's intake and lazy row stream, from its
     published target-plan bundle through the plan intake."""
     intake = intake_mod.PlanIntake(plan_dir)
-    rows = intake.rows()
-    skipped = tuple(entry["accession"] for entry in intake.skipped)
-    return intake, rows, skipped
+    return intake, intake.iter_rows()
 
 
 def main(argv=None):
@@ -93,7 +91,7 @@ def main(argv=None):
                "skipped": manifest["skipped_rows"]["count"],
                "failed": manifest["fetch_failures"]["count"]}
     elif args.command == "build-bucket":
-        intake, rows, skipped = _plan_rows(args.plan)
+        intake, rows = _plan_stream(args.plan)
         cache_dir = pathlib.Path(args.cache_dir)
         standing_path = cache_dir / "catalog.json"
         previous = (
@@ -103,7 +101,9 @@ def main(argv=None):
         with _fetcher(args) as fetcher:
             manifest = cache_mod.build_local(
                 rows, fetcher, cache_dir,
-                skipped=skipped,
+                skipped=lambda: tuple(
+                    entry["accession"] for entry in intake.skipped
+                ),
                 retry_failed=args.retry_failed,
                 workers=args.workers, fetcher_kind=args.fetcher,
                 fetcher_src=args.src,
@@ -119,16 +119,17 @@ def main(argv=None):
                "bucket": args.bucket or manifest["bucket"],
                "plan": intake.plan_id()}
     elif args.command == "intake":
-        intake, rows, _skipped = _plan_rows(args.plan)
+        intake, rows = _plan_stream(args.plan)
+        row_count = 0
         with pathlib.Path(args.out).open("w") as handle:
-            handle.writelines(
-                json.dumps(row, sort_keys=True) + "\n" for row in rows
-            )
+            for row in rows:
+                handle.write(json.dumps(row, sort_keys=True) + "\n")
+                row_count += 1
         skips_out = args.skips_out or (args.out + ".skips.json")
         pathlib.Path(skips_out).write_text(
             json.dumps(intake.skipped, indent=1, sort_keys=True) + "\n"
         )
-        out = {"intake": args.out, "rows": len(rows),
+        out = {"intake": args.out, "rows": row_count,
                "skipped": len(intake.skipped), "skips": skips_out,
                "plan": intake.plan_id(), "scope": intake.scope()}
     else:

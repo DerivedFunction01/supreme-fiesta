@@ -467,6 +467,12 @@ def _pool_work(row):
     return ("record", record)
 
 
+def _pool_work_keyed(row):
+    """Pooled outcome paired with its accession, for streaming
+    fold-back in catalog order without retaining the input list."""
+    return (row["accession"], _pool_work(row))
+
+
 def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
                  cleaner=clean_mod.clean_to_text, raw_sink=None,
                  skipped=(), retry_failed=False, workers=1,
@@ -480,11 +486,6 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
     parts, covered, total, skip_accessions, standing_failures = (
         _standing(out_dir, spec)
     )
-    seen_skips = set(skip_accessions)
-    for accession in skipped:
-        if accession not in seen_skips:
-            seen_skips.add(accession)
-            skip_accessions.append(accession)
     failures = {}
     for entry in standing_failures:
         failures[entry["accession"]] = entry
@@ -507,15 +508,16 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
         buffer.clear()
 
     covered_rows = []
-    work_rows = []
     submitted = set()
-    for row in rows:
-        accession = row["accession"]
-        if accession in covered or accession in submitted:
-            covered_rows.append(accession)
-            continue
-        submitted.add(accession)
-        work_rows.append(row)
+
+    def iter_work_rows():
+        for row in rows:
+            accession = row["accession"]
+            if accession in covered or accession in submitted:
+                covered_rows.append(accession)
+                continue
+            submitted.add(accession)
+            yield row
 
     def fold(accession, outcome):
         nonlocal total
@@ -544,11 +546,12 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
             initargs=(pool_spec, cleaner),
             maxtasksperchild=_reclaim_interval(),
         ) as pool:
-            outcomes = pool.map(_pool_work, work_rows)
-        for row, outcome in zip(work_rows, outcomes):
-            fold(row["accession"], outcome)
+            for accession, outcome in pool.imap(
+                _pool_work_keyed, iter_work_rows(), chunksize=1
+            ):
+                fold(accession, outcome)
     else:
-        for row in work_rows:
+        for row in iter_work_rows():
             try:
                 outcome = (
                     "record", record_for(row, fetcher, cleaner, raw_sink)
@@ -559,6 +562,12 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
                 )
             fold(row["accession"], outcome)
     flush()
+    resolved_skipped = skipped() if callable(skipped) else skipped
+    seen_skips = set(skip_accessions)
+    for accession in resolved_skipped:
+        if accession not in seen_skips:
+            seen_skips.add(accession)
+            skip_accessions.append(accession)
     failure_entries = list(failures.values())
     manifest = {
         "schema": spec["schema"],
