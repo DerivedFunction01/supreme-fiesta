@@ -323,6 +323,45 @@ def _sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def _sha256_file(path, chunk_size=1024 * 1024):
+    """Streaming SHA-256 digest of a file without reading it whole."""
+    digest = hashlib.sha256()
+    with pathlib.Path(path).open("rb") as handle:
+        while True:
+            chunk = handle.read(chunk_size)
+            if not chunk:
+                break
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def corpus_part_schema():
+    """The Arrow schema for one parquet corpus part, named by
+    the corpus schema's document_record_fields and
+    document_entry_fields."""
+    import pyarrow as pa
+
+    doc_struct = pa.struct([
+        ("role", pa.string()),
+        ("name", pa.string()),
+        ("sha256", pa.string()),
+        ("path_source", pa.string()),
+        ("catalogued_name", pa.string()),
+    ])
+    return pa.schema([
+        ("filing_key", pa.string()),
+        ("cik", pa.string()),
+        ("accession", pa.string()),
+        ("form", pa.string()),
+        ("file_date", pa.string()),
+        ("period_of_report", pa.string()),
+        ("fiscal_year", pa.int64()),
+        ("documents", pa.list_(doc_struct)),
+        ("sentences", pa.list_(pa.list_(pa.string()))),
+        ("token_count", pa.int64()),
+    ])
+
+
 def corpus_identity(manifest):
     """The corpus identity of a manifest: a hash over the schema
     name and version and every part's path, rows, and sha256, in
@@ -396,16 +435,19 @@ def _standing(out_dir, spec):
             "standing corpus manifest schema mismatch: "
             + str(manifest.get("schema")) + " " + str(manifest.get("version"))
         )
+    import pyarrow.parquet as pq
+
     covered = set()
     for part in manifest["parts"]:
-        data = (out_dir / part["path"]).read_bytes()
-        if _sha256(data) != part["sha256"]:
+        part_path = out_dir / part["path"]
+        if _sha256_file(part_path) != part["sha256"]:
             raise ValueError(
                 "standing corpus part sha256 mismatch: " + part["path"]
             )
-        for line in data.decode().splitlines():
-            if line.strip():
-                covered.add(json.loads(line)["accession"])
+        pq_file = pq.ParquetFile(part_path)
+        for batch in pq_file.iter_batches(columns=["accession"]):
+            for value in batch.column(0).to_pylist():
+                covered.add(value)
     skipped = list(
         manifest.get("skipped_rows", {}).get("accessions", [])
     )
@@ -496,14 +538,19 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
     def flush():
         if not buffer:
             return
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+
         name = spec["part_path_form"].format(index=len(parts))
-        data = "".join(
-            json.dumps(record, sort_keys=True) + "\n" for record in buffer
-        ).encode()
-        (out_dir / name).write_bytes(data)
+        part_path = out_dir / name
+        part_schema = corpus_part_schema()
+        table = pa.Table.from_pylist(buffer, schema=part_schema)
+        pq.write_table(table, part_path)
+        row_count = len(buffer)
+        byte_size = part_path.stat().st_size
         parts.append(
-            {"path": name, "rows": len(buffer), "bytes": len(data),
-             "sha256": _sha256(data)}
+            {"path": name, "rows": row_count, "bytes": byte_size,
+             "sha256": _sha256_file(part_path)}
         )
         buffer.clear()
 

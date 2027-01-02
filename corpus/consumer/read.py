@@ -1,16 +1,18 @@
 """Reading the published corpus: manifest first, parts verified.
-Each part's sha256 is verified against the manifest before the part
-is read; a mismatch is refused by name. Records are validated
-against the schema's declared fields as they stream."""
+Each parquet part's sha256 is verified against the manifest before
+the part is read; a mismatch is refused by name. Records are
+validated against the schema's declared fields as they stream
+batch-wise from parquet."""
 
 from __future__ import annotations
 
-import hashlib
 import json
 import pathlib
 
 from corpus.paths import SCHEMA_PATH
 from corpus.producer import build as build_mod
+
+READ_BATCH_ROWS = 64
 
 
 def schema():
@@ -24,7 +26,7 @@ def bucket_parts(field=None):
 
 
 class Corpus:
-    """A verified, streaming read over one published corpus."""
+    """A verified, streaming read over one published parquet corpus."""
 
     def __init__(self, source_dir):
         self.dir = pathlib.Path(source_dir)
@@ -43,22 +45,43 @@ class Corpus:
         module's identity over the manifest, the form's one home."""
         return build_mod.corpus_identity(self.manifest)
 
-    def records(self):
-        """Yield the corpus's document records, in manifest order."""
+    def verify_part(self, part):
+        """Verify one manifest part's sha256 in streaming chunks and
+        return its local path."""
+        path = self.dir / part["path"]
+        digest = build_mod._sha256_file(path)
+        if digest != part["sha256"]:
+            raise ValueError("corpus part sha256 mismatch: " + part["path"])
+        return path
+
+    def iter_parts(self):
+        """Yield (part_meta, verified_path) pairs in manifest order."""
         for part in self.manifest["parts"]:
-            data = (self.dir / part["path"]).read_bytes()
-            digest = hashlib.sha256(data).hexdigest()
-            if digest != part["sha256"]:
-                raise ValueError("corpus part sha256 mismatch: " + part["path"])
-            for line in data.decode().splitlines():
-                if not line.strip():
-                    continue
-                record = json.loads(line)
-                missing = [name for name in self._fields if name not in record]
-                if missing:
-                    raise ValueError(
-                        "corpus record missing fields: " + ", ".join(missing)
-                    )
+            yield part, self.verify_part(part)
+
+    def iter_batches(self, batch_size=READ_BATCH_ROWS, columns=None):
+        """Yield (part_meta, Arrow RecordBatch) pairs across all
+        verified parquet parts in manifest order."""
+        import pyarrow.parquet as pq
+
+        for part, path in self.iter_parts():
+            pq_file = pq.ParquetFile(path)
+            present = set(pq_file.schema_arrow.names)
+            missing = [name for name in self._fields if name not in present]
+            if missing:
+                raise ValueError(
+                    "corpus record missing fields: " + ", ".join(missing)
+                )
+            for batch in pq_file.iter_batches(
+                batch_size=batch_size, columns=columns
+            ):
+                yield part, batch
+
+    def records(self, batch_size=READ_BATCH_ROWS):
+        """Yield the corpus's document records, in manifest order,
+        streaming one Arrow batch at a time."""
+        for _part, batch in self.iter_batches(batch_size=batch_size):
+            for record in batch.to_pylist():
                 yield record
 
 

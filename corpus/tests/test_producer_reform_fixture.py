@@ -96,8 +96,8 @@ def test_resumed_build_produces_only_the_uncovered_parts(tmp_path):
     assert second_fetcher.fetched == [ROWS[2]["accession"]]
     assert resumed["total_rows"] == 3
     assert [p["path"] for p in resumed["parts"]] == [
-        "parts/part-0000.jsonl", "parts/part-0001.jsonl",
-        "parts/part-0002.jsonl",
+        "parts/part-0000.parquet", "parts/part-0001.parquet",
+        "parts/part-0002.parquet",
     ]
     for path, data in standing.items():
         assert (out / path).read_bytes() == data
@@ -131,8 +131,8 @@ def test_resumed_publish_uploads_only_uncovered_parts(
         provider=_bucket_provider(), previous_manifest=first,
     )
     uploaded = [dest for batch in hub.batches for dest in batch]
-    assert "parts/part-0000.jsonl" not in uploaded
-    assert "parts/part-0001.jsonl" in uploaded
+    assert "parts/part-0000.parquet" not in uploaded
+    assert "parts/part-0001.parquet" in uploaded
     assert uploaded[-1] == "catalog.json"
     assert manifest["total_rows"] == 2
 

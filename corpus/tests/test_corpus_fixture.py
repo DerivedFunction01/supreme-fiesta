@@ -129,7 +129,7 @@ def test_consumer_refuses_a_tampered_part(tmp_path):
     rows = list(catalog_mod.read_catalog_rows(catalog))
     build_mod.build_corpus(rows, build_mod.LocalFetcher(src), out,
                            cleaner=CLEANER)
-    part = out / "parts" / "part-0000.jsonl"
+    part = out / "parts" / "part-0000.parquet"
     part.write_bytes(part.read_bytes() + b" ")
     with pytest.raises(ValueError, match="sha256 mismatch"):
         list(read_mod.Corpus(out).records())
@@ -237,7 +237,7 @@ def test_publish_against_a_stand_in_client(tmp_path):
     provider = _FakeProvider()
     manifest = publish_mod.publish_dir(out, provider=provider)
     prefix = build_mod.bucket_parts(manifest["bucket"])[1]
-    assert provider.batches[0] == [prefix + "/parts/part-0000.jsonl"]
+    assert provider.batches[0] == [prefix + "/parts/part-0000.parquet"]
     assert provider.puts == [prefix + "/catalog.json"]
 
 

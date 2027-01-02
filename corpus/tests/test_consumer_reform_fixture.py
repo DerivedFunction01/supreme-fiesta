@@ -404,7 +404,7 @@ def test_build_refuses_a_tampered_corpus_part(tmp_path):
         tmp_path, ROWS[:1], [(BODY, EXHIBIT)],
     )
     lists_dir, _set_hash = _write_lists(tmp_path)
-    part = corpus_dir / "parts" / "part-0000.jsonl"
+    part = corpus_dir / "parts" / "part-0000.parquet"
     part.write_bytes(part.read_bytes() + b" ")
     with pytest.raises(ValueError, match="sha256 mismatch"):
         consumer_build.build_hit_store(

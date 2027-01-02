@@ -94,13 +94,11 @@ class _ClassFailingFetcher:
 
 
 def _read_records(out):
-    import json as json_mod
+    import pyarrow.parquet as pq
 
     records = []
-    for part in sorted((out / "parts").glob("*.jsonl")):
-        for line in part.read_text().splitlines():
-            if line.strip():
-                records.append(json_mod.loads(line))
+    for part in sorted((out / "parts").glob("*.parquet")):
+        records.extend(pq.read_table(part).to_pylist())
     return records
 
 
