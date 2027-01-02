@@ -168,6 +168,15 @@ carries it) builds the corpus. Its contract:
   neighbour path (a zero-hit node decided by its nearest priced
   neighbour) is a different mechanism and discharges nothing in
   this section (D-16).
+- Standing state, reconciled with the engine as it stands: the
+  neighbour path is retired in the re-form and no form of it
+  stands. The compiled strictness_ordering document carries the
+  ordering only: no neighbour rule and no proxy-decision flag
+  stands in it. A zero-hit node is decided by nothing: it prices
+  at zero and its cell reads unpriced or open. The engine's
+  strictness function (screen.strictness_of, over the ordering
+  document) stands in the retired path's place for the ceiling's
+  re-entry controls, and it decides no zero-hit node.
 
 ## 4. Producer, consumer, and the caches
 

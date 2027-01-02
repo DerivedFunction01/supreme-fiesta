@@ -99,6 +99,10 @@ Every split cell carries its basis, and a basis that cannot be named is not writ
 
 Provenance decides eligibility, never the outcome: a read-decided INACTIVE cell is eligible for all three bands of the split, and a cascade-only cell (priced, never read) requires a read before any band (c) state write, because no read evidence stands behind it.
 
+#### Face accounting: the unknown-form attribution rule
+
+One bounded attribution crosses classes in face accounting, and it is a rule of the accounting, not an inference of the tree. Where a hit row's form is not in the node set and the row carries a positive gold label, the gold document is attributed to every class that claimed that document under any known form (the engine's compute_cells, classifier/querytree/cells.py). The bounds: it moves no claim, only a recall denominator; it reaches only positive-gold rows on unknown forms; and a document no class claimed under any known form is attributed nowhere and counted as unattributed in the face record. A cell's recall face can therefore move on another class's forms over documents both classes touch, and a reader of the faces reads that movement under this rule, not as the cell's own evidence.
+
 ## 2. Harvest: EFTS first, fixtures second, normalisation last
 
 - **The harvest collects hits, and only hits.** This stage does not filter: non-use mentions, boilerplate, policy text, and every other hit that later classification will reject are all harvested and stored alike. Filtering is a later stage's job, over the stored store, a hit excluded at harvest is evidence destroyed, so no hit is excluded at harvest.

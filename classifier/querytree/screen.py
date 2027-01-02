@@ -60,6 +60,9 @@ def _context_sets():
     return {}
 
 
+# The ordering document carries no neighbour rule: the
+# neighbour path stands retired (reform spec, D-16), and a
+# zero-hit node is decided by nothing.
 def load_ordering(store):
     """The strictness ordering, as list data: the store's
     strictness_ordering document, loaded at init from the
