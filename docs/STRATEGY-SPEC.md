@@ -103,6 +103,19 @@ Provenance decides eligibility, never the outcome: a read-decided INACTIVE cell 
 
 One bounded attribution crosses classes in face accounting, and it is a rule of the accounting, not an inference of the tree. Where a hit row's form is not in the node set and the row carries a positive gold label, the gold document is attributed to every class that claimed that document under any known form (the engine's compute_cells, classifier/querytree/cells.py). The bounds: it moves no claim, only a recall denominator; it reaches only positive-gold rows on unknown forms; and a document no class claimed under any known form is attributed nowhere and counted as unattributed in the face record. A cell's recall face can therefore move on another class's forms over documents both classes touch, and a reader of the faces reads that movement under this rule, not as the cell's own evidence.
 
+#### Boilerplate family classification
+
+The 38 classes of `classifier/boilerplate.py:BOILERPLATE_CLASSES` carry the following adopted band and placement classification:
+
+| Band and placement | Count | Families |
+|---|---|---|
+| Discard-entire, pre-tree placement supported | 29 | accounting_standard_summary, aoci_balance_sheet_line, arm_loan_cap_boilerplate, asc815_generic_hedge_rule, cash_flow_statement_line, cds_market_indicator_reference, cftc_mandatory_clearing_boilerplate, credit_agreement_definition, credit_commitment_loc_boilerplate, cross_reference_pointer, debt_discount_amort, derivative_accounting_note, designation_definition, earnings_per_share_note, embedded_derivative_standard_summary, equity_comp_plan, equity_line_of_credit_boilerplate, equity_offering_program, fair_value_input_hierarchy, filing_furniture, hedge_documentation, immaterial_dismissal, isda_swap_definition, libor_transition, litigation_reference, market_risk_item_heading, non_gaap_reconciliation, off_balance_sheet_disclaimer, stock_comp_net_share |
+| Discard-entire, in-tree placement | 1 | aoci_reclassification_policy |
+| Similar band, in-tree by construction | 7 | cva_dva_valuation_adjustment, hypothetical_rate_sensitivity_boilerplate, no_fx_hedging_policy, policy_may_use, receivables_credit_risk_concentration, risk_factor_non_derivative_policy, speculative_trading_disclaimer |
+| Out of the noise set for the non-use side | 1 | non_use_statement |
+
+`non_use_statement` is excluded only from use-side claims. On the non-use side it is decision evidence (the prose form of `EXPLICIT_NONE`), retained in the pool and read from the non-use assertion partition. Its placement is in-tree by construction.
+
 ## 2. Harvest: EFTS first, fixtures second, normalisation last
 
 - **The harvest collects hits, and only hits.** This stage does not filter: non-use mentions, boilerplate, policy text, and every other hit that later classification will reject are all harvested and stored alike. Filtering is a later stage's job, over the stored store, a hit excluded at harvest is evidence destroyed, so no hit is excluded at harvest.
