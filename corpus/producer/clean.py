@@ -25,7 +25,8 @@ def clean_to_text(raw):
     package's normalize call with this consumer's options."""
     CleaningOptions, normalize_html_document = _normalize()
     html = raw.decode("utf-8", errors="replace")
-    return str(
+    raw = None
+    cleaned = str(
         normalize_html_document(
             html,
             options=CleaningOptions(
@@ -36,3 +37,5 @@ def clean_to_text(raw):
             ),
         )
     )
+    html = None
+    return cleaned

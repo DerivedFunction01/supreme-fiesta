@@ -123,6 +123,22 @@ class BucketRawSink:
         return dest
 
 
+def _reclaim_interval():
+    """The package's standing worker-recycling and reclaim cadence."""
+    from edgar_sec.pipelines.document_inventory.worker import (
+        RECLAIM_INTERVAL,
+    )
+
+    return RECLAIM_INTERVAL
+
+
+def _reclaim():
+    """Release freed heap pages through the package's standing form."""
+    from edgar_sec.foundation.runtime.memory import reclaim
+
+    reclaim()
+
+
 def _placeholder_names():
     from edgar_sec.domain.document.path_facts import (
         PLACEHOLDER_PRIMARY_FILENAMES,
@@ -211,39 +227,45 @@ class BrokerFetcher:
             + str(result.get("error"))
         )
 
-    def _select_bundle_member(self, row, raw):
-        """The filing's own document inside a fetched bundle, by form
-        type, through the package's bundle library form: (name, bytes)
-        for the one match, a FetchFailure otherwise."""
+    def _select_bundle_member_from_file(self, row, source, staging):
+        """Extract the filing's own document from a staged bundle file
+        by form type, through the package's bundle library form."""
         from edgar_sec.engine.document.unpacking.streaming import (
             BundleExtractionFailure,
             extract_bundle_document_by_type,
         )
 
+        destination = pathlib.Path(staging) / "selected"
+        result = extract_bundle_document_by_type(
+            source, row["form"], destination
+        )
+        if isinstance(result, BundleExtractionFailure):
+            if result.code == "duplicate_document_type":
+                raise FetchFailure(
+                    FAILURE_AMBIGUOUS,
+                    f"{row['accession']}: bundle carries "
+                    f"{result.matching_sequences} documents of "
+                    f"type {row['form']}",
+                )
+            raise FetchFailure(
+                FAILURE_REQUIRED_MISSING,
+                f"{row['accession']}: bundle carries no document "
+                f"of type {row['form']} ({result.code})",
+            )
+        name = result.selected.filename or row["document_path"]
+        return name, destination.read_bytes()
+
+    def _select_bundle_member(self, row, raw):
+        """The filing's own document inside a fetched bundle, by form
+        type, through the package's bundle library form: (name, bytes)
+        for the one match, a FetchFailure otherwise."""
         with tempfile.TemporaryDirectory(
             prefix="corpus-bundle-"
         ) as staging:
             source = pathlib.Path(staging) / "bundle.txt"
             source.write_bytes(raw)
-            destination = pathlib.Path(staging) / "selected"
-            result = extract_bundle_document_by_type(
-                source, row["form"], destination
-            )
-            if isinstance(result, BundleExtractionFailure):
-                if result.code == "duplicate_document_type":
-                    raise FetchFailure(
-                        FAILURE_AMBIGUOUS,
-                        f"{row['accession']}: bundle carries "
-                        f"{result.matching_sequences} documents of "
-                        f"type {row['form']}",
-                    )
-                raise FetchFailure(
-                    FAILURE_REQUIRED_MISSING,
-                    f"{row['accession']}: bundle carries no document "
-                    f"of type {row['form']} ({result.code})",
-                )
-            name = result.selected.filename or row["document_path"]
-            return name, destination.read_bytes()
+            raw = None
+            return self._select_bundle_member_from_file(row, source, staging)
 
     def _primary(self, row):
         primary = str(row.get("primary_document") or "").strip()
@@ -259,7 +281,15 @@ class BrokerFetcher:
             )
         if row.get("document_path_source") == "submission_bundle":
             raw = self._fetch_bytes(row["archive_url"])
-            name, selected = self._select_bundle_member(row, raw)
+            with tempfile.TemporaryDirectory(
+                prefix="corpus-bundle-"
+            ) as staging:
+                source = pathlib.Path(staging) / "bundle.txt"
+                source.write_bytes(raw)
+                raw = None
+                name, selected = self._select_bundle_member_from_file(
+                    row, source, staging
+                )
             return ("primary", name, selected)
         url = row["archive_url"]
         name = url.rsplit("/", 1)[-1] if url else row["document_path"]
@@ -317,7 +347,9 @@ def record_for(row, fetcher, cleaner=clean_mod.clean_to_text, raw_sink=None):
     before it is cleaned."""
     documents = []
     sentences = []
-    for role, name, raw in fetcher.fetch(row):
+    fetched = list(fetcher.fetch(row))
+    while fetched:
+        role, name, raw = fetched.pop(0)
         if raw_sink is not None:
             raw_sink.put(row, role, name, raw)
         entry = {"role": role, "name": name, "sha256": _sha256(raw)}
@@ -328,7 +360,13 @@ def record_for(row, fetcher, cleaner=clean_mod.clean_to_text, raw_sink=None):
             entry["path_source"] = "primary_document"
             entry["catalogued_name"] = name
         documents.append(entry)
-        sentences.extend(tokenize_mod.tokenize_text(cleaner(raw)))
+        cleaned = cleaner(raw)
+        raw = None
+        tokens = tokenize_mod.tokenize_text(cleaned)
+        cleaned = None
+        sentences.extend(tokens)
+        tokens = None
+    fetched = None
     return {
         "filing_key": catalog_mod.filing_key_of(row),
         "cik": row["cik"],
@@ -387,6 +425,7 @@ def _pool_init(spec, cleaner):
     """One pool worker's standing state: its own fetcher and raw
     sink, built from the spec's plain data; the production fetcher
     starts its own managed broker in the worker."""
+    atexit.register(_reclaim)
     if spec["fetcher"] == "archives":
         fetcher = BrokerFetcher()
         atexit.register(fetcher.close)
@@ -400,7 +439,8 @@ def _pool_init(spec, cleaner):
             spec["bucket"], spec["sink_root"], token=spec["token"]
         )
     _POOL_STATE.update(
-        fetcher=fetcher, raw_sink=raw_sink, cleaner=cleaner
+        fetcher=fetcher, raw_sink=raw_sink, cleaner=cleaner,
+        processed=0, reclaim_interval=_reclaim_interval(),
     )
 
 
@@ -415,6 +455,15 @@ def _pool_work(row):
         )
     except FetchFailure as failure:
         return ("failure", failure.failure_class, failure.reason)
+    finally:
+        processed = _POOL_STATE.get("processed", 0) + 1
+        _POOL_STATE["processed"] = processed
+        interval = _POOL_STATE.get("reclaim_interval")
+        if interval is None:
+            interval = _reclaim_interval()
+            _POOL_STATE["reclaim_interval"] = interval
+        if processed % interval == 0:
+            _reclaim()
     return ("record", record)
 
 
@@ -490,7 +539,10 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
             raise ValueError("the pooled form requires pool_spec")
         context = multiprocessing.get_context("fork")
         with context.Pool(
-            workers, initializer=_pool_init, initargs=(pool_spec, cleaner)
+            workers,
+            initializer=_pool_init,
+            initargs=(pool_spec, cleaner),
+            maxtasksperchild=_reclaim_interval(),
         ) as pool:
             outcomes = pool.map(_pool_work, work_rows)
         for row, outcome in zip(work_rows, outcomes):
