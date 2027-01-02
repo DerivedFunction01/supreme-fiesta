@@ -6,6 +6,7 @@ publishes the hit rows as one DAG node under the pair identity."""
 from __future__ import annotations
 
 import pathlib
+import tempfile
 
 from corpus.producer import publication as publication_mod
 
@@ -17,22 +18,22 @@ from . import store as store_mod
 
 def build_hit_store(corpus_dir, hit_root, lists_dir=None,
                     expected_parent_id=None, created_at=""):
-    """A full rebuild: match the whole corpus and publish the hit
-    store as a checkpoint node under its pair identity."""
+    """A full rebuild: match the corpus in batches, stage each batch
+    to parquet, and publish the hit store as a checkpoint node under
+    its pair identity."""
     corpus = read_mod.Corpus(corpus_dir)
     corpus_identity = corpus.identity()
     list_set = lists_mod.load_list_set(lists_dir)
-    records = list(corpus.records())
-    rows, coverage_rows = match_mod.match_records_with_coverage(
-        records, list_set
-    )
-    record = store_mod.publish_hit_store(
-        hit_root, rows, corpus_identity, list_set.identity,
-        expected_parent_id, created_at=created_at,
-        coverage_rows=coverage_rows,
-    )
+    with tempfile.TemporaryDirectory(prefix="hit-stage-") as staging_dir:
+        staged = match_mod.stage_match_to_parquet(
+            corpus, list_set, staging_dir
+        )
+        record = store_mod.publish_hit_store_from_staged(
+            hit_root, staged, corpus_identity, list_set.identity,
+            expected_parent_id, created_at=created_at,
+        )
     record.update({
-        "documents": len(records),
+        "documents": staged["documents"],
         "list_counts": list_set.counts(),
         "pair": publication_mod.canonical_pair(
             corpus_identity, list_set.identity
@@ -54,17 +55,16 @@ def publish_extension(corpus_dir, hit_root, lists_dir, corpus_identity,
         raise ValueError(
             "extension list set does not match the parent node's pair"
         )
-    records = list(corpus.records())
-    rows, coverage_rows = match_mod.match_records_with_coverage(
-        records, list_set
-    )
-    record = store_mod.publish_hit_store(
-        hit_root, rows, corpus_identity, list_set.identity,
-        expected_parent_id, parent=parent, created_at=created_at,
-        coverage_rows=coverage_rows,
-    )
+    with tempfile.TemporaryDirectory(prefix="hit-stage-") as staging_dir:
+        staged = match_mod.stage_match_to_parquet(
+            corpus, list_set, staging_dir
+        )
+        record = store_mod.publish_hit_store_from_staged(
+            hit_root, staged, corpus_identity, list_set.identity,
+            expected_parent_id, parent=parent, created_at=created_at,
+        )
     record.update({
-        "documents": len(records),
+        "documents": staged["documents"],
         "list_counts": list_set.counts(),
         "pair": publication_mod.canonical_pair(
             corpus_identity, list_set.identity
