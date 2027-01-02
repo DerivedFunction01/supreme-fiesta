@@ -8,81 +8,144 @@ from __future__ import annotations
 import hashlib
 import pathlib
 
+from corpus.producer import build as build_mod
 from corpus.producer import dag_specs
 from corpus.producer import publication as publication_mod
 from corpus.producer import publish as publish_mod
 
 HITCACHE_PREFIX = "hitcache/"
+STAGING_BATCH_ROWS = 1024
 
 
-def _stage_relation_part(root, snapshot_id, rows, declaration, spec):
-    """Write rows for one relation as a single parquet part under
-    the snapshot id and return its descriptor."""
+def _iter_row_batches(rows, batch_size=STAGING_BATCH_ROWS):
+    """Yield successive lists of at most batch_size rows."""
+    chunk = []
+    for row in rows:
+        chunk.append(row)
+        if len(chunk) >= batch_size:
+            yield chunk
+            chunk = []
+    if chunk:
+        yield chunk
+
+
+def _stage_relation_record_batches(root, snapshot_id, record_batches,
+                                   declaration, spec):
+    """Write Arrow RecordBatches for one relation incrementally to a
+    single parquet part through ParquetWriter and return its
+    descriptor."""
     import pyarrow as pa
     import pyarrow.parquet as pq
 
-    columns = {name: [] for name, _ in declaration.fields}
-    for row in rows:
-        for name, _kind in declaration.fields:
-            columns[name].append(row[name])
-    table = pa.table(columns, schema=spec.schema)
     path = (
         pathlib.Path(root) / snapshot_id / declaration.name
         / "part-00000.parquet"
     )
     path.parent.mkdir(parents=True, exist_ok=True)
-    pq.write_table(table, path)
-    data = path.read_bytes()
-    keys = [row["filing_key"] for row in rows]
+    row_count = 0
+    key_min = None
+    key_max = None
+    writer = pq.ParquetWriter(path, spec.schema)
+    try:
+        for batch in record_batches:
+            if batch.num_rows == 0:
+                continue
+            table = pa.Table.from_batches([batch]).cast(spec.schema)
+            writer.write_table(table)
+            row_count += table.num_rows
+            key_col = table.column("filing_key")
+            for value in key_col.to_pylist():
+                if value is None:
+                    continue
+                if key_min is None or value < key_min:
+                    key_min = value
+                if key_max is None or value > key_max:
+                    key_max = value
+    finally:
+        writer.close()
+    byte_size = path.stat().st_size
     return {
         "path": f"{snapshot_id}/{declaration.name}/part-00000.parquet",
-        "sha256": hashlib.sha256(data).hexdigest(),
-        "row_count": table.num_rows,
-        "byte_size": len(data),
-        "key_min": min(keys) if keys else None,
-        "key_max": max(keys) if keys else None,
+        "sha256": build_mod._sha256_file(path),
+        "row_count": row_count,
+        "byte_size": byte_size,
+        "key_min": key_min,
+        "key_max": key_max,
     }
 
 
+def _stage_relation_part(root, snapshot_id, rows, declaration, spec,
+                         batch_size=STAGING_BATCH_ROWS):
+    """Write rows for one relation incrementally in Arrow batches and
+    return its descriptor."""
+    import pyarrow as pa
+
+    def _batches():
+        for chunk in _iter_row_batches(rows, batch_size=batch_size):
+            yield pa.RecordBatch.from_pylist(chunk, schema=spec.schema)
+
+    return _stage_relation_record_batches(
+        root, snapshot_id, _batches(), declaration, spec
+    )
+
+
+def _stage_ordered_relation_from_parts(root, snapshot_id, staged_parts,
+                                       declaration, spec,
+                                       batch_size=STAGING_BATCH_ROWS):
+    """Order staged parquet parts through DuckDB and write the final
+    relation part incrementally from Arrow batches."""
+    if not staged_parts:
+        return _stage_relation_record_batches(
+            root, snapshot_id, (), declaration, spec
+        )
+    from edgar_sec.infra.storage import duckdb as duckdb_storage
+
+    cols = ", ".join(name for name, _ in declaration.fields)
+    order_by = ", ".join(declaration.sort_order)
+    quoted = ", ".join(
+        "'" + str(path).replace("'", "''") + "'" for path in staged_parts
+    )
+    query = (
+        f"SELECT {cols} FROM read_parquet([{quoted}]) ORDER BY {order_by}"
+    )
+    con = duckdb_storage.connect(database=":memory:")
+    try:
+        reader = con.sql(query).to_arrow_reader(batch_size=batch_size)
+        return _stage_relation_record_batches(
+            root, snapshot_id, reader, declaration, spec
+        )
+    finally:
+        con.close()
+
+
 def _stage_part(root, snapshot_id, rows):
-    """Write the hit rows as one parquet part under the snapshot
-    id and return its descriptor, with the filing-key range the
-    query layer prunes on."""
+    """Write the hit rows incrementally as one parquet part under the
+    snapshot id and return its descriptor, with the filing-key range
+    the query layer prunes on."""
     return _stage_relation_part(
         root, snapshot_id, rows,
         dag_specs.HIT_RELATION, dag_specs.hit_relation_spec(),
     )
 
 
-def publish_hit_store(root, rows, corpus_identity, list_set_identity,
-                      expected_parent_id, parent=None, branch="main",
-                      created_at="", coverage_rows=None):
-    """Publish one hit node under its pair identity and return its run
-    record. With a parent, the node is a delta under an unchanged pair;
-    without one, a checkpoint. A stale parent raises StaleParentError."""
+def _publish_staged_parts(root, snapshot_id, part, cov_part,
+                          corpus_identity, list_set_identity,
+                          expected_parent_id, parent=None, branch="main",
+                          created_at=""):
     from edgar_sec.infra.storage.dag.working.key_index import (
         build_index_parts,
     )
 
     root = pathlib.Path(root)
-    kind = "delta" if parent is not None else "checkpoint"
-    snapshot_id = publication_mod.hit_snapshot_id(
-        corpus_identity, list_set_identity, kind,
-        parent["snapshot_id"] if parent else None,
-    )
-    part = _stage_part(root, snapshot_id, rows)
     spec = dag_specs.hit_relation_spec()
     index_relations = build_index_parts(
         [(root / part["path"], part["path"])], spec,
         root / snapshot_id, path_prefix=f"{snapshot_id}/",
     )
     relations = {dag_specs.HIT_RELATION.name: [part], **index_relations}
-    if coverage_rows is not None:
+    if cov_part is not None:
         cov_decl = dag_specs.COVERAGE_RELATION
         cov_spec = dag_specs.coverage_relation_spec()
-        cov_part = _stage_relation_part(
-            root, snapshot_id, coverage_rows, cov_decl, cov_spec
-        )
         cov_index = build_index_parts(
             [(root / cov_part["path"], cov_part["path"])], cov_spec,
             root / snapshot_id, path_prefix=f"{snapshot_id}/",
@@ -95,10 +158,64 @@ def publish_hit_store(root, rows, corpus_identity, list_set_identity,
         created_at=created_at,
     )
     publish_mod._checkpoint_catalog(root / publish_mod._catalog_names()[0])
-    record["row_count"] = len(rows)
-    if coverage_rows is not None:
-        record["coverage_count"] = len(coverage_rows)
+    record["row_count"] = part["row_count"]
+    if cov_part is not None:
+        record["coverage_count"] = cov_part["row_count"]
     return record
+
+
+def publish_hit_store_from_staged(root, staged, corpus_identity,
+                                  list_set_identity, expected_parent_id,
+                                  parent=None, branch="main", created_at=""):
+    """Publish one hit node from staged per-batch parquet parts:
+    DuckDB orders each relation over the staged parts and
+    ParquetWriter streams the final part incrementally."""
+    root = pathlib.Path(root)
+    kind = "delta" if parent is not None else "checkpoint"
+    snapshot_id = publication_mod.hit_snapshot_id(
+        corpus_identity, list_set_identity, kind,
+        parent["snapshot_id"] if parent else None,
+    )
+    part = _stage_ordered_relation_from_parts(
+        root, snapshot_id, staged["hit_parts"],
+        dag_specs.HIT_RELATION, dag_specs.hit_relation_spec(),
+    )
+    cov_part = _stage_ordered_relation_from_parts(
+        root, snapshot_id, staged["coverage_parts"],
+        dag_specs.COVERAGE_RELATION, dag_specs.coverage_relation_spec(),
+    )
+    return _publish_staged_parts(
+        root, snapshot_id, part, cov_part, corpus_identity,
+        list_set_identity, expected_parent_id, parent=parent,
+        branch=branch, created_at=created_at,
+    )
+
+
+def publish_hit_store(root, rows, corpus_identity, list_set_identity,
+                      expected_parent_id, parent=None, branch="main",
+                      created_at="", coverage_rows=None):
+    """Publish one hit node under its pair identity and return its run
+    record. With a parent, the node is a delta under an unchanged pair;
+    without one, a checkpoint. A stale parent raises StaleParentError."""
+    root = pathlib.Path(root)
+    kind = "delta" if parent is not None else "checkpoint"
+    snapshot_id = publication_mod.hit_snapshot_id(
+        corpus_identity, list_set_identity, kind,
+        parent["snapshot_id"] if parent else None,
+    )
+    part = _stage_part(root, snapshot_id, rows)
+    cov_part = None
+    if coverage_rows is not None:
+        cov_part = _stage_relation_part(
+            root, snapshot_id, coverage_rows,
+            dag_specs.COVERAGE_RELATION,
+            dag_specs.coverage_relation_spec(),
+        )
+    return _publish_staged_parts(
+        root, snapshot_id, part, cov_part, corpus_identity,
+        list_set_identity, expected_parent_id, parent=parent,
+        branch=branch, created_at=created_at,
+    )
 
 
 class PrefixedProvider:
