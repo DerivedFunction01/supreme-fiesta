@@ -202,11 +202,15 @@ def compute_cells(store, hits_path, include_candidates=False):
                 "tp": p_tp,
                 "precision": p_tp / len(p_docs) if p_docs else 0.0,
                 "recall": p_tp / len(p_gold) if p_gold else 0.0}
-        faces[f"{cell[0]}|{cell[1]}"] = {
+        face = {
             "claimed": len(docs), "gold_positive": len(gold), "tp": tp,
             "precision": tp / len(docs) if docs else 0.0,
             "recall": tp / len(gold) if gold else 0.0,
             "fp_by_label": fp_split, "partitions": parts}
+        if not docs and gold and all(
+                dbread.is_doc_fully_read(store, d) for d in gold):
+            face["basis"] = "index-certified"
+        faces[f"{cell[0]}|{cell[1]}"] = face
     config = dbstate.get_config(store)
     fingerprint = dbingest.hits_fingerprint(store)
     return {"state": "priced", "faces": faces,
@@ -615,10 +619,12 @@ def latest_cells(store):
     return dbread.latest_cells(store)
 
 
-def append_cell_records(store, faces, tick, new_deltas):
+def append_cell_records(store, faces, tick, new_deltas, doc=None):
     """Fold one priced round's cell faces into the cells chain.
     A stall serving folds no new generated delta for its cell;
-    AT_CEILING stands across folds until a face reaches target."""
+    AT_CEILING stands across folds until a face reaches target.
+    A silent cell over a coverage-certified document carries the
+    index-certified basis."""
     latest = latest_cells(store)
     written = []
     with db.Writer(store) as writer:
@@ -636,6 +642,11 @@ def append_cell_records(store, faces, tick, new_deltas):
                 "state": state, "new_deltas": deltas,
                 "stall": stall, "stall_servings": servings,
             }
+            if face.get("claimed", 0) == 0:
+                if face.get("basis") == "index-certified" or (
+                        doc is not None
+                        and dbread.is_doc_fully_read(store, doc)):
+                    record["basis"] = "index-certified"
             if prev and prev.get("state") == "AT_CEILING" \
                     and state != "AT_TARGET":
                 record["state"] = "AT_CEILING"
