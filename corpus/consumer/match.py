@@ -44,12 +44,9 @@ def _spans_of(sentences):
 
 
 class CorpusIndex:
-    """The per-run document index over corpus records or parquet parts.
-
-    When built via from_corpus(), stores only part references and
-    row-group/row offsets so no whole-corpus record list or sentence
-    list copy stands in memory. When built directly from an iterable
-    of records, retains references without copying sentence lists."""
+    """Per-run document index over corpus records or parquet parts.
+    from_corpus() keeps only part references and offsets; record
+    iterables keep direct references without copying sentences."""
 
     def __init__(self, records=None, *, _part_refs=None, _entries=None,
                  _offsets=None):
@@ -191,10 +188,9 @@ def _match_document(record, sentences, matcher, list_set, by_id):
 
 
 def iter_match_batches(source, list_set, batch_size=MATCH_BATCH_ROWS):
-    """Yield (hit_batch, coverage_batch, doc_count) per batch without
-    holding the whole corpus or hit population in memory. Accepts a
-    Corpus (streamed batch-wise from verified parquet parts), a
-    CorpusIndex, or any iterable of records."""
+    """Yield (hit_batch, coverage_batch, doc_count) per batch from a
+    Corpus, CorpusIndex, or record iterable without holding the whole
+    population in memory."""
     matcher = trie_mod.Matcher("corpus", list_set.trie_patterns())
     by_id = list_set.by_id()
 
@@ -231,10 +227,9 @@ def iter_match_batches(source, list_set, batch_size=MATCH_BATCH_ROWS):
 
 def stage_match_to_parquet(source, list_set, staging_dir,
                            batch_size=MATCH_BATCH_ROWS):
-    """Match source in batches and stage each batch's hit and coverage
-    rows straight to parquet parts under staging_dir. Returns the
-    staged part paths and counts; never sorts the whole population in
-    memory."""
+    """Match source in batches and stage hit and coverage rows to
+    parquet parts under staging_dir; returns part paths and counts
+    without sorting the whole population in memory."""
     import pyarrow as pa
     import pyarrow.parquet as pq
 

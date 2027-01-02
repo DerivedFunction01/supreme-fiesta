@@ -1,8 +1,7 @@
 """Reading the published corpus: manifest first, parts verified.
-Each parquet part's sha256 is verified against the manifest before
-the part is read; a mismatch is refused by name. Records are
-validated against the schema's declared fields as they stream
-batch-wise from parquet."""
+Each parquet part's sha256 is verified before reading; mismatches
+refuse by name. Records validate against the schema's declared
+fields as they stream batch-wise from parquet."""
 
 from __future__ import annotations
 
