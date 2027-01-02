@@ -20,8 +20,6 @@ from . import tokenize as tokenize_mod
 from ..paths import SCHEMA_PATH
 PART_ROWS = 500
 
-USER_AGENT = "derivative-corpus-build/1.0 (research)"
-
 # The build record's fetch-failure classes: a per-row HTTP failure
 # is data; a transport-level failure (no HTTP response) is none of
 # these: it raises as itself and aborts the build.
@@ -142,13 +140,21 @@ def _archives_url(cik, accession, name):
     return archives_url(cik, accession, name)
 
 
+def _package_user_agent():
+    from edgar_sec.foundation.runtime.settings import resolve_settings
+
+    return str(resolve_settings(include=["sec.user_agent"])["sec.user_agent"])
+
+
 class BrokerFetcher:
     """The production fetcher: broker-mediated transport over the package's
     managed SEC broker, SecBrokerClient as its only transport; per-row HTTP
     failures raise FetchFailure, transport failures propagate."""
 
-    def __init__(self, user_agent=USER_AGENT, broker_client=None):
-        self.user_agent = user_agent
+    def __init__(self, user_agent=None, broker_client=None):
+        self.user_agent = (
+            _package_user_agent() if user_agent is None else user_agent
+        )
         self._client = broker_client
         self._injected = broker_client is not None
         self._broker_context = None

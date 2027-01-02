@@ -105,12 +105,18 @@ def _read_records(out):
 
 
 def test_broker_fetcher_user_agent_passes_the_package_validation():
-    """The fetcher's standing user agent passes the published package's
-    own client validation."""
+    """The fetcher's standing user agent equals the published package's
+    configured value and passes its client validation."""
+    from edgar_sec.foundation.runtime.settings import resolve_settings
     from edgar_sec.infra.sec_http.client import SecHttpClient
 
-    client = SecHttpClient(user_agent=build_mod.USER_AGENT)
-    assert client.headers["User-Agent"] == build_mod.USER_AGENT
+    expected = str(
+        resolve_settings(include=["sec.user_agent"])["sec.user_agent"]
+    )
+    fetcher = build_mod.BrokerFetcher()
+    assert fetcher.user_agent == expected
+    client = SecHttpClient(user_agent=fetcher.user_agent)
+    assert client.headers["User-Agent"] == expected
 
 
 def test_broker_fetcher_acquires_a_direct_primary():
