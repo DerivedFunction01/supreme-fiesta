@@ -131,10 +131,8 @@ def ingest_coverage_rows(store, rows):
 
 def ingest_hit_store(store, hit_root, corpus_identity,
                      list_set_identity, cache_root):
-    """Load the consumer's hit store for one pair identity into the
-    hits and doc_coverage tables, through the consumer's pinned read
-    form. A pre-cure root with no coverage relation leaves
-    doc_coverage empty."""
+    """Load hits and doc_coverage for one pair identity; a pre-cure
+    root with no coverage relation leaves doc_coverage empty."""
     from corpus.consumer import store as consumer_store
 
     rows = consumer_store.read_local(

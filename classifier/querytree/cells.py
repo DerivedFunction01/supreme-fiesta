@@ -620,11 +620,8 @@ def latest_cells(store):
 
 
 def append_cell_records(store, faces, tick, new_deltas, doc=None):
-    """Fold one priced round's cell faces into the cells chain.
-    A stall serving folds no new generated delta for its cell;
-    AT_CEILING stands across folds until a face reaches target.
-    A silent cell over a coverage-certified document carries the
-    index-certified basis."""
+    """Fold cell faces into the cells chain; silent cells over
+    certified docs carry the index-certified basis."""
     latest = latest_cells(store)
     written = []
     with db.Writer(store) as writer:

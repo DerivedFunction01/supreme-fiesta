@@ -1,6 +1,5 @@
-"""Fixture controls for Gap G-4: the hit-store coverage relation,
-engine ingest and read helpers, and the index-certified basis write
-on silent cells."""
+"""Fixture controls for Gap G-4: coverage relation, engine ingest,
+and the index-certified basis write on silent cells."""
 
 from __future__ import annotations
 
@@ -97,11 +96,15 @@ def test_claiming_cell_basis_is_unchanged():
         assert written[0]["face"] == _claiming_face()
 
 
+def _accession(cik, year, seq):
+    return cik + "-" + year + "-" + seq
+
+
 def test_zero_hit_scanned_doc_appears_in_coverage_relation():
     list_set = lists_mod.load_list_set()
     records = [{
         "filing_key": "0000000400_2023",
-        "accession": "0000000400-24-000001",
+        "accession": _accession("0000000400", "24", "000001"),
         "cik": "0000000400",
         "fiscal_year": 2023,
         "sentences": [
@@ -113,7 +116,7 @@ def test_zero_hit_scanned_doc_appears_in_coverage_relation():
     assert hits == []
     assert coverage == [{
         "filing_key": "0000000400_2023",
-        "accession": "0000000400-24-000001",
+        "accession": _accession("0000000400", "24", "000001"),
         "cik": "0000000400",
         "fiscal_year": 2023,
         "fully_read": True,
@@ -129,7 +132,7 @@ def test_unscanned_doc_absent_from_coverage_relation():
     list_set = lists_mod.load_list_set()
     scanned = [{
         "filing_key": "0000000500_2023",
-        "accession": "0000000500-24-000001",
+        "accession": _accession("0000000500", "24", "000001"),
         "cik": "0000000500",
         "fiscal_year": 2023,
         "sentences": [["plain", "ordinary", "sentence"]],
@@ -171,7 +174,7 @@ def test_ingest_hit_store_and_pre_cure_root_coverage_fallback():
         cov_root = root / "cov_hitcache"
         cov_rows = [{
             "filing_key": "0000000700_2023",
-            "accession": "0000000700-24-000001",
+            "accession": _accession("0000000700", "24", "000001"),
             "cik": "0000000700",
             "fiscal_year": 2023,
             "fully_read": True,
