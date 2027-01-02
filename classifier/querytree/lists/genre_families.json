@@ -1,0 +1,124 @@
+{
+ "category": "genre_families",
+ "status": "authored-unmeasured",
+ "manifest_registered": false,
+ "boilerplate_classes_registered": false,
+ "description": "Widened risk-factor recital and litigation boilerplate families as data only. None of these families is added to classifier/boilerplate.py:BOILERPLATE_CLASSES and none excludes anything until its Step 3 drop-risk measurement lands.",
+ "families": {
+  "risk_factor_hedging_volatility": {
+   "genre": "risk_factor_recital",
+   "band": "similar",
+   "placement": "unmeasured-pending-step-3",
+   "active_exclusion": false,
+   "boundary_basis": "Generic risk-management and volatility recital; requires corroboration beside substantive class evidence.",
+   "cues": [
+    "fluctuations in interest rates",
+    "fluctuations in foreign currency",
+    "adverse changes in interest rates",
+    "could materially adversely affect",
+    "hedging strategies may not be effective",
+    "no assurance that our hedging"
+   ]
+  },
+  "risk_factor_counterparty_exposure": {
+   "genre": "risk_factor_recital",
+   "band": "similar",
+   "placement": "unmeasured-pending-step-3",
+   "active_exclusion": false,
+   "boundary_basis": "General counterparty credit-risk recital; mention-side context unless corroborated.",
+   "cues": [
+    "exposed to counterparty credit risk",
+    "failure of a counterparty to perform",
+    "default by one or more counterparties",
+    "counterparty may default on its obligations"
+   ]
+  },
+  "risk_factor_regulatory_reform": {
+   "genre": "risk_factor_recital",
+   "band": "discard-entire",
+   "placement": "unmeasured-pending-step-3",
+   "active_exclusion": false,
+   "boundary_basis": "Regulatory framework recital (Dodd-Frank, clearing rules, margin rules); states no position.",
+   "cues": [
+    "dodd frank wall street reform",
+    "increased regulatory oversight of derivatives",
+    "new margin and clearing requirements",
+    "regulations governing over the counter derivatives"
+   ]
+  },
+  "risk_factor_forward_looking_caveat": {
+   "genre": "risk_factor_recital",
+   "band": "discard-entire",
+   "placement": "unmeasured-pending-step-3",
+   "active_exclusion": false,
+   "boundary_basis": "Generic forward-looking and risk-factor framing; carries no derivative state evidence.",
+   "cues": [
+    "risks and uncertainties described in",
+    "factors that could cause actual results",
+    "unknown risks and uncertainties",
+    "item 1a risk factors"
+   ]
+  },
+  "litigation_securities_class_action": {
+   "genre": "litigation",
+   "band": "discard-entire",
+   "placement": "unmeasured-pending-step-3",
+   "active_exclusion": false,
+   "boundary_basis": "Securities class-action and shareholder litigation prose; legal sense, not financial position evidence.",
+   "cues": [
+    "putative class action",
+    "securities class action",
+    "consolidated amended complaint",
+    "lead plaintiff",
+    "motion to dismiss"
+   ]
+  },
+  "litigation_settlement_and_claims": {
+   "genre": "litigation",
+   "band": "discard-entire",
+   "placement": "unmeasured-pending-step-3",
+   "active_exclusion": false,
+   "boundary_basis": "Litigation procedural, claim, and settlement prose; carries no financial derivative state.",
+   "cues": [
+    "legal proceedings",
+    "plaintiffs allege that",
+    "defendants filed a motion",
+    "entered into a settlement agreement",
+    "in the united states district court",
+    "court granted summary judgment"
+   ]
+  },
+  "litigation_regulatory_investigation": {
+   "genre": "litigation",
+   "band": "discard-entire",
+   "placement": "unmeasured-pending-step-3",
+   "active_exclusion": false,
+   "boundary_basis": "Regulatory subpoena and enforcement investigation prose; legal context only.",
+   "cues": [
+    "received a subpoena from",
+    "formal order of investigation",
+    "civil investigative demand",
+    "enforcement division",
+    "cooperating with the investigation"
+   ]
+  },
+  "litigation_derivative_action": {
+   "genre": "litigation",
+   "band": "discard-entire",
+   "placement": "unmeasured-pending-step-3",
+   "active_exclusion": false,
+   "boundary_basis": "Legal sense of derivative (shareholder derivative lawsuit); excluded as non-instrument prose after Step 3.",
+   "cues": [
+    "shareholder derivative action",
+    "stockholder derivative lawsuit",
+    "derivative complaint",
+    "derivative litigation",
+    "nominal defendant"
+   ]
+  }
+ },
+ "sources": [
+  "docs/STRATEGY-SPEC.md",
+  "classifier/boilerplate.py:BOILERPLATE_CLASSES"
+ ]
+}
