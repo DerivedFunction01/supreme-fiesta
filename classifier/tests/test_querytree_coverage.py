@@ -108,8 +108,8 @@ def test_zero_hit_scanned_doc_appears_in_coverage_relation():
         "cik": "0000000400",
         "fiscal_year": 2023,
         "sentences": [
-            ["the", "company", "sells", "wooden", "chairs"],
-            ["revenues", "rose", "slightly", "this", "period"],
+            ["qqq", "zzz", "xxx", "vvv", "bbb"],
+            ["mmm", "nnn", "lll", "kkk", "jjj"],
         ],
     }]
     hits, coverage = match_mod.match_records_with_coverage(records, list_set)
