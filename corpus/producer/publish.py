@@ -1,25 +1,7 @@
 """Corpus publication: the built parts and manifest to the bucket.
-
-Uploads ride the published package's bucket provider (its put
-forms), in the ordered form every publication in this package
-follows: parts first (and the raw documents the build holds, where
-a local directory carries them), the manifest last, in its own
-final call. The manifest is the corpus identity, so a torn upload
-leaves the previous manifest standing as the identity and readers
-on the previous corpus; no reader can see a manifest naming parts
-that have not landed. Where a previous manifest is named, only the
-parts it does not already cover upload.
-
-The same ordered form uploads a DAG snapshots root
-(upload_dag_root): every part and node file first, the catalog
-file last, so a torn upload leaves readers on the previous tip.
-The bucket itself stands before any publish: bucket stand-up is
-an administrative act under the bucket discipline, not a publish
-side effect, and the provider contract carries no creation form.
-Publication is a venue act in production; this module is its
-code, exercised here only against fixture directories and a
-stand-in provider.
-"""
+Uploads ride the package's bucket provider, ordered: parts first,
+the manifest last, so a torn upload leaves readers on the previous
+corpus. The bucket stands before any publish, administratively."""
 
 from __future__ import annotations
 
@@ -71,12 +53,9 @@ def ordered_adds(local_dir, manifest, previous_manifest=None):
 
 def publish_dir(local_dir, bucket=None, token=None, provider=None,
                 previous_manifest=None):
-    """Publish a built corpus directory to its bucket.
-
-    Returns the manifest as published. The bucket is the schema's
-    unless one is named; the provider is injectable for fixture
-    runs. Uploads order parts first and the manifest last.
-    """
+    """Publish a built corpus directory to its bucket and return the
+    manifest as published. Uploads order parts first and the manifest
+    last; the provider is injectable for fixture runs."""
     local_dir = pathlib.Path(local_dir)
     manifest = json.loads((local_dir / "catalog.json").read_text())
     from . import build as build_mod
@@ -110,12 +89,9 @@ def _checkpoint_catalog(catalog_path):
 
 def upload_dag_root(local_root, bucket, token=None, provider=None,
                     prefix=""):
-    """Upload one DAG snapshots root to a bucket, ordered: every
-    part and node file first, in path order, then the catalog
-    file last in its own call. Returns the destination paths in
-    upload order. A failure before the catalog call leaves the
-    bucket's catalog at the previous tip; the parts that did land
-    are unreferenced until a catalog names them."""
+    """Upload one DAG snapshots root to a bucket, ordered: every part
+    and node file first, then the catalog file last in its own call.
+    Returns the destination paths in upload order."""
     local_root = pathlib.Path(local_root)
     db_name, sidecars = _catalog_names()
     catalog_path = local_root / db_name

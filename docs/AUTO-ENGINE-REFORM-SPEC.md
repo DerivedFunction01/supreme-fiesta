@@ -2,10 +2,8 @@
 
 This spec states the auto engine's architecture after the re-form: its
 inputs, its producer and consumer surfaces, its caches, and its mining
-method, as contracts. The standing build is the engine on master at
-c1b4082, the corpus package on branch build/corpus-intake, and the
-perf plan at .plans/2026-12-30-querytree-perf-storage-cure.md. Where
-the standing build diverges from this spec, the divergence is stated
+method, as contracts. Where the standing build diverges from this
+spec, the divergence is stated
 in section 9 as a named cure item for the plan to price. Nothing in
 sections 1 to 8 describes the standing build; those sections state
 what the re-formed engine is.
@@ -422,7 +420,7 @@ section of this spec the item is cured against.
 - D-12. Corpus bucket placement. On the corpus branch,
   corpus/schema.json names a new bucket
   (the source org's derivative-corpus bucket). The Hugging Face placement
-  of record after the 2026-12-19 consolidation is exactly two
+  of record is exactly two
   public buckets (derivatives-bridge, derivative-gold-register)
   and two datasets (filing-catalog, derivative-corpus-phase3).
   Cure: the plan prices a named exception for a third bucket or

@@ -110,10 +110,8 @@ def partition_of(doc):
 
 def compute_cells(store, hits_path, include_candidates=False):
     """Per-cell faces from a hits slice, or the hold's refusal.
-    Claims dedupe by document within a cell, campaign form.
-    An unknown form's gold row still counts, by attribution.
-    With candidates included, their claims fold in by leg
-    evaluation over the documents' bodies (G-5's cure)."""
+    Claims dedupe by document within a cell; an unknown form's gold
+    row still counts, by attribution."""
     hold = price_mod.hold_state(store)
     if hold.get("price_mine_hold"):
         return {"state": "refused-held", "basis": hold.get("basis")}
@@ -160,13 +158,9 @@ def compute_cells(store, hits_path, include_candidates=False):
             bodies[r["doc"]] = r["body"]
     if include_candidates:
         from . import screen as screen_mod
-        # Each document's era is derived once, here, and the
-        # bodies are grouped by it; the candidate pass below
-        # reads the era as a lookup over this grouping instead
-        # of re-deriving it inside its candidate, era, document
-        # loop (B-11). The pass keeps its standing evaluation
-        # form (pattern claims or leg firings over the body,
-        # no join step), so its faces are unchanged.
+        # Each document's era is derived once, here, and the bodies
+        # are grouped by it; the candidate pass below reads the era
+        # as a lookup over this grouping, never re-deriving it.
         bodies_by_era = {}
         for doc, body in bodies.items():
             bodies_by_era.setdefault(
@@ -223,14 +217,9 @@ def compute_cells(store, hits_path, include_candidates=False):
 
 
 class RunContext:
-    """One run's shared slice context: the nodes, the era
-    bands, and the hits rows read once, with each cell's view
-    (bodies, gold) derived from them on demand
-    and held for the run. Every claim service over the run
-    reads this context; no cell rebuilds a private corpus.
-    The structural claim cache also lives here, so a distinct
-    claim evaluates once per run across every service and
-    every cell the run serves."""
+    """One run's shared slice context: the nodes, the era bands, and
+    the hits rows read once, with each cell's view derived from them
+    on demand. The structural claim cache also lives here."""
 
     def __init__(self, store, hits_path):
         self.store = pathlib.Path(store)
@@ -286,20 +275,9 @@ def _canonical(value):
 
 
 class ClaimService:
-    """The one claim service over a shared per-run context.
-
-    Claim semantics are structural only. A claim is keyed by
-    the structural tuple (legs, join, pattern_widths,
-    granularity, window_ends), with slot identity carried in
-    the legs a template produces: a leg that carries a slot
-    contributes its slot identity to the key and never its
-    filler, so two candidates differing only in a slot's
-    filler are one claim, evaluated once per document per
-    run and served from the context's cache after that. No
-    provenance lookup keyed by form identity stands here.
-    The service is callable as a face function over a node
-    set, and carries claims_of for the ceiling's pool filter
-    and face_of under its own name."""
+    """The one claim service over a shared per-run context. Claim
+    semantics are structural only: a claim is keyed by its structural
+    tuple, with slot identity in the key and never a slot's filler."""
 
     def __init__(self, context, cell):
         self.context = context
@@ -310,10 +288,9 @@ class ClaimService:
 
     @staticmethod
     def _canonical_leg(leg):
-        """One leg's key form: a slotted leg carries its slot
-        identity (slot, slot_name, or slot_type) and its kind,
-        and none of its filler-bearing fields; an unslotted leg
-        carries itself entire."""
+        """One leg's key form: a slotted leg carries its slot identity
+        and kind, and none of its filler-bearing fields; an unslotted
+        leg carries itself entire."""
         if not isinstance(leg, dict):
             return leg
         slot = None
@@ -376,12 +353,8 @@ class ClaimService:
 
     def zero_claim(self, node, doc):
         """Whether the node's claim in the document rests on
-        explicit-zero statements: the document states a zero
-        position for the node's claim, the EXPLICIT_ZERO face.
-        A zero statement is not a use, so an ACTIVE_YE node
-        whose amount-carrying fire is entirely zero does not
-        claim (see _evaluate); this face records the reading
-        itself. Non-ACTIVE_YE nodes carry no zero face."""
+        explicit-zero statements, the EXPLICIT_ZERO face. A zero
+        statement is not a use; non-ACTIVE_YE nodes carry no zero face."""
         if node.get("state_claim") != "ACTIVE_YE":
             return False
         cache = getattr(self.context, "zero_cache", None)
@@ -408,12 +381,9 @@ class ClaimService:
                             node, stmt)
                 if hit:
                     firing.append(stmt)
-            # Only amount-carrying statements speak to a
-            # position's size: a caption or a narrative
-            # statement with no amount neither confirms nor
-            # denies one. The zero reading stands when at
-            # least one amount-carrying statement fires and
-            # every amount-carrying firing statement is zero.
+            # Only amount-carrying statements speak to a position's
+            # size. The zero reading stands when at least one fires
+            # and every amount-carrying firing statement is zero.
             amount_firing = [
                 s for s in firing
                 if screen_mod.amount_carrying(s)]
@@ -421,11 +391,9 @@ class ClaimService:
                 result = all(screen_mod.zero_statement(s)
                              for s in amount_firing)
             else:
-                # A body-grain fire (a pattern or join node)
-                # may rest on no single statement; it reads
-                # zero when the document's amount-carrying
-                # statements are all zero and it fires at body
-                # grain at all.
+                # A body-grain fire may rest on no single statement;
+                # it reads zero when the document's amount-carrying
+                # statements are all zero.
                 amount_all = [
                     s for s in statements
                     if screen_mod.amount_carrying(s)]
@@ -453,18 +421,9 @@ class ClaimService:
 
     def resolve_document(self, nodes, doc, sentences,
                          labels_of=None):
-        """The ordering cascade over one document: per risk
-        class, the statement sequence in reading order, resolved
-        by screen.resolve_sequence. The sequence reads every
-        sentence a node of the class fires on: statement
-        visibility is not claim admission, so no partition or
-        filter stands between the sequence and the document's
-        statements (a terminated statement the partition would
-        not admit for a claim still ends the class's sequence).
-        labels_of(sentence_index) supplies the boilerplate
-        tagger's labels for a sentence, or None. Returns
-        {risk_class: end_state} for the classes carrying at
-        least one statement."""
+        """The ordering cascade over one document: per risk class, the
+        statement sequence in reading order, resolved by
+        screen.resolve_sequence. Returns {risk_class: end_state}."""
         if labels_of is None:
             labels_of = lambda _i: ()
         per_class = {}
@@ -524,19 +483,16 @@ class ClaimService:
 
 
 def slice_face_of(store, hits_path, cell):
-    """The claim service over a hits slice, for a cell, built
-    on the run's shared context. Every claim is structural.
-    The returned service is callable as the ceiling's face
-    function and carries claims_of for its pool filter."""
+    """The claim service over a hits slice, for a cell, built on the
+    run's shared context. Every claim is structural; the service is
+    callable as the ceiling's face function."""
     return ClaimService(run_context(store, hits_path), cell)
 
 
 def append_ceiling_record(store, cell, tick, result):
-    """Fold a ceiling computation's outcome into the cells chain.
-    At-ceiling folds as the cell's state; the other outcomes
-    fold as an OPEN record carrying the ceiling's own fields.
-    A deferred outcome computes no face, so on a closed cell
-    it folds AT_CEILING: a state moves only on a new face."""
+    """Fold a ceiling computation's outcome into the cells chain:
+    at-ceiling folds as the cell's state, the other outcomes as an
+    OPEN record. A state moves only on a new face."""
     prev = latest_cells(store).get(cell)
     face = result.get("best_face") or (prev or {}).get("face") or {
         "precision": 0.0, "recall": 0.0, "tp": 0, "claimed": 0,

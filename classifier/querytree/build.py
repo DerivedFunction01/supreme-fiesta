@@ -1,17 +1,7 @@
 """Era derivation and shared helpers carried on the engine branch.
-
-The programme era rule stands here, stated once in code (spec
-section 2.2): pre-2001 to FY2000, FAS 133 FY2001 to 2008, FAS 161
-FY2009 to 2012, offsetting-ASU from FY2013. Era derives from the
-fiscal year and this rule and nothing else; no era file is read.
-The seed-derivation remainder (derive_nodes, frontier_size,
-derive_context_sets) stayed behind at the transfer and stands
-nowhere on this branch.
-Deterministic entire: no timestamps, byte-identical replays.
-
-Normalization lives in normalize.py and canonical form and
-hashing in store.py; this module consumes both, defines neither.
-"""
+The programme era rule stands here, stated once in code: pre-2001
+to FY2000, FAS 133 FY2001 to 2008, FAS 161 FY2009 to 2012,
+offsetting-ASU from FY2013. Deterministic entire."""
 from .normalize import ERA_MAP, load_formset, norm_leg, \
     normalize_record
 from .store import canon, sha

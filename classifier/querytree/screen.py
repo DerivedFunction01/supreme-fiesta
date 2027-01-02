@@ -54,10 +54,9 @@ def compile_check(node, vocab):
 
 
 def _context_sets():
-    """The context sets, by name. Context sets are list data:
-    the compiled list set carries its context terms as entries
-    and names no context set, so this package-level form
-    carries none."""
+    """The context sets, by name. Context sets are list data: the
+    compiled list set names no context set, so this package-level
+    form carries none."""
     return {}
 
 
@@ -70,13 +69,9 @@ def load_ordering(store):
 
 
 def strictness_of(node, ordering):
-    """One node's strictness rank under the ordering: the
-    strictest of its leg kinds, ranked by the ordering's
-    kinds_ranked_strictest_first list data. A kind the list
-    does not rank stands loosest, and a legless node stands
-    loosest of all. This is the strictness form the ceiling's
-    re-entry controls read, over list data in place of the
-    retired neighbour-decision module."""
+    """One node's strictness rank: the strictest of its leg kinds
+    under the ordering's kinds_ranked_strictest_first list data; an
+    unranked kind or a legless node stands loosest."""
     ranks = ordering.get("kinds_ranked_strictest_first") or []
     kinds = [leg.get("kind") for leg in node.get("legs") or []]
     if not kinds:
@@ -100,10 +95,8 @@ _AMOUNT_CONTEXT = frozenset({
 
 
 def split_statements(body):
-    """The body's statements, in order, split on the corpus's
-    own sentence form (the producer tokenizer's split, mirrored
-    here: sentence-final punctuation, whitespace, a capital or
-    digit opening; whitespace collapsed first)."""
+    """The body's statements, in order, split on the corpus's own
+    sentence form (the producer tokenizer's split, mirrored here)."""
     flat = re.sub(r"\s+", " ", body).strip()
     if not flat:
         return []
@@ -112,13 +105,9 @@ def split_statements(body):
 
 
 def amount_carrying(sentence):
-    """Whether a statement carries an amount: at least one
-    numeric token that is not a date token, in amount context
-    (a notional, amount, value, fair value, aggregate,
-    principal or balance term). A bare date or count is not an
-    amount: a table caption dated December 31 carries a day
-    number and no amount, and does not speak to a position's
-    size."""
+    """Whether a statement carries an amount: a numeric token that
+    is not a date token, in amount context (a notional, amount,
+    value, fair value, aggregate, principal or balance term)."""
     toks = _tokens(sentence)
     if not any(t in _AMOUNT_CONTEXT for t in toks):
         return False
@@ -127,14 +116,9 @@ def amount_carrying(sentence):
 
 
 def zero_statement(sentence):
-    """Whether a statement is an explicit-zero statement: it
-    carries at least one numeric token, every numeric token is
-    all zeros, and it carries amount context (a notional,
-    amount, value, fair value, aggregate, principal or balance
-    term). A four-digit year token in the era range is a date,
-    not an amount, and does not count either way. An explicit
-    zero states the size of a position as none; it is the
-    panel's zero face, read apart from a use claim."""
+    """Whether a statement is an explicit-zero statement: every
+    numeric token is all zeros, in amount context; a year token in
+    the era range is a date and does not count either way."""
     toks = _tokens(sentence)
     numerics = [t for t in toks
                 if t.isdigit() and not _DATE_TOKEN.match(t)]
@@ -162,12 +146,8 @@ _POTENTIAL_RES = [re.compile(p) for p in (
 
 def statement_force(sentence, bp_labels=()):
     """One statement's force in a document's sequence, from
-    recognizers over its text and the boilerplate tagger's
-    labels for it. Precedence: terminated, then none, then
-    potential, else present. Prose has order: a potential
-    statement (a firm may use an instrument from time to time)
-    is not a use, and a later explicit statement supersedes an
-    earlier potential or generic one."""
+    recognizers over its text and the boilerplate tagger's labels.
+    Precedence: terminated, then none, then potential, else present."""
     low = sentence.lower()
     if any(r.search(low) for r in _TERMINATED_RES):
         return "terminated"
@@ -182,10 +162,8 @@ def statement_force(sentence, bp_labels=()):
 
 def resolve_sequence(forces):
     """The end state of a statement sequence: the last explicit
-    statement governs (present reads ACTIVE, none reads NONE,
-    terminated reads EXITED); a sequence of potentials only
-    reads POTENTIAL_ONLY, which is not a use; an empty sequence
-    reads None (no statement stands for the class)."""
+    statement governs (present ACTIVE, none NONE, terminated
+    EXITED); potentials only reads POTENTIAL_ONLY; empty reads None."""
     state = None
     seen = False
     for force in forces:
@@ -202,14 +180,9 @@ def resolve_sequence(forces):
 
 
 def negation_match_form(neg):
-    """One negation entry's match form, flattened from its
-    authored shape. The store authors a negation as legs plus
-    an or_series of subject terms: the legs carry the non-use
-    phrase (phrase legs tokenized, token legs as single
-    tokens), the or_series carries the subjects the phrase
-    negates, and the reported phrase text is the legs' own
-    text joined. This is the one place that shape is
-    flattened; every negation consumer reads through here."""
+    """One negation entry's match form, flattened from its authored
+    shape (legs plus an or_series of subjects); the one place that
+    shape is flattened, read by every negation consumer."""
     patterns = []
     subjects = []
     texts = []
@@ -236,14 +209,9 @@ def negation_match_form(neg):
 
 
 def _node_matcher(node, legs=True, negations=True):
-    """One Matcher over the node's leg and negation patterns in
-    the screen stream, or None when the node carries no non-empty
-    pattern. Pattern ids name their leg or negation index.
-    Empty-tokenization phrases are left out: the Matcher refuses
-    empty patterns, and the consumers below reproduce the empty
-    edge in their own terms. Imported here, not at module level:
-    trie imports this module, so a module-level import would
-    cycle."""
+    """One Matcher over the node's leg and negation patterns, or
+    None when the node carries no non-empty pattern. Imported here,
+    not at module level: trie imports this module."""
     from . import trie as trie_mod
     patterns = {}
     if legs:
@@ -287,10 +255,9 @@ def _fire_legs(node, sentence, matcher):
         kind = leg["kind"]
         if kind == "phrase":
             if not _tokens(leg["phrase"]):
-                # The empty-phrase edge, reproduced in the
-                # standing slice scan's terms: the empty slice
-                # matches at every position, so the leg fires
-                # len(toks) + 1 times with first span 0.
+                # The empty-phrase edge: the empty slice matches at
+                # every position, so the leg fires len(toks) + 1
+                # times with first span 0.
                 firings = len(toks) + 1
                 span = 0
             else:
@@ -321,19 +288,15 @@ def _fire_legs(node, sentence, matcher):
 def fire_legs(node, sentence):
     """Per-leg outcomes for one sentence; unevaluated kinds say so.
     A phrase outcome carries its firing count and first span; the
-    threshold property reads the count, the scopes read the span.
-    The sentence is tokenized once in the screen stream and every
-    leg pattern is matched in one Matcher pass over it."""
+    sentence is tokenized once and matched in one Matcher pass."""
     return _fire_legs(node, sentence,
                       _node_matcher(node, negations=False))
 
 
 def fire_or_series(node, sentence):
     """Whether any of the node's or_series terms matches the
-    sentence as a phrase, in the screen stream. The or_series
-    is the node's alternate positive form: the asserting
-    forms carry it with no legs at all, so a legs-only read
-    never fires them."""
+    sentence as a phrase, in the screen stream; the asserting forms
+    carry it with no legs, so a legs-only read never fires them."""
     patterns = {}
     for i, term in enumerate(node.get("or_series") or []):
         if isinstance(term, str):
@@ -355,12 +318,9 @@ def _negation_outcomes(node, sentence, leg_outcomes, matcher):
     spans = [o["span"] for o in leg_outcomes if o.get("span") is not None]
     out = []
     for j, neg in enumerate(node.get("negations") or []):
-        # A negation whose legs tokenize empty stands guarded
-        # in the standing form: it is no pattern here, so its
-        # start list is empty and it vetoes nothing. A negation
-        # carrying subject terms matches only where one of
-        # them also stands in the sentence; a negation without
-        # subjects matches on its phrase alone.
+        # A negation whose legs tokenize empty vetoes nothing. One
+        # carrying subject terms matches only where a subject also
+        # stands in the sentence; one without, on its phrase alone.
         phrases, subjects, phrase_text = negation_match_form(neg)
         starts = []
         for k in range(len(phrases)):
@@ -392,14 +352,9 @@ def _negation_outcomes(node, sentence, leg_outcomes, matcher):
 
 
 def negation_outcomes(node, sentence, leg_outcomes):
-    """Per-negation scope evaluation over one sentence.
-    Sentence scope vetoes on presence; local_window vetoes on
-    presence within the negation's own width of a fired leg's
-    span; section scope is not evaluated (the fixture documents
-    carry no section structure, the stated basis). A carried
-    context set strikes on any member word's presence. The
-    sentence is tokenized once in the screen stream and every
-    negation phrase is matched in one Matcher pass over it."""
+    """Per-negation scope evaluation over one sentence: sentence
+    scope vetoes on presence, local_window within the negation's
+    width of a fired leg's span, section scope is not evaluated."""
     return _negation_outcomes(node, sentence, leg_outcomes,
                               _node_matcher(node, legs=False))
 
@@ -409,11 +364,8 @@ _FINGERPRINT_CACHE = []
 
 def fixtures_fingerprint(fixtures):
     """The fingerprint of one fixtures list, computed once per
-    fixtures load. A round screens many candidates against the
-    one list its caller loaded; the cache keys on that list's
-    identity, holds the list so the identity cannot be reused
-    while its entry stands, and keeps only the last few loads.
-    """
+    fixtures load; the cache keys on the list's identity and keeps
+    only the last few loads."""
     for held, fingerprint in _FINGERPRINT_CACHE:
         if held is fixtures:
             return fingerprint
@@ -448,13 +400,9 @@ def _artifact(node, fixtures, vocab, fingerprint):
 
 
 def screen_iter(nodes, fixtures, vocab):
-    """Screen candidate nodes, yielding one artifact at a time.
-
-    The streamed form of screen: a batch caller consumes each
-    node's artifact as it is built and retains none of them, so
-    the standing memory is one artifact, not the product of
-    nodes times fixtures.
-    """
+    """Screen candidate nodes, yielding one artifact at a time:
+    the streamed form of screen, whose standing memory is one
+    artifact, not the product of nodes times fixtures."""
     fingerprint = fixtures_fingerprint(fixtures)
     for node in nodes:
         yield _artifact(node, fixtures, vocab, fingerprint)
@@ -466,16 +414,9 @@ def screen(nodes, fixtures, vocab):
 
 
 def screen_summary(nodes, fixtures, vocab):
-    """Screen candidate nodes, yielding one summary at a time.
-
-    The summary form of screen: per node it carries the compile
-    verdict, the fingerprint, the per-fixture veto flags, the
-    per-fixture per-leg firing counts, and the per-fixture
-    per-negation veto flags, and nothing else. The full leg and
-    negation outcome records are computed fixture by fixture
-    and discarded as each summary row is built, so a caller
-    that needs only the verdicts never materializes them.
-    """
+    """Screen candidate nodes, yielding one summary at a time: the
+    compile verdict, the fingerprint, and the per-fixture veto and
+    firing flags, computed fixture by fixture and discarded."""
     fingerprint = fixtures_fingerprint(fixtures)
     for node in nodes:
         defects = compile_check(node, vocab)

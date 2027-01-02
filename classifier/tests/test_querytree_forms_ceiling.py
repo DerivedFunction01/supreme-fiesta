@@ -1,20 +1,6 @@
-"""Step 5 lane one fixtures: hash pass-through (B-08),
-bounded and streamed variant enumeration (A-03), candidate
-inclusion's era grouping (B-11), the invariant sortings
-computed once per context (B-14, expand.py instances), and
-the bounded static-context cache (E-08, expand.py instance).
-
-The literal expectations were recorded from the base tree
-(0e5b1c7, before this lane's changes) over the same fixture
-shapes built here, and the cured forms must reproduce them
-exactly. Fixture shapes: the standing seed store the other
-ceiling tests use, because the variant counts and sequences
-are properties of that seed population and a smaller seed
-would expose neither the enumeration sequence nor the cache
-bound; a five-row hits slice for the inclusion test, one row
-per contribution (a claimed doc per era, one non-claiming
-doc, and one doc whose body is present under an unknown form
-so candidate inclusion alone can claim it)."""
+"""Step 5 lane one fixtures: hash pass-through, bounded and streamed
+variant enumeration, candidate inclusion's era grouping, the invariant
+sortings, and the bounded static-context cache."""
 import hashlib
 import inspect
 import json

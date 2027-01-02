@@ -1,19 +1,7 @@
-"""The consumer's command form: the re-formed engine's intake.
-
-Two acts stand here, and no local-file intake act stands beside
-them (D-05: the consumer is the engine's intake; the engine-side
-removal of the standing local-file flags completes in Step 6 of
-the re-form plan, over the classifier surfaces):
-
-- build: a cached corpus (a local mirror directory, the producer's
-  two forms indistinguishable) and the compiled list set to a hit
-  store published under the pair identity in a local snapshots
-  root, printing the run record.
-- read: a pinned read-back of the hit store under a named pair,
-  through the remote root form over a local root, printing the
-  rows as JSON lines. A mismatched pair prints no rows and exits
-  nonzero: a miss by construction.
-"""
+"""The consumer's command form: the re-formed engine's intake. Two
+acts stand here: build (a cached corpus and the compiled list set to
+a hit store published under the pair identity) and read (a pinned
+read-back of the hit store under a named pair)."""
 
 from __future__ import annotations
 

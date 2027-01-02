@@ -1,32 +1,7 @@
-"""Matching: the word lists over the corpus token stream, one
-pass, to hit rows in the hit relation's form.
-
-The corpus token stream is the matcher's one consumed stream
-(spec section 6). A per-run document index (CorpusIndex) carries
-each document's sentences exactly as the corpus records carry
-them, token lists in document order; no stage here tokenizes
-corpus text, rebuilds text from tokens, or re-splits a sentence.
-The index is built once per run and its accessors never recompute.
-
-Plain and template entries run through the transferred one-pass
-trie matcher (classifier/querytree/trie.py, the Aho-Corasick
-Matcher), constructed over the entry token tuples under the
-corpus stream. Regex entries are word-bearing forms over the
-token alphabet: a regex entry matches a token window of the
-sentence when the window's tokens, joined in the token alphabet's
-separator form, fullmatch the regex; the longest matching window
-at each start position is the hit, one hit per start. Single-token
-regexes fullmatch against single tokens. The window bound is a
-declared constant of this module; a regex whose shortest form
-needs more tokens than the bound cannot hit, and the bound is
-stated here rather than discovered per run.
-
-A hit row is the hit relation's row form: per document, per
-sentence, one row per entry that hit, carrying the entry's
-identity, the token positions of its hits (the start index of
-each occurrence, in order), and its slot assignments. The store
-carries entry identities, positions, and counts, not text.
-"""
+"""Matching: the word lists over the corpus token stream, one pass,
+to hit rows in the hit relation's form. The corpus token stream is
+the matcher's one consumed stream; no stage here tokenizes corpus
+text or re-splits a sentence."""
 
 from __future__ import annotations
 
@@ -55,10 +30,9 @@ if "corpus" not in trie_mod.STREAMS:
 
 
 class CorpusIndex:
-    """The per-run document index over corpus records: each
-    document's sentences as token lists, in record order, built
-    once. Sentence spans are token ranges within the document's
-    concatenated stream; accessors return the stored objects."""
+    """The per-run document index over corpus records: each document's
+    sentences as token lists, in record order, built once. Accessors
+    return the stored objects."""
 
     def __init__(self, records):
         self._records = []

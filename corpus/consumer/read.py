@@ -1,17 +1,7 @@
 """Reading the published corpus: manifest first, parts verified.
-
-A corpus directory (a local mirror of the bucket) carries the
-manifest the schema names. Each part's sha256 is verified against
-the manifest before the part is read; a mismatch is refused by name.
-Records are validated against the schema's declared fields as they
-stream.
-
-The bucket field's parse and the corpus identity are the build
-module's (corpus/producer/build.py): one home carries each, and
-this module reads through them rather than restating them. The
-bucket open materializes through the published package's bucket
-provider, manifest first, then the parts it names.
-"""
+Each part's sha256 is verified against the manifest before the part
+is read; a mismatch is refused by name. Records are validated
+against the schema's declared fields as they stream."""
 
 from __future__ import annotations
 
@@ -73,13 +63,9 @@ class Corpus:
 
 
 def open_bucket(bucket=None, local_dir=None, token=None, provider=None):
-    """Download the corpus bucket into a local directory and open it.
-
-    Downloads the manifest and the parts it names through the
-    published package's bucket provider, then reads through the
-    same verified path as a local mirror. A bucket carrying no
-    corpus refuses at the manifest fetch, in the provider's form.
-    """
+    """Download the corpus bucket into a local directory and open it,
+    through the package's bucket provider, then read through the same
+    verified path as a local mirror."""
     from edgar_sec.infra.storage.remote.factory import build_provider
 
     spec = schema()

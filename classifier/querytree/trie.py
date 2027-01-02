@@ -1,46 +1,7 @@
-"""One-pass matching over the package's declared token streams.
-
-The corpus token stream is the matcher's one consumed stream
-for corpus matching (spec section 6, D-11): the consumer
-registers it as the "corpus" stream, and no corpus text is
-matched under any other stream. The package's three standing
-tokenizers are three further streams, serving the package's
-internal pattern, screen, and derivation surfaces only, never
-corpus matching, preserved exactly as they stand: they
-disagree on apostrophes
-and on digit-letter runs, and no stream is unified into another
-here. Each stream is named for its home module:
-
-- "anchors": anchors.tokens, over the compiled pattern
-  anchors.TOK. Keeps one apostrophe group inside a word and
-  keeps digit runs as their own tokens.
-- "screen": screen._tokens, over the compiled pattern
-  screen.TOK. Letter-digit runs stay together as one token.
-- "derive": derive.tokens, over the compiled pattern
-  derive.TOK. Letters only; digits split runs and drop out.
-
-Matching is one pass of Aho-Corasick over the token alphabet
-(the Matcher class below), replacing slice comparison at every
-start position. The DocumentIndex class carries each document
-tokenized once per requested stream, with token offsets and
-sentence spans computed once, so consumers never re-tokenize
-or re-split a body.
-
-Offset rule: tokenize returns, for each token, the (start, end)
-character offsets of its match. The standing tokenizers match
-against the lowered text, so the offsets index the lowered
-text. Where lowering preserves length, which covers every
-character whose lowercase form is a single character, the
-offsets also index the original text and satisfy
-text[start:end].lower() == token. Known exception: a character
-whose lowercase form expands to more than one character (for
-example U+0130) shifts every later offset relative to the
-original text. Tokens still equal the standing tokenizer's
-output on such input; only the offsets' frame differs, and it
-is the lowered text's frame. This module states the exception
-rather than repairing it, because repairing it would change
-either the tokens or the offsets' meaning per input.
-"""
+"""One-pass matching over the package's declared token streams: one pass of
+Aho-Corasick over the token alphabet. The corpus stream is the matcher's one
+consumed stream for corpus matching; the other tokenizers are separate
+streams, never unified. Offsets index the lowered text."""
 from collections import deque
 
 from . import anchors as anchors_mod
@@ -67,12 +28,9 @@ class EmptyPatternError(ValueError):
 
 
 def tokenize(stream, text):
-    """(tokens, offsets) for text under the named stream.
-
-    tokens equals the stream's standing tokenizer output on
-    every input. offsets holds one (start, end) pair per token,
-    in the frame stated in the module docstring.
-    """
+    """(tokens, offsets) for text under the named stream: tokens is
+    the stream's standing tokenizer output, and offsets holds one
+    (start, end) pair per token, in the lowered text's frame."""
     pattern = STREAMS[stream]
     lowered = text.lower()
     tokens = []
@@ -84,23 +42,9 @@ def tokenize(stream, text):
 
 
 class Matcher:
-    """Aho-Corasick over token tuples, for one declared stream.
-
-    Constructed from a mapping of pattern id to token tuple,
-    the patterns already tokenized in the matcher's stream.
-    Use from_texts to build one from raw pattern texts through
-    the stream's own tokenizer.
-
-    Hit order: match returns hits ordered by end index
-    ascending; hits sharing an end index are ordered by start
-    index ascending (the longest pattern first); hits with the
-    same start and end (distinct pattern ids over one token
-    tuple) are ordered as their ids were inserted into the
-    construction mapping. The order is a property of the
-    construction and the input token list only, so the same
-    matcher over the same tokens returns the identical hit
-    list on every call. Consumers regroup hits as they need.
-    """
+    """Aho-Corasick over token tuples, for one declared stream. match returns
+    hits ordered by end index, then start index, then construction insertion
+    order; the same matcher over the same tokens returns the identical list."""
 
     def __init__(self, stream, patterns):
         if stream not in STREAMS:
@@ -161,12 +105,9 @@ class Matcher:
         return cls(stream, patterns)
 
     def match(self, tokens):
-        """Every hit as (pattern_id, start, end), in the order
-        stated in the class docstring. end is exclusive: a hit
-        covers tokens[start:end]. Overlapping hits, and hits
-        where one pattern is a prefix of another, all appear.
-        One pass over tokens; the cost is the token count plus
-        the hit count."""
+        """Every hit as (pattern_id, start, end), in the class
+        docstring's order. end is exclusive: a hit covers
+        tokens[start:end]. Overlapping hits all appear."""
         hits = []
         node = 0
         children = self._children
@@ -192,15 +133,9 @@ class _Document:
 
 
 class DocumentIndex:
-    """Per-run index over an ordered list of (doc_id, body)
-    pairs, built once.
-
-    Each document is tokenized once per requested stream and
-    its sentence spans are computed once, through
-    patterns.sentence_spans. Build cost is linear in the total
-    token count across documents and requested streams.
-    Accessors return the stored objects; reads never recompute.
-    """
+    """Per-run index over an ordered list of (doc_id, body) pairs,
+    built once: each document is tokenized once per requested stream
+    and its sentence spans computed once. Reads never recompute."""
 
     def __init__(self, documents, streams):
         streams = tuple(streams)

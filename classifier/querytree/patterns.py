@@ -54,10 +54,9 @@ def _rightmost(hits, lo, hi):
 
 
 def _snap(gap, sorted_widths):
-    """The smallest width in sorted_widths at or above the
-    gap, or None. The caller supplies the widths in sorted
-    order, from its run's DecomposeContext; the sorting is
-    not repeated here."""
+    """The smallest width in sorted_widths at or above the gap, or
+    None. The caller supplies the widths in sorted order, from its
+    run's DecomposeContext."""
     for w in sorted_widths:
         if w >= gap:
             return w
@@ -65,13 +64,9 @@ def _snap(gap, sorted_widths):
 
 
 class DecomposeContext:
-    """One run's decomposition context: the governing
-    widths in sorted order, computed once and shared by
-    every decomposition the run makes, so no call sorts
-    the width vocabulary again. The slot inventories'
-    orderings are module build-time forms above; the
-    widths are the caller's, so their sorted form lives
-    here, one per run."""
+    """One run's decomposition context: the governing widths in
+    sorted order, computed once and shared by every decomposition
+    the run makes, so no call sorts the width vocabulary again."""
 
     def __init__(self, widths):
         self.sorted_widths = tuple(sorted(widths))
@@ -89,14 +84,8 @@ MARKER_PAIRS = _marker_pairs()
 def decompose(sentence, node, prefixes, widths, grain="sentence",
               window_ends=None, context=None):
     """Decompose one sentence against a bound node's anchor.
-    Returns the pattern form, or None where no verb slot or
-    no governing width carries the specimen. The grain is a
-    stated property of the form: sentence, paragraph (with
-    its window ends), or doc. The context carries the run's
-    sorted widths; a caller making many decompositions over
-    one width vocabulary builds one DecomposeContext and
-    passes it, and a caller passing none gets one built
-    from widths for this call."""
+    Returns the pattern form, or None where no verb slot or no
+    governing width carries the specimen."""
     if context is None:
         context = DecomposeContext(widths)
     toks = anchors_mod.tokens(sentence)
@@ -191,10 +180,9 @@ def decompose(sentence, node, prefixes, widths, grain="sentence",
 
 
 def _sentence_spans(body):
-    """The segmentation core: the (start, end) span of each of
-    the body's sentences, in order. _sentences and
-    sentence_spans are two readings of this one segmentation
-    and cannot diverge."""
+    """The segmentation core: the (start, end) span of each of the
+    body's sentences, in order. _sentences and sentence_spans are
+    two readings of this one segmentation."""
     spans = []
     start = 0
     for m in re.finditer(r"(?<=[.!?])\s+", body):
@@ -262,10 +250,9 @@ def pattern_candidates(store):
 
 
 def _bracketing_ends(body, span):
-    """The marker pair bracketing a mined window in its body:
-    the start marker's last occurrence ending at or before
-    the span, the end marker's first occurrence at or after
-    the span's end."""
+    """The marker pair bracketing a mined window in its body: the
+    start marker's last occurrence ending at or before the span,
+    the end marker's first occurrence at or after the span's end."""
     toks, offsets = trie_mod.tokenize("anchors", body)
     for start_m, end_m in MARKER_PAIRS:
         matcher = trie_mod.Matcher.from_texts(

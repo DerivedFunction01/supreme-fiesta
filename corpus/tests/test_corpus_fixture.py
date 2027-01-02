@@ -1,13 +1,6 @@
-"""Fixture checks for the corpus producer and consumer.
-
-Fictional throughout: two catalog rows, small filing documents with
-an inline tagged header, a hidden section, and entities. The build and
-consume checks run against a plumbing double for the cleaning stage
-where the published cleaning dependency is not importable in
-the test environment. No check here asserts cleaning behavior: that
-is the published package's own test surface (owner ruling, cleaning
-extension, 2026-12-30).
-"""
+"""Fixture checks for the corpus producer and consumer. Fictional
+throughout: two catalog rows and small filing documents. No check
+here asserts cleaning behavior: that is the package's own surface."""
 
 from __future__ import annotations
 
@@ -73,8 +66,7 @@ ROWS = [
 
 def _double_clean(raw):
     """Plumbing double for the cleaning stage's contract (bytes in,
-    text out): drops the ix header and hidden blocks whole, decodes
-    entities, strips the remaining tags."""
+    text out): drops the ix header and hidden blocks whole."""
     text = raw.decode("utf-8", errors="replace")
     text = re.sub(r"<ix:header.*?</ix:header>", " ", text, flags=re.S | re.I)
     text = re.sub(r"<ix:hidden.*?</ix:hidden>", " ", text, flags=re.S | re.I)
@@ -149,10 +141,8 @@ def test_catalog_refuses_a_row_missing_fields(tmp_path):
     with pytest.raises(ValueError, match="missing required fields"):
         list(catalog_mod.read_catalog_rows(bad))
 
-    # A row missing its locator refuses: no document_path, and no
-    # accession to ground the derivation (the package derivation
-    # grounds a locator on any non-empty accession, so the empty
-    # accession is the no-locator form).
+    # A row missing its locator refuses: the empty accession is
+    # the no-locator form.
     no_locator = tmp_path / "no-locator.jsonl"
     no_locator.write_text(json.dumps({
         "accession": "", "cik": "0000000123", "form": "10-K",
@@ -176,11 +166,8 @@ def test_catalog_refuses_a_row_missing_fields(tmp_path):
 
 
 def test_catalog_derives_flat_accession_rows_in_the_materialized_form():
-    # The catalog's rows carry the flat accession spelling and
-    # the derivation's contract takes the hyphenated one. Each
-    # class below derives, from the flat spelling, the locator
-    # the materialization produces from the hyphenated one; the
-    # row itself keeps the spelling it arrived with.
+    # The rows carry the flat accession spelling; the derivation's
+    # contract takes the hyphenated one.
     base = {"form": "10-K", "file_date": "2026-03-01",
             "period_of_report": "2025-12-31"}
 
@@ -197,9 +184,7 @@ def test_catalog_derives_flat_accession_rows_in_the_materialized_form():
     assert bundle["accession"] == _flat_accession(
         "0000000999", "26", "000009")
 
-    # Placeholder primary: the qualified archive locator names
-    # the hyphenated accession's stub file, and the constructed
-    # marker stands.
+    # Placeholder primary: the constructed marker stands.
     stub = catalog_mod.resolve_row({
         **base, "cik": "0000000789",
         "accession": _flat_accession("0000000789", "25", "000003"),
@@ -229,9 +214,7 @@ def test_catalog_derives_flat_accession_rows_in_the_materialized_form():
 
 
 class _FakeProvider:
-    """A stand-in remote-object provider: put_many batches of
-    (dest, source) entries and single puts, recorded by
-    destination."""
+    """A stand-in remote-object provider: puts recorded by destination."""
 
     def __init__(self):
         self.batches = []

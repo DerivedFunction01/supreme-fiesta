@@ -1,11 +1,6 @@
-"""Step 5 lane three controls: tick snapshot, census snapshot,
-mine intake forms, and fixture slicing.
-
-Parity expectations are literal values recorded from the base
-implementation (commit 0e5b1c7) on the same fixture stores:
-tick records, census outputs, mine intake results, and round
-records must reproduce them byte for byte in substance.
-"""
+"""Step 5 lane three controls: tick snapshot, census snapshot, mine
+intake forms, and fixture slicing. Parity expectations are literal
+values recorded from the base implementation."""
 import json
 import pathlib
 import tempfile

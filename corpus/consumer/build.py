@@ -1,24 +1,7 @@
 """The consumer's build act: cached corpus files to the hit store.
-
-Reads the corpus manifest first (the corpus identity), verifies
-each part's sha256 against the manifest before reading it (the
-read in corpus/consumer/read.py), runs the compiled word lists
-over the corpus token stream (corpus/consumer/match.py), and
-publishes the hit rows as one DAG node under the pair identity
-(corpus identity, list-set identity) under the publication
-discipline whose home is corpus/producer/publication.py, staged
-by corpus/consumer/store.py. A bucket mirror and a local build
-present the same manifest and parts, and this act reads only
-those.
-
-A corpus extension under an unchanged list set publishes as a
-delta: publish_extension takes the standing node's manifest
-record and the tip it must extend, and its rows are the extension
-documents' rows only; resolution over the lineage merges them
-under the hit relation's upsert form. Every act returns its run record: the
-corpus identity, the list-set identity, the snapshot id with its
-manifest_sha256, and the row and document counts.
-"""
+Reads the manifest first, verifies each part's sha256 against it,
+runs the compiled word lists over the corpus token stream, and
+publishes the hit rows as one DAG node under the pair identity."""
 
 from __future__ import annotations
 
@@ -58,16 +41,9 @@ def build_hit_store(corpus_dir, hit_root, lists_dir=None,
 def publish_extension(corpus_dir, hit_root, lists_dir, corpus_identity,
                       parent_snapshot_id, expected_parent_id,
                       created_at=""):
-    """A corpus extension under an unchanged list set, as a delta:
-    the corpus directory carries the extension's documents only,
-    corpus_identity names the extended corpus (the identity of its
-    full manifest, held by the caller who built the extension),
-    and the delta carries the extension documents' hit rows on the
-    standing node's lineage, recording the extended pair. A run
-    pinned to the parent snapshot does not read the delta: the
-    extension is a new corpus identity to that run. The parent's
-    list-set identity must equal the extension's; a list change is
-    a new pair and publishes as a checkpoint, never a delta."""
+    """A corpus extension under an unchanged list set, as a delta on
+    the standing node's lineage, recording the extended pair. A list
+    change is a new pair and publishes as a checkpoint, never a delta."""
     corpus = read_mod.Corpus(corpus_dir)
     list_set = lists_mod.load_list_set(lists_dir)
     parent = publication_mod.manifest_record(hit_root, parent_snapshot_id)

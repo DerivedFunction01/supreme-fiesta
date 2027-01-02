@@ -1,13 +1,6 @@
-"""Parity controls for the querytree Step 3 patterns lane.
-
-Expected values in this file were recorded from the pre-cure
-implementation at the core tip
-1ca7c32d4850690e7fb0a0e22bd0925fb330d665, before the matcher
-cure landed in patterns.decompose, patterns._bracketing_ends,
-and the paragraph branch of cells._pattern_claims. Fixtures
-are fictional and minimal: each is the smallest case that
-decides the behavior its test names.
-"""
+"""Parity controls for the querytree Step 3 patterns lane. Expected
+values were recorded from the pre-cure implementation; fixtures are
+fictional and minimal."""
 import pathlib
 import tempfile
 
@@ -151,9 +144,7 @@ def test_paragraph_no_end_marker_is_false():
 
 
 def test_paragraph_later_window_fires_after_first_fails():
-    # The first window fails the ordered test; the search
-    # continues after that window's end marker and the second
-    # window fires.
+    # The first window fails the ordered test; the second fires.
     body = ("item 7a filler words here item 8 middle. "
             "item 7a we periodically enter into forward velvet "
             "harbor contracts today item 8 end.")
@@ -167,9 +158,8 @@ def test_paragraph_no_start_marker_is_false():
 
 
 def test_sentence_grain_two_sentence_bodies():
-    # Sentence grain evaluates each sentence alone: legs
-    # split across two sentences do not claim; a complete
-    # second sentence does.
+    # Sentence grain evaluates each sentence alone: split legs
+    # do not claim; a complete second sentence does.
     split = ("we periodically enter into forward positions. "
              "velvet harbor contracts are held today.")
     whole = ("filler sentence here. we periodically enter "
@@ -217,9 +207,7 @@ def test_bracketing_ends_span_inside_markers():
     # that marker as bracketing.
     assert patterns_mod._bracketing_ends(body, (2, 30)) == \
         ("item 7a", "item 8")
-    # A span ending inside the end marker does not count
-    # that marker: its first counted occurrence must start
-    # at or after the span end.
+    # A span ending inside the end marker does not count it.
     span = (22, body.index("item 8") + 5)
     assert patterns_mod._bracketing_ends(body, span) is None
 

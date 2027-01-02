@@ -1,26 +1,7 @@
 """Producer entry point: python3 -m corpus.producer <command>.
-
-Commands: intake (a population's rows from its published target
-plan, to a JSON-lines file the build commands read; the rows the
-intake collects as unfetchable land in a skips file beside it, and
-a build given that file through --skips carries them into the
-manifest's skip record), build (catalog rows to a local corpus
-directory, resuming from any standing manifest in the directory:
-the production population's form, ending at its local manifest),
-build-bucket (the training population's form: its plan's rows
-built locally in a cache directory, then published to the corpus
-bucket, parts first and the manifest last, uploading only the
-parts the previously published manifest does not cover), publish
-(a built directory to its bucket).
-
-A population enters only as a target plan: the filing catalog
-pipeline's planning surface publishes the plan bundle (the
-production plan over the current catalog; the register
-population's seed-form plan), and the intake reads the bundle.
-The builds' fetcher is local (a directory by accession) or
-archives (the production transport form: broker-mediated over the
-package's managed SEC broker, venue work only).
-"""
+Commands: intake, build, build-bucket, publish. A population enters
+only as a target plan: the catalog pipeline's planning surface
+publishes the plan bundle, and the intake reads the bundle."""
 
 import argparse
 import json

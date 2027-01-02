@@ -22,10 +22,8 @@ def _nodes(store):
     return [e["node"] for e in _entries(store, "nodes")]
 
 
-# The standing store builder for the suites: the Step 8
-# preload form. One init per session builds the template;
-# _store hands each test a private directory copy of it.
-# Init-subject tests below call engine_main.init directly.
+# One init per session builds the template store; _store hands
+# each test a private directory copy of it.
 from classifier.tests.querytree_preload import _store  # noqa: F401
 
 
@@ -130,13 +128,8 @@ def test_scan_convicts_a_dict_carried_inventory():
 
 
 def test_flock_lock_released_on_sigkill():
-    # Step 8 stall cure: event-driven, no real sleep. The
-    # holder signals on its stdout once it holds the lock and
-    # then blocks reading its stdin; the parent reads the
-    # signal (a blocking read, not a wait), kills the holder,
-    # and proves the lock is released by acquiring it. The
-    # holder's hold is unbounded but never waited out: the
-    # kill is the release proof, so no hold time is priced.
+    # Event-driven, no real sleep: the parent kills the holder and
+    # proves the lock is released by acquiring it.
     import subprocess
     import sys
 
@@ -171,14 +164,8 @@ def test_flock_lock_released_on_sigkill():
 
 
 def test_barrier_writers_exactly_one_acquires():
-    # Step 8 stall cure: event-driven, no busy-wait, no real
-    # sleep. Each racer blocks reading its stdin for the go
-    # line; the winner prints "won" and blocks reading stdin
-    # again to hold the lock while the losers print "lost"
-    # and exit. The parent collects the eight outcomes with a
-    # selector over the racers' stdout pipes (blocking waits
-    # on pipe events), then releases the winner by closing
-    # its stdin.
+    # Event-driven, no busy-wait: the parent collects the racers'
+    # outcomes over their stdout pipes, then releases the winner.
     import selectors
     import subprocess
     import sys

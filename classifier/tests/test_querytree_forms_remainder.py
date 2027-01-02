@@ -1,15 +1,6 @@
-"""Parity controls for the querytree Step 5 remainder lane.
-
-Expected values in this file were recorded from the base
-implementation at 0e5b1c7 (the Steps 2 to 4 gate-green tip),
-before the B-14 and E-08 cures landed in patterns.decompose
-and pairs.fold_round. Fixtures are fictional and minimal:
-each decompose case is the smallest sentence deciding the
-behavior its name states, and the fold round is the standing
-fold fixture's rows plus one document, the smallest set on
-which several anchors fold across passes, a budget stop
-lands mid-round, and a resume has folded progress to read.
-"""
+"""Parity controls for the querytree Step 5 remainder lane. Expected
+values were recorded from the base implementation; fixtures are
+fictional and minimal."""
 import pathlib
 import tempfile
 
@@ -373,8 +364,7 @@ RESUME_FOLDS = [
 
 class _Recorder:
     """A writer proxy recording every append in order while
-    delegating to the real writer, in the standing fold
-    tests' form."""
+    delegating to the real writer."""
 
     def __init__(self, writer):
         self.writer = writer
@@ -423,11 +413,8 @@ def _pair_records(appends):
 
 
 def _expected_order(yields, records):
-    """The append order derived from the yields and the pair
-    records: each anchor's dispatch entry, then that anchor's
-    frontier keys in pair-id order. Stated once here in place
-    of the per-scenario append-order literals, whose frontier
-    entries restated the same ids the records already carry."""
+    """The append order derived from the yields and the pair records:
+    each anchor's dispatch entry, then its frontier keys in pair-id order."""
     out = []
     for y in yields:
         out.append(("dispatch", y["anchor"], y["pairs"]))
@@ -475,10 +462,7 @@ def test_slot_sortings_are_the_build_time_forms():
 
 
 def test_fold_pending_releases_each_anchor_at_its_fold():
-    # E-08: at every yield, the folded anchor's bucket is
-    # already gone from pending, and no bucket is held for
-    # an anchor that has not been served yet in this pass
-    # structure: pending keys are exactly the anchors served
+    # At every yield, pending keys are exactly the anchors served
     # and not yet folded.
     with tempfile.TemporaryDirectory() as td:
         store = _store(td)

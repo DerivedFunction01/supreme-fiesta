@@ -1,14 +1,6 @@
-"""STEP 0: the intake measurement of the generative stage.
-
-The searched space is measured from the supplied slice, never
-estimated: anchors under the standing-bound rule, the window
-density of kit forms around them, and the bound they multiply to.
-
-One shared scan serves this module and pair extraction: the
-rows are tokenized once into a document index, the kit forms
-are matched in one pass per document, and measure, extract,
-and the fold path all read that single construction.
-"""
+"""STEP 0: the intake measurement of the generative stage. The
+searched space is measured from the supplied slice, never estimated.
+One shared scan serves this module and pair extraction."""
 from . import dbread
 from . import dbstate
 from .anchors import anchor_population, kit_forms
@@ -26,19 +18,9 @@ def row_text(row):
 
 
 class Scan:
-    """The one shared scan over a rows slice.
-
-    Fields: anchors (the anchor population, in population
-    order), forms (kit forms, name to token tuple), widths
-    (the governing widths), index (the DocumentIndex over the
-    rows, anchors stream; document identity is the row's
-    index), occurrences (anchor to its (doc, position) list,
-    in document order), form_hits (doc to its form hits as
-    (form, start, length), ordered by form population order
-    then start), documents_with_year, documents_no_windows
-    (documents with no anchor hit), and anchor_maxima (each
-    anchor's largest per-document occurrence count).
-    """
+    """The one shared scan over a rows slice. Fields: anchors, forms,
+    widths, index, occurrences, form_hits, documents_with_year,
+    documents_no_windows, and anchor_maxima."""
 
     __slots__ = ("anchors", "forms", "widths", "index",
                  "occurrences", "form_hits", "documents_with_year",

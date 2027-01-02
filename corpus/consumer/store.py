@@ -1,35 +1,7 @@
-"""The hit store: the consumer's named, schema-carrying output,
-in the DAG snapshots-root form under the pair identity.
-
-The store's schema record is the hit relation's declaration
-(corpus/producer/dag_specs.py, the declaration's one home): one
-relation, hits, per document and per sentence, the list entries
-that hit, their token positions, and their slot assignments, with
-the filing key as a declared index key. The RelationSpec object
-is built from the declaration through the published package.
-
-Publication follows the publication discipline whose home is
-corpus/producer/publication.py: parts stage under the snapshot
-id, the node manifest records the pair identity (corpus identity,
-list-set identity) in its metadata, and publication is
-compare-and-swap of the branch tip under the one exclusive
-publication lock with the expected-parent guard. A full rebuild
-under a minted pair publishes as a checkpoint node anchoring that
-pair's lineage; a corpus extension under an unchanged pair
-publishes as a delta on it. Snapshot ids name their pair: a
-checkpoint id is the pair's digest, a delta id names the pair and
-its parent. Uploads of a published root to the bucket home order
-parts first and catalog last (upload_hit_root), so a torn upload
-leaves readers on the previous tip.
-
-Read-back pins the snapshot id whose manifest records the pair
-and resolves through the remote root form: the catalog fetch is
-the freshness act, parts materialize digest-verified, and
-resolution compiles the DAG's DuckDB views over the pinned
-lineage. A store under a mismatched pair is unresolvable by
-construction: no node's manifest records the pair, so the pin
-lookup finds nothing and the read refuses by name.
-"""
+"""The hit store: the consumer's named, schema-carrying output, in
+the DAG snapshots-root form under the pair identity. Publication
+follows the discipline whose home is corpus/producer/publication.py;
+read-back pins the snapshot whose manifest records the pair."""
 
 from __future__ import annotations
 
@@ -78,15 +50,9 @@ def _stage_part(root, snapshot_id, rows):
 def publish_hit_store(root, rows, corpus_identity, list_set_identity,
                       expected_parent_id, parent=None, branch="main",
                       created_at=""):
-    """Publish one hit node under its pair identity and return the
-    run record for the act: the snapshot id, its manifest_sha256 as
-    recorded in the catalog, its kind, the pair it records, and the
-    row count. With a parent, the node is a delta carrying the
-    extension's rows under an unchanged pair; without one, a
-    checkpoint from a full rebuild. A stale expected parent raises
-    the package's StaleParentError and leaves the tip unchanged.
-    The publication act itself is the publication module's; this
-    act stages the part and its key index first."""
+    """Publish one hit node under its pair identity and return its run
+    record. With a parent, the node is a delta under an unchanged pair;
+    without one, a checkpoint. A stale parent raises StaleParentError."""
     from edgar_sec.infra.storage.dag.working.key_index import (
         build_index_parts,
     )
@@ -115,14 +81,9 @@ def publish_hit_store(root, rows, corpus_identity, list_set_identity,
 
 
 class PrefixedProvider:
-    """One provider composed with a bucket prefix: the wrapped
-    provider addresses a bucket-rooted store, and the hit root
-    lives under a prefix of the corpus bucket, so fetches join
-    the prefix before delegating. Carries no hub logic of its
-    own: the download, the token, and the failure form are the
-    wrapped provider's. The prefix composition has no form in the
-    published package's provider set; this class is its one home,
-    carried by the hit store's read side."""
+    """One provider composed with a bucket prefix: fetches join the
+    prefix before delegating, and the class carries no hub logic of
+    its own. The prefix composition's one home, on the read side."""
 
     def __init__(self, provider, prefix=HITCACHE_PREFIX):
         self.provider = provider
@@ -137,10 +98,9 @@ class PrefixedProvider:
 
 
 def bucket_provider(bucket, token=None, prefix=HITCACHE_PREFIX):
-    """The hit store's bucket provider: the published package's
-    bucket provider, built through its factory and composed with
-    the hitcache/ prefix the hit root lives under in the corpus
-    bucket."""
+    """The hit store's bucket provider: the published package's bucket
+    provider, built through its factory and composed with the
+    hitcache/ prefix the hit root lives under."""
     from edgar_sec.infra.storage.remote.factory import build_provider
 
     return PrefixedProvider(
@@ -150,20 +110,18 @@ def bucket_provider(bucket, token=None, prefix=HITCACHE_PREFIX):
 
 
 class HitStoreReader:
-    """A pinned read over one hit snapshots root, through the
-    remote root form: a provider, a local cache, the catalog fetch
-    as the freshness act, digest-verified part materialization,
-    and DuckDB resolution over the pinned lineage."""
+    """A pinned read over one hit snapshots root, through the remote
+    root form: the catalog fetch is the freshness act, parts
+    materialize digest-verified, resolution over the pinned lineage."""
 
     def __init__(self, provider, cache_root):
         self.provider = provider
         self.cache_root = pathlib.Path(cache_root)
 
     def refresh(self):
-        """The freshness act, forced: drop the cached catalog so
-        the next read fetches the root's current catalog. Parts
-        already materialized stay; their digests re-verify on
-        use."""
+        """The freshness act, forced: drop the cached catalog so the
+        next read fetches the root's current catalog. Materialized
+        parts stay; their digests re-verify on use."""
         db_name, sidecars = publish_mod._catalog_names()
         for name in (db_name,) + sidecars:
             (self.cache_root / name).unlink(missing_ok=True)
@@ -220,10 +178,9 @@ class HitStoreReader:
         return lineage
 
     def rows_for_pair(self, corpus_identity, list_set_identity):
-        """Every hit row under the pair, read through the DAG's
-        compiled DuckDB views over the pinned lineage, in the hit
-        relation's sort order. A pair no node records is refused
-        by name: a miss by construction, never a stale read."""
+        """Every hit row under the pair, read through the DAG's compiled
+        DuckDB views over the pinned lineage. A pair no node records is
+        refused by name, never read stale."""
         snapshot_id = self.snapshot_for_pair(
             corpus_identity, list_set_identity
         )
@@ -276,12 +233,9 @@ def read_local(root, corpus_identity, list_set_identity, cache_root):
 
 def upload_hit_root(local_root, bucket, token=None, provider=None,
                     prefix=HITCACHE_PREFIX):
-    """Upload one published hit snapshots root to the corpus
-    bucket's hitcache/ prefix, ordered: every part and node file
-    first, in path order, then the catalog file last in its own
-    call, so a torn upload leaves readers on the previous tip.
-    Uploads ride the published package's bucket provider. Returns
-    the destination paths in upload order."""
+    """Upload one published hit snapshots root to the corpus bucket's
+    hitcache/ prefix: every part and node file first, the catalog file
+    last, so a torn upload leaves readers on the previous tip."""
     from edgar_sec.infra.storage.remote.factory import build_provider
 
     local_root = pathlib.Path(local_root)

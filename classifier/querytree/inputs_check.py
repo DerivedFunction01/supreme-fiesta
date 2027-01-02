@@ -1,11 +1,7 @@
-"""The closed-input property, mechanically: inputs enumerated, scanned.
-
-The leg enumerates the inputs the package's code actually reads and
-fails on any input the inputs manifest does not classify, and scans
-for word-list literals beyond the closed type vocabularies. The
-package's data inputs are the compiled list set and the inputs
-manifest itself; no seed directory stands on this branch.
-"""
+"""The closed-input property, mechanically: the leg enumerates the
+inputs the package's code actually reads, fails on any input the
+manifest does not classify, and scans for word-list literals beyond
+the closed type vocabularies."""
 import ast
 import json
 import pathlib

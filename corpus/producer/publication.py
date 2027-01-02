@@ -1,32 +1,7 @@
-"""The common publication discipline for every DAG root this
-package's code publishes: the hit store, and the register's roots at
-migration.
-
-Snapshot publication is compare-and-swap of the branch tip under the
-one exclusive publication lock, with the expected-parent guard: a
-stale tip leaves the pointer unchanged and the publication retries
-against the new tip. The discipline rides the published package's
-publication module; this module owns what the package leaves to the
-publishing code:
-
-- Snapshot ids. The layer generates none. The hit store's ids name
-  their pair identity (corpus identity, list-set identity): a
-  checkpoint id is the pair's hash, and a delta id names the pair
-  and its parent. The register roots' ids name their tranche and
-  their source manifest.
-- The pair identity recorded in each hit node's manifest, in its
-  metadata, so a node's manifest_sha256 is a content hash over the
-  parts that realize exactly that pair, and a store under a
-  mismatched pair is unresolvable by construction.
-- Node kind by identity rule: a full rebuild under a minted pair
-  publishes as a checkpoint anchoring that pair's lineage; a corpus
-  extension under an unchanged pair publishes as a delta on it.
-
-Uploads of a published root to the bucket home order parts first and
-catalog last (publish.upload_dag_root), so a torn upload leaves
-readers on the previous tip. Every publish act returns its snapshot
-id with its manifest_sha256 as recorded in the catalog.
-"""
+"""The common publication discipline for every DAG root this package
+publishes: compare-and-swap of the branch tip under the one exclusive
+publication lock, with the expected-parent guard. Uploads order parts
+first and catalog last, so a torn upload leaves the previous tip."""
 
 from __future__ import annotations
 
@@ -92,16 +67,9 @@ def _dag_modules():
 
 def build_manifest(snapshot_id, kind, relations, schema_versions=None,
                    metadata=None, parent=None, created_at=""):
-    """One DAG node manifest over staged parts.
-
-    relations maps a relation name to its part descriptors, each a
-    mapping with path, sha256, row_count, and byte_size (key_min and
-    key_max where the part carries them). parent, where the node is
-    a delta, is the parent node's manifest as a mapping with
-    snapshot_id, manifest_sha256, checkpoint_anchor_id, and
-    lineage_depth. The logical fingerprint is the package's ordered
-    fingerprint over every part's sha256, in relation order.
-    """
+    """One DAG node manifest over staged parts: relations maps a relation name
+    to its part descriptors; parent is the parent node's manifest, where the
+    node is a delta. The fingerprint is over every part's sha256, in order."""
     _, manifest_mod, _ = _dag_modules()
     parents = ()
     checkpoint_anchor_id = snapshot_id
@@ -156,9 +124,7 @@ def publish_snapshot(root, manifest, expected_parent_id, branch="main",
                      staged_dir=None):
     """Publish one node by compare-and-swap under the exclusive
     publication lock, guarded by the expected parent: a stale tip
-    raises the package's StaleParentError and leaves the pointer
-    unchanged. Returns the run record for the act: the snapshot id
-    with its manifest_sha256 as recorded in the catalog."""
+    raises StaleParentError and leaves the pointer unchanged."""
     catalog_mod, _, publication_mod = _dag_modules()
     publication_mod.publish_node(
         root, manifest, staged_dir,
@@ -176,11 +142,9 @@ def publish_snapshot(root, manifest, expected_parent_id, branch="main",
 def publish_hit_node(root, relations, corpus_identity, list_set_identity,
                      expected_parent_id, parent=None, branch="main",
                      created_at=""):
-    """Publish one hit node under its pair identity: a checkpoint
-    where no parent stands (a full rebuild under a minted pair), a
-    delta on the parent where one does (a corpus extension under an
-    unchanged pair). The pair identity is recorded in the node's
-    manifest metadata and in its schema_versions' pair entry."""
+    """Publish one hit node under its pair identity: a checkpoint where
+    no parent stands, a delta on the parent where one does. The pair
+    identity is recorded in the node's manifest metadata."""
     kind = "delta" if parent is not None else "checkpoint"
     snapshot_id = hit_snapshot_id(
         corpus_identity, list_set_identity, kind,

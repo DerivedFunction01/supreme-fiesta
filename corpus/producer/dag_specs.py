@@ -1,30 +1,7 @@
-"""The DAG relation declarations this package designs around.
-
-Three declaration sets stand here, in plain data first and as the
-published package's RelationSpec objects on request:
-
-- The catalog's relations, as the package's standing example declares
-  them: filing_targets (append, primary key occurrence_id, declared
-  index key accession, schema TARGET_SCHEMA at version 1.2.0) and
-  company_profiles (upsert, primary key cik). The producer designs
-  around using them, never around replacing them, and does not
-  republish the catalog: catalog_relation_specs() returns the
-  package's own spec objects from their leaf module, and the plain
-  declarations below record the contract the intake is written
-  against.
-- The register's six relations, the declarations the register
-  migration executes: each tranche's snapshots root declares all six,
-  restricted to its tranche's filings, and publishes on its own
-  lineage under its own catalog.
-- The hit relation, the declaration the consumer publishes under:
-  per document and per sentence, the list entries that hit, their
-  token positions, and their slot assignments, with the filing key
-  as a declared index key.
-
-RelationSpec construction imports the published dependency at call
-time, as clean.py does, and refuses by name without it; the plain
-declarations stand readable without the dependency.
-"""
+"""The DAG relation declarations this package designs around: the
+catalog's relations, the register's six relations, and the hit
+relation, in plain data first and as the package's RelationSpec
+objects on request."""
 
 from __future__ import annotations
 

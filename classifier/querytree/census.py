@@ -1,10 +1,7 @@
-"""CENSUS: the exhaustive enumeration, produced by reading.
-
-Every dimension the generator varies and every pattern
-decomposition over the store's mined windows, counted by
-running the generator itself; the record is regenerable
-and byte-identical on a re-run over the same store.
-"""
+"""CENSUS: the exhaustive enumeration, produced by reading. Every
+dimension the generator varies, counted by running the generator
+itself; the record is regenerable and byte-identical on a re-run
+over the same store."""
 import json
 import pathlib
 
@@ -14,16 +11,9 @@ from . import patterns as patterns_mod
 
 
 class CensusSnapshot:
-    """One per-run census snapshot: the mined pattern forms
-    and the census record are each computed once and reused
-    by every census consumer in the run (the tick's
-    exploration block and its tick record, the census
-    command). The invariant vocabulary sortings are computed
-    once, as part of the record. Served-state reads stay
-    live: unserved() folds the snapshot's record over the
-    store's current candidate and dispatch streams, so a
-    snapshot taken before a serving still reports the
-    post-serving unserved state exactly."""
+    """One per-run census snapshot: the mined pattern forms and the
+    census record are each computed once and reused by every census
+    consumer in the run. Served-state reads stay live."""
 
     def __init__(self, store):
         self.store = pathlib.Path(store)
@@ -104,11 +94,9 @@ def dimension_census(store, snapshot=None):
 
 
 def closed_states(store):
-    """The closed-state enumeration, reproducible from the
-    store alone: the cells chain's AT_CEILING cells and the
-    dispatch chain's alpha-pruned candidates. Per candidate
-    the latest ceiling-price record governs: a re-entry
-    record stands the candidate down from the closed set."""
+    """The closed-state enumeration, reproducible from the store
+    alone: the cells chain's AT_CEILING cells and the dispatch
+    chain's alpha-pruned candidates."""
     from . import cells as cells_mod
     latest = cells_mod.latest_cells(store)
     at_ceiling = sorted(c for c, r in latest.items()
@@ -118,11 +106,9 @@ def closed_states(store):
 
 
 def unserved(store, census):
-    """Census entries the store's record has never served.
-    Served reads the candidates chain: a dimension by its
-    delta, a pattern family by a pattern candidate parented
-    to the family's anchor. The closed sets read the
-    dispatch chain's second-look servings."""
+    """Census entries the store's record has never served. Served
+    reads the candidates chain; the closed sets read the dispatch
+    chain's second-look servings."""
     deltas, pattern_parents = set(), set()
     for e in dbread.stream_entries(store, "candidates"):
         cand = e["node"]

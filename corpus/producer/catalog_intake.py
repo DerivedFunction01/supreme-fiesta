@@ -1,32 +1,7 @@
-"""Population intake: the producer's rows, from a published
-target plan.
-
-A population enters the producer as a target plan: an immutable,
-content-addressed bundle published by the filing catalog
-pipeline's planning surface (edgar_sec.pipelines.filing_catalog),
-never as a read over the whole catalog. The deterministic and
-policy scopes slice the current catalog by forms, suffixes, date
-selection, and limits, stratified by era and form-by-era quota;
-the seed scope carries a named accession set. Both of this
-programme's populations arrive in that form: the production plan
-over the current catalog, and the register population's seed-form
-plan. A selection the planning scopes cannot express is not
-authored here; it is an absence on the package's planning surface.
-
-A plan bundle carries its selection as target parts (one parquet
-part per form partition, the catalog's filing_targets rows entire)
-beside its plan record and its locator groups. This intake
-verifies the bundle through the package's own completeness check,
-reads the target parts in the plan's recorded order, and maps
-each target to the corpus catalog-row fields through the catalog
-module, the one validation home: a row with no derivable locator
-at all is collected into the intake's skip record (see
-PlanIntake.skipped) and the intake proceeds over the remaining
-rows; every other validation failure refuses the intake. The
-producer does not republish the catalog and does not republish
-plans: later plans arrive by the catalog pipeline's own planning
-acts, and this intake only reads them.
-"""
+"""Population intake: the producer's rows, from a published target
+plan. A population enters as an immutable, content-addressed plan
+bundle, never as a read over the whole catalog; this intake verifies
+the bundle and reads its target parts through the catalog module."""
 
 from __future__ import annotations
 
@@ -39,8 +14,7 @@ from . import catalog as catalog_mod
 def _plan_surface():
     """The published package's filing-catalog planning surface,
     imported at call time: the bundle completeness check, the
-    selection fingerprint, and the plan file name constants the
-    bundle's form is stated in."""
+    selection fingerprint, and the plan file name constants."""
     try:
         from edgar_sec.foundation.runtime.paths import (
             DATA_FILE_NAME,
@@ -65,15 +39,9 @@ def _plan_surface():
 
 
 def map_target(target):
-    """One filing_targets row mapped to the corpus catalog-row
-    fields, unvalidated: accession, CIK (the target's source_cik),
-    form, file date (the target's filing_date), period of report
-    (the target's report_date), the primary document, and the
-    catalog's materialized resolution columns (document_path,
-    document_path_source, archive_url, primary_exhibit_like),
-    carried beside the standing fields, never discarded. The target
-    schema carries no Exhibit 13 document name, so the row names
-    none."""
+    """One filing_targets row mapped to the corpus catalog-row fields,
+    unvalidated, the catalog's materialized resolution columns carried
+    beside the standing fields, never discarded."""
     return {
         "accession": target["accession"],
         "cik": target["source_cik"],
@@ -95,13 +63,9 @@ def row_of_target(target):
 
 
 class PlanIntake:
-    """The intake over one published target-plan bundle: its plan
-    record, its completeness under the package's check, and its
-    target rows as validated corpus catalog rows. Rows with no
-    derivable locator at all (the one skippable defect) collect
-    in self.skipped, in read order, each entry naming the
-    accession and the missing field; the reads return only the
-    buildable rows."""
+    """The intake over one published target-plan bundle: its plan record, its
+    completeness under the package's check, and its target rows as validated
+    catalog rows. Unbuildable rows collect in self.skipped."""
 
     def __init__(self, plan_dir):
         self.plan_dir = pathlib.Path(plan_dir)
@@ -167,9 +131,8 @@ class PlanIntake:
 
     def rows(self):
         """Every row the plan selects, in target-part order: the
-        completeness check first, then each part's targets mapped
-        and validated through the catalog module, the skip record
-        collecting the rows with no derivable locator."""
+        completeness check first, then each part's targets mapped and
+        validated through the catalog module."""
         import pyarrow.parquet as pq
 
         self.verify()

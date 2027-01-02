@@ -1,11 +1,7 @@
-"""Canonical form and hashing: the one home for both.
-
-The chained store that stood here is replaced entire by the
-fresh database in `db.py`. What survives in this module is the
-canonical json form and the hash functions every module shares:
-the database's entry hashes, the export form, and seed
-authoring all compute them here, nowhere else.
-"""
+"""Canonical form and hashing: the one home for both. The canonical
+json form and the hash functions every module shares live here: the
+database's entry hashes, the export form, and seed authoring all
+compute them here, nowhere else."""
 import hashlib
 import json
 import os

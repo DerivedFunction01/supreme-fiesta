@@ -1,14 +1,6 @@
-"""Step 5 lane two fixtures: price and screen forms.
-
-The price faces and the screen artifact
-expectations below are literal records of the pre-cure
-implementation's outputs on these fixture inputs, recorded from
-the base tree before the lane's changes. The cured forms
-reproduce them exactly; the form tests beside them pin what
-changed underneath (aggregate passes instead of materialized
-populations, one ordering parse per store, one fingerprint per
-fixtures load, a streamed and a summary screen form).
-"""
+"""Step 5 lane two fixtures: price and screen forms. The expectations
+below are literal records of the pre-cure implementation's outputs on
+these fixture inputs; the cured forms reproduce them exactly."""
 import inspect
 import json
 import pathlib

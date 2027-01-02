@@ -1,27 +1,7 @@
-"""Population paths, stated in code, for every bucket and prefix
-the design names.
-
-Each entry names the bucket, the prefix, the act that adds to it,
-and the module that carries the act. A bucket or prefix whose
-population path is not stated here is not a designed bucket.
-
-Two populations stand, and they never merge into one frame. The
-production population is the screened derivatives-candidate corpus
-over the current catalog: it enters as a target plan over the
-catalog (the filing catalog pipeline's planning surface), builds
-by the pooled producer to a local corpus under its own manifest,
-and stands in no entry here, because it is never a bucket act.
-The training population is the gold register's population: it
-enters as the seed-form target plan over the register accession
-set, builds by the same producer, and publishes to the corpus
-bucket below, the only bucket this set carries besides the
-register's own. The corpus bucket holds the training population's
-material only: the raw documents and the built corpus the
-producer's publish act writes, and the hit cache the consumer
-publishes over the training corpus. The register bucket's two
-snapshots roots are populated by the one-time register migration
-executing dag_specs' declarations.
-"""
+"""Population paths, stated in code, for every bucket and prefix the
+design names. Two populations stand and never merge into one frame:
+the production population is never a bucket act; the training
+population publishes to the corpus bucket named here."""
 
 from __future__ import annotations
 

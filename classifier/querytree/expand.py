@@ -87,17 +87,9 @@ _STATIC_CACHE = OrderedDict()
 
 
 def context(store):
-    """The generator's derived context, read from the store.
-    The list-derived parts (widths, classes, surfaces,
-    alternates, context sets) are static in a store's life and
-    cached; the record parts (measure maxima, tested sets,
-    frontier pairs, hit-cache alternates) read fresh per call.
-    The static cache is bounded: it holds at most
-    STATIC_CACHE_STORES stores' static contexts, least
-    recently used evicted first, so a long-lived process
-    reading many stores holds a bounded duplicate (E-08);
-    an evicted store's static context recomputes identically
-    on its next read."""
+    """The generator's derived context, read from the store. The
+    list-derived parts are static in a store's life and cached; the
+    record parts read fresh per call. The static cache is bounded."""
     from . import screen as screen_mod
     store = pathlib.Path(store)
     key = str(store)
@@ -146,11 +138,9 @@ def _static_context(store, screen_mod):
         body = cand.get("body")
         if cls and body:
             ctx["alternates"].setdefault(cls, set()).add(body)
-    # Context sets are list data: the compiled set carries its
-    # context terms as entries, and no named context set stands
-    # in the set, so the context's context_sets stay empty here
-    # and a context_set variant forms only over a context a
-    # caller supplies with named sets in it.
+    # Context sets are list data: no named context set stands in
+    # the compiled set, so context_sets stay empty here; a variant
+    # forms only over a caller-supplied context with named sets.
     from . import patterns as patterns_mod
     ctx["patterns"] = {}
     verbs = set(patterns_mod.SLOT_VERBS)
@@ -187,14 +177,9 @@ def _base(node):
 
 
 def _derived_sorts(ctx):
-    """The context's invariant sortings, computed once per
-    context (B-14): the width vocabularies, the per-class
-    alternate lists, and the tested-set list are properties
-    of the context, not of any parent, so generation reads
-    them from the context instead of sorting them again for
-    every parent. Contexts built by context() carry them
-    from construction; a context built elsewhere gains them
-    on first use and keeps them for its life."""
+    """The context's invariant sortings, computed once per context:
+    the width vocabularies, the per-class alternate lists, and the
+    tested-set list. Generation reads them from the context."""
     if "between_widths" not in ctx:
         ctx["between_widths"] = sorted(ctx["vocab"]["between"])
         ctx["near_widths"] = sorted(ctx["vocab"]["near"])
@@ -377,15 +362,9 @@ def _surface_variants(base, legs, i, leg, ctx):
 
 
 def variant_rows(node, ctx):
-    """Yield (property, candidate, hash, generated_hash) per
-    variant, streamed one variant at a time. The candidate
-    carries its parent and delta; both hashes are computed
-    here, once, at enumeration: the plain hash over the
-    candidate as yielded, and the generated hash over the
-    same candidate in its GENERATED state, which is the form
-    the insert path writes. Consumers pass both hashes
-    through; no consumer recomputes a hash this enumeration
-    produced (B-08)."""
+    """Yield (property, candidate, hash, generated_hash) per variant,
+    streamed one variant at a time. Both hashes are computed here,
+    once, at enumeration; no consumer recomputes them."""
     for prop, cand in variants(node, ctx):
         cand = dict(cand, parent=node["form_id"], delta=prop)
         yield prop, cand, node_hash(cand), node_hash(

@@ -1,17 +1,6 @@
-"""Fixture controls for the Step 6 engine intake re-form.
-
-Fictional throughout: two catalog rows, small filing documents,
-a fixture list set carrying the window and strictness forms the
-engine's init loads, and a fixture hit store published by the
-consumer. The controls assert: init over the fixture list set
-and fixture hit store produces a working state with no seed
-read (a census naming every file the run opened through the
-pathlib read surface), bounds stand as operator-declared
-configuration with no filler budget, era derives from the
-fiscal year under the programme era rule in build.py, and a
-claim keyed by slot evaluates once for two fillers of one
-slot. No live connections, no real sleeps.
-"""
+"""Fixture controls for the Step 6 engine intake re-form. Fictional
+throughout: two catalog rows, small filing documents, a fixture list
+set, and a fixture hit store. No live connections, no real sleeps."""
 
 from __future__ import annotations
 

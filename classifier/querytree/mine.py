@@ -1,41 +1,7 @@
 """MINE: candidate mining over the consumer's hit store.
-
-Candidates form from category hits co-occurring inside the
-declared window forms of the list data (spec section 5): two
-list entries whose hits stand in one sentence of one document,
-at a token distance a declared span for their category pairing
-covers, compose a candidate, and support is counted from the
-hit store only, as the distinct documents the composition
-claims. The extracts-coupled candidate source stands removed
-entire (D-03): no stage here reads an extracts shape, a slice
-file, or a rebuilt text, and slot fillers are list data, so no
-filler intake stands at run time and no run record carries a
-filler budget.
-
-The nomination line nominates over its re-derived feature
-surface: support per list entry, per category, and per proxy
-class, counted over the hit store. Models nominate; they never
-label: a nomination carries its features and its score and no
-label field of any kind.
-
-Filtering and pruning are the standing pruning work re-pointed
-over claims that evaluate against the hit store: a candidate
-whose claimed document set is covered by another candidate's
-is pruned, with the anti-narrowing guard that no category
-pairing is pruned to nothing. Allocation is deficit
-round-robin with score-driven selection: each category pairing
-accrues one unit of deficit credit per round and spends it on
-its highest-scored remaining candidate. Evaluation runs in
-parallel under a serial fold: claims evaluate concurrently,
-the fold merges them in candidate order exactly as the serial
-scan does, ties included, and one writer lands the run record.
-
-Stopping binds at a declared bound or at plateau, and the run
-record names which. The pairs budget's object is the candidate
-compositions evaluated per mining run. Every run record states
-its corpus identity and its list-set identity (the run
-contract).
-"""
+Candidates form from category hits co-occurring inside the declared
+window forms of the list data; support is counted from the hit
+store only. Models nominate; they never label."""
 import json
 import pathlib
 from concurrent.futures import ThreadPoolExecutor
@@ -107,11 +73,9 @@ def _support_maps(rows):
 
 
 def nomination_features(candidate, support):
-    """One candidate's nomination features over the re-derived
-    surface: the support of its list entries, of its categories,
-    and of the proxy classes its entries hit under, each counted
-    per list, per category, and per proxy class from the hit
-    store only."""
+    """One candidate's nomination features: the support of its list
+    entries, its categories, and its proxy classes, each counted
+    from the hit store only."""
     return {
         "support": candidate["support"],
         "per_list": {e: support["per_list"].get(e, 0)
@@ -124,12 +88,9 @@ def nomination_features(candidate, support):
 
 
 def form_candidates(rows, windows, pairs_budget=None):
-    """Form candidates from hit rows over the declared window
-    forms. Returns (candidates, compositions_evaluated,
-    budget_stopped): the pairs budget bounds the distinct
-    candidate compositions evaluated, and evaluation stops at
-    the bound in deterministic (document, sentence, composition)
-    order."""
+    """Form candidates from hit rows over the declared window forms.
+    Returns (candidates, compositions_evaluated, budget_stopped);
+    evaluation stops at the pairs budget bound, in deterministic order."""
     rows = list(rows)
     support = _support_maps(rows)
     by_sentence = {}
@@ -208,13 +169,9 @@ def _finish(found, support):
 
 
 def nominate(candidates, limit=None):
-    """Nominate candidates for evaluation, in score order.
-
-    The score is the candidate's hit store support, then its
-    occurrence count; ties resolve by candidate id, exactly as
-    the serial scan resolves them. A nomination carries the
-    candidate's re-derived features and its score, and no label:
-    models nominate, they never label."""
+    """Nominate candidates for evaluation, in score order: hit store
+    support, then occurrence count, ties by candidate id. A nomination
+    carries features and score, and no label."""
     ordered = sorted(candidates, key=lambda c: (
         -c["support"], -c["occurrences"], c["candidate_id"]))
     if limit is not None:
@@ -226,10 +183,9 @@ def nominate(candidates, limit=None):
 
 
 def candidate_claims(candidate, rows):
-    """The documents one candidate claims, evaluated against the
-    hit store: a document is claimed when the candidate's two
-    entries hit in one sentence of it at a token distance the
-    candidate's own width covers."""
+    """The documents one candidate claims, evaluated against the hit
+    store: a document is claimed when its two entries hit in one
+    sentence at a token distance the candidate's width covers."""
     first, second = candidate["entries"]
     width = candidate["width"]
     by_sentence = {}
@@ -260,14 +216,9 @@ def evaluate_serial(candidates, rows):
 
 
 def evaluate_parallel(candidates, rows, workers=4):
-    """Claim evaluation in parallel under a serial fold.
-
-    Each candidate's claim set evaluates independently and
-    concurrently; the fold merges the results in candidate
-    order, so the folded output is the serial scan's output
-    exactly, ties included, whatever order evaluations finish
-    in. This function writes nothing: the run's one writer is
-    run_mining's."""
+    """Claim evaluation in parallel under a serial fold: the fold
+    merges results in candidate order, so the folded output is the
+    serial scan's exactly. This function writes nothing."""
     rows = list(rows)
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         results = list(pool.map(
@@ -279,14 +230,9 @@ def evaluate_parallel(candidates, rows, workers=4):
 
 
 def prune_candidates(candidates, claims):
-    """Inclusion pruning over hit store claims, with the
-    anti-narrowing guard.
-
-    A candidate is pruned when another candidate's claimed
-    document set strictly covers its own at no lower support.
-    The guard: pruning never narrows a category pairing to
-    nothing, so each pairing's highest-scored candidate stands
-    however the coverage falls."""
+    """Inclusion pruning over hit store claims, with the anti-narrowing guard:
+    a candidate is pruned when another's claimed set strictly covers its own
+    at no lower support, and no pairing is pruned to nothing."""
     ordered = sorted(candidates, key=lambda c: (
         -c["support"], -c["occurrences"], c["candidate_id"]))
     pairing_best = {}
@@ -310,14 +256,9 @@ def prune_candidates(candidates, claims):
 
 
 def allocate(nominated_ids, candidates, limit=None):
-    """Deficit round-robin allocation with score-driven
-    selection over the nominated candidates.
-
-    Candidates group by category pairing; each round every
-    pairing accrues one unit of deficit credit and spends it on
-    its highest-scored remaining candidate, pairings served in
-    sorted order within the round, until the nominated set is
-    served or the limit binds."""
+    """Deficit round-robin allocation with score-driven selection:
+    each round every category pairing accrues one unit of deficit
+    credit and spends it on its highest-scored remaining candidate."""
     by_id = {c["candidate_id"]: c for c in candidates}
     groups = {}
     for cid in nominated_ids:
@@ -342,11 +283,9 @@ def allocate(nominated_ids, candidates, limit=None):
 
 
 def hit_rows_from_store(store, hit_root=None, cache_root=None):
-    """The hit rows a mining run evaluates: the consumer's hit
-    store for the store's recorded pair identity, read through
-    the consumer's pinned read form when a hit root is named;
-    otherwise the hit rows the engine's intake already loaded
-    into the store, in their loaded form."""
+    """The hit rows a mining run evaluates: the consumer's hit store
+    for its recorded pair identity, or the hit rows the engine's
+    intake already loaded into the store."""
     if hit_root is not None:
         from corpus.consumer import store as consumer_store
         config = dbstate.get_config(store)
@@ -361,12 +300,9 @@ def hit_rows_from_store(store, hit_root=None, cache_root=None):
 
 def run_mining(store, hit_rows=None, lists_dir=None, pairs_budget=None,
                node_budget=None, workers=4):
-    """One mining run over the hit store, landed as one run
-    record through one writer.
-
-    The record states its corpus identity and its list-set
-    identity, names its budgets with their objects, and names
-    its stop: a declared bound reached, or plateau."""
+    """One mining run over the hit store, landed as one run record
+    through one writer. The record states its corpus and list-set
+    identities, its budgets, and its stop."""
     hold = hold_state(store)
     if hold.get("price_mine_hold"):
         return {"state": "refused-held", "basis": hold.get("basis")}

@@ -1,24 +1,6 @@
-"""Unattested-filler fixture control (Step 8, amendment A-7).
-
-Fixture control authored ahead of Step 8 proper, ready to run
-there over the re-formed surfaces. Basis: spec section 3 and
-section 6. A slot is the unit of a pattern: when one filled
-instance of a slot is chosen, the resulting pattern carries
-the slot's whole filler set, and a filler with no mentions in
-the corpus rides without evaluation. The claim key carries
-the slot, never the filler, so two candidates differing only
-in a slot's chosen filler are one claim.
-
-The fixture: a pattern template whose currency slot carries
-the filler set [euro, dollar, quetzal]. The fixture corpus
-below mentions euro and dollar in passing and never mentions
-quetzal: quetzal is the unattested filler, attested by the
-corpus scan asserted in the test itself. Two candidates are
-built from the template, one choosing euro for the slot and
-one choosing quetzal. The claim keyed by the slot must
-evaluate once for both, and the pattern the claim serves
-must carry the slot's whole filler set, quetzal included.
-"""
+"""Unattested-filler fixture control. The claim key carries the slot,
+never the filler, so two candidates differing only in a slot's chosen
+filler are one claim, evaluated once for both."""
 import json
 import pathlib
 import tempfile

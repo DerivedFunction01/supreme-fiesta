@@ -1,46 +1,7 @@
-"""The fresh database: one DuckDB file, built from zero.
-
-The store of record is `engine.db` in the store directory.
-It is built fresh from the intake relation set: the compiled
-list set and the consumer's hit store, loaded by the build path
-in `__main__.init` and the staged loads in dbingest. No seed
-content, form record, or register extract is a source here. The old chain files and the old
-SQLite store are never read here: there is no migration path and
-no import-from-chains path in this module.
-
-Schema form: flat throughout. Every record lands as one row in
-`entries` with its scalar key fields as typed columns, and every
-nested or list-valued field lands in the `fields` child relation
-keyed by (chain, seq, parent field, position): no column carries
-a json blob the engine parses back into a structure. List fields
-of query weight carry their own child relations (`entry_eras`).
-Operator and build-time state (the A-13 inventory) lives in its
-own tables and documents, named in the spec (docs/AUTO-ENGINE-REFORM-SPEC.md).
-
-Verification model (amendment A6):
-- Transaction rule: one transaction per append batch. A batch
-  lands entire or not at all; a single append is a batch of one.
-- Append atomicity rule: an append's entry row, its field rows,
-  its latest-state rows, and its write-time aggregates commit in
-  the same transaction, so no reader sees a partial append.
-- Crash recovery rule: DuckDB WAL semantics. The last committed
-  transaction is the state; there is no tail repair, no status
-  pass, and no verified-prefix read anywhere in this module.
-- One-writer successor: one writing process at a time, enforced
-  by an exclusive flock on the store's `.writer.lock` file;
-  DuckDB's own single-writer constraint is the mechanism under
-  it. The OS releases the lock on any death, SIGKILL included.
-- Record integrity: each entry carries a per-table monotonic
-  seq plus entry_hash and prev_hash columns computed at write
-  time from the canonical form. Hashes are verified only by the
-  `verify_hashes` verb on demand, never before a read.
-
-Read form: reads are connection-per-call (or the registered
-writer connection inside a writer's own process). Read APIs
-return bounded results: a latest-state row set, an aggregate, a
-keyed page, or a streamed cursor over one chain. No read API
-materializes a whole chain as a list.
-"""
+"""The fresh database: one DuckDB file, built from zero from the
+intake relation set. Schema form is flat throughout; one transaction
+lands each append batch entire, under one writer; hashes are
+verified only by the verify_hashes verb on demand, never before a read."""
 import fcntl
 import pathlib
 
@@ -100,11 +61,9 @@ def _ensure_schema(conn):
 
 
 def connect(store, read_only=False):
-    """Open a connection to the store's database.
-
-    Inside a writer's own process this returns the writer's
-    registered connection; elsewhere it opens a fresh one the
-    caller owns and closes."""
+    """Open a connection to the store's database: inside a writer's
+    own process, the writer's registered connection; elsewhere a
+    fresh one the caller owns and closes."""
     registered = _CONNS.get(str(db_path(store)))
     if registered is not None:
         return registered
@@ -319,12 +278,9 @@ def _maintain_spent(conn, candidate_hash):
 
 
 class Writer:
-    """The store's one writer: exclusive lock, ordered fold.
-
-    Appends land one transaction per append batch; the latest
-    state relations and aggregates move in the same transaction.
-    `repairs` stands empty: the crash recovery rule admits no
-    repair act."""
+    """The store's one writer: exclusive lock, ordered fold. Appends
+    land one transaction per batch; `repairs` stands empty, as the
+    crash recovery rule admits no repair act."""
 
     def __init__(self, store):
         self.store = pathlib.Path(store)
@@ -347,10 +303,9 @@ class Writer:
         return self.append_many(chain, [node])[0]
 
     def append_many(self, chain, nodes):
-        """Append a batch in one transaction: the batch lands
-        entire or not at all. Entry, field, and era rows load
-        through the appenders in bulk; latest-state maintenance
-        runs per entry inside the same transaction."""
+        """Append a batch in one transaction: the batch lands entire
+        or not at all. Latest-state maintenance runs per entry inside
+        the same transaction."""
         hashes = []
         self._conn.execute("BEGIN TRANSACTION")
         try:

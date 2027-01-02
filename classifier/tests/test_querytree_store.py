@@ -1,11 +1,6 @@
-"""Store-form controls: the fresh DuckDB database.
-
-The store is built from zero over the sources of record; its
-surviving behaviors are build from sources, append atomicity,
-latest-state correctness, the streamed export form, and the
-hold and budget verbs. The chain-file and SQLite assertions of
-the old form retired with the forms they asserted.
-"""
+"""Store-form controls: the fresh DuckDB database, built from zero
+over the sources of record. Its surviving behaviors are build from
+sources, append atomicity, and latest-state correctness."""
 import pathlib
 import tempfile
 

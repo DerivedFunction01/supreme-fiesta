@@ -1,18 +1,6 @@
-"""Fixture controls for the Step 7 mining re-point.
-
-Fictional throughout: consumer-form hit rows over fictional
-filings, and a fixture list set whose windows file declares
-spans for two category pairings only. The controls assert:
-candidates form inside the declared window forms only, with
-support counted from the hit store only; nomination runs over
-the re-derived features (support per list, per category, per
-proxy class) and carries no label; the parallel fold
-reproduces the serial evaluation exactly, ties included; and
-a mining run's record states its corpus and list-set
-identities, names the pairs budget's object, carries no
-filler budget, and names its stop. No live connections, no
-real sleeps.
-"""
+"""Fixture controls for the Step 7 mining re-point. Fictional
+throughout: consumer-form hit rows over fictional filings, and a
+fixture list set. No live connections, no real sleeps."""
 
 from __future__ import annotations
 

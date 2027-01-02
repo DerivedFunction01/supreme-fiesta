@@ -17,9 +17,7 @@ STREAM_TOKENIZERS = {
     "derive": derive_mod.tokens,
 }
 
-# One string carrying an apostrophe word, a digit-letter run, a
-# letter-digit run, and mixed case: the smallest string on which
-# the three streams disagree with each other.
+# The smallest string on which the three streams disagree.
 ADVERSARIAL = "Don't ship 2fast or Fast2, O'Brien said"
 
 
@@ -68,9 +66,7 @@ def _matcher():
 
 
 def test_matcher_overlapping_and_prefix_hits_in_stated_order():
-    # End ascending, then start ascending: at end 1 the single
-    # token pattern; at end 2 the two-token pattern; at end 3
-    # the three-token pattern before the two-token pattern.
+    # End ascending, then start ascending.
     hits = _matcher().match(["alpha", "beta", "gamma"])
     assert hits == [("a", 0, 1), ("ab", 0, 2),
                     ("abc", 0, 3), ("bc", 1, 3)]

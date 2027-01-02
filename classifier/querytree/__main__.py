@@ -1,13 +1,7 @@
 """Entry point: python3 -m classifier.querytree <command> [options].
-Commands: init, expand, screen, price, mine, iterate, verify,
-measure, pairs, fixturetest, hold, tick, budget, export.
-
-Init is the engine's intake re-form: the working state builds
-from the compiled list set and the consumer's surfaces only.
-The local-file intake flags of the standing engine (--fixtures,
---fillers, --hit-cache) stand retired; the consumer is the
-engine's intake (spec section 4.2, D-05).
-"""
+Commands: init, expand, screen, price, mine, iterate, verify, measure,
+pairs, fixturetest, hold, tick, budget, export. Init builds working state
+from the list set and the consumer's surfaces only."""
 import argparse
 import json
 import pathlib
@@ -31,13 +25,9 @@ DEFAULT_BOUNDS = {
     "ceiling_budget": 10000,
     "pairs_budget": 1000,
 }
-# Operator-declared bounds, as initial declared values. No bound
-# is derived from any input (spec section 7, D-02): the node
-# budget bounds candidates evaluated, the ceiling budget bounds
-# ceiling probes, and the pairs budget bounds candidate
-# compositions evaluated per mining run. The filler budget's name
-# is struck entire: fillers are list data, no filler intake
-# stands at run time.
+# Operator-declared bounds, as initial declared values; no bound
+# is derived from any input. Fillers are list data: no filler
+# intake stands at run time.
 
 
 def init(store, verifier="", producer="", hit_rows=None,
@@ -45,19 +35,8 @@ def init(store, verifier="", producer="", hit_rows=None,
          list_set_identity=None, cache_root=None,
          lists_dir=None, declared_bounds=None):
     """Initialize a working store from the list set and the
-    consumer's surfaces only.
-
-    The database is built fresh from zero: the list set's
-    tables and documents load into their tables (era bands
-    from the programme era rule in build.py, width
-    vocabularies from the list set's window forms, the
-    strictness ordering and open slots as documents), and the
-    consumer's hit store loads into the hits relation when a
-    hit root and pair are named, or hit rows a caller already
-    read through the consumer load when supplied. Bounds stand
-    as operator-declared configuration carried on the run
-    record in the config document. No seed file, form record,
-    or local slice file is read."""
+    consumer's surfaces only; the database is built fresh from
+    zero. No seed file, form record, or local slice file is read."""
     store = pathlib.Path(store)
     store.mkdir(parents=True, exist_ok=True)
     db.build_fresh(store)

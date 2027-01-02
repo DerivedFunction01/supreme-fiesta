@@ -1,16 +1,7 @@
-"""Sources of record load into the fresh database.
-
-The intake relation set is built from the compiled list set and
-the consumer's hit store, never from seed content (spec section
-6, D-14). List tables and documents load from
-classifier/querytree/lists/ under its set manifest; hit rows load
-from the consumer's hit store, read through the consumer's pinned
-read form (corpus/consumer/store.py), or from hit rows a caller
-already read through the consumer. Jsonl is read here, once, at
-build or intake, and nowhere else in the package's engine paths:
-a supplied hits source for the standing priced surfaces and
-staged hit-cache candidates land through this module. The
-engine's legs read the loaded tables, never the source files."""
+"""Sources of record load into the fresh database. The intake
+relation set is built from the compiled list set and the consumer's
+hit store, never from seed content. Jsonl is read here, once, at
+build or intake, and nowhere else in the engine paths."""
 
 
 import json
@@ -44,12 +35,8 @@ def list_set_identity(lists_dir=None):
 
 
 def load_list_tables(store, lists_dir=None):
-    """Load the list set's tables and documents at init: era
-    bands from the programme era rule in build.py, width
-    vocabularies from the list set's window forms, and the
-    strictness ordering, open slots, and context sets as
-    documents from the list data. Returns the list-set
-    identity."""
+    """Load the list set's tables and documents at init, from the
+    list data. Returns the list-set identity."""
     lists_dir = pathlib.Path(lists_dir or LISTS_DIR)
     identity = list_set_identity(lists_dir)
     load_era_bands(store, build_mod.load_era_bands())
@@ -105,12 +92,9 @@ def ingest_hit_rows(store, rows):
 
 def ingest_hit_store(store, hit_root, corpus_identity,
                      list_set_identity, cache_root):
-    """Load the consumer's hit store for one pair identity into
-    the hits table, through the consumer's pinned read form.
-    A pair no node records is a miss by construction and the
-    consumer's LookupError stands. Returns the run record for
-    the load: the pair, the snapshot the read pinned is named
-    by the consumer's reader, and the row count."""
+    """Load the consumer's hit store for one pair identity into the
+    hits table, through the consumer's pinned read form. Returns the
+    run record for the load: the pair and the row count."""
     from corpus.consumer import store as consumer_store
 
     rows = consumer_store.read_local(
@@ -204,10 +188,9 @@ def stream_hits(store):
 
 
 def stage_hit_cache(store, candidates):
-    """Stage one batch of hit-cache candidates into the
-    hit_cache table, in one transaction. Returns the batch id.
-    This replaces the hit-cache candidates file entire: the
-    batch is a build-time or intake load, never a file."""
+    """Stage one batch of hit-cache candidates into the hit_cache
+    table, in one transaction. Returns the batch id. The batch is a
+    build-time or intake load, never a file."""
     conn, owned = _write_conn(store)
     try:
         conn.execute("BEGIN TRANSACTION")

@@ -1,14 +1,7 @@
 """Corpus tokenization: cleaned text to the schema's token stream.
-
-A document record's sentences are token lists. Sentences split on
-sentence-final punctuation followed by whitespace; tokens are word
-forms (letters with internal apostrophes or hyphens), numbers
-(grouped digits with decimal and percent forms kept whole), and the
-currency sign as its own token. Tokens are lowercased; every other
-character is a separator. The form is the corpus's own: it produces
-the data the schema declares, and no other module tokenizes for the
-corpus.
-"""
+Sentences split on sentence-final punctuation followed by whitespace;
+tokens are word forms, numbers, and the currency sign as its own
+token, lowercased. No other module tokenizes for the corpus."""
 
 from __future__ import annotations
 

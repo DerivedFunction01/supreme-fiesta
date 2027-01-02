@@ -17,10 +17,9 @@ def _pair_id(anchor, form, width):
 
 
 def _serve(anchor, di, i, shared, pairs, budget=None):
-    """Serve one anchor occurrence from the shared scan's
-    per-document form hits. Returns True when the pair budget
-    is reached by a recorded hit (extract's stop rule); the
-    fold path passes no budget and never stops mid-serve."""
+    """Serve one anchor occurrence from the shared scan's per-document
+    form hits. Returns True when the pair budget is reached by a
+    recorded hit; the fold path passes no budget."""
     toks = shared.tokens(di)
     for form, j, n in shared.form_hits[di]:
         if shared.forms[form][0] == anchor:
@@ -153,11 +152,9 @@ def fold_round(writer, store, rows, budget, round_id):
     emitted = frontier_pair_ids(store, round_id)
     total = len(emitted)
     cursors = {a: 0 for a in anchors}
-    # An anchor's pair records are held only while that
-    # anchor is in service: its bucket is created on its
-    # first served occurrence and dropped at its fold, so
-    # retention tracks the anchors still in service, never
-    # the round's folded set.
+    # An anchor's pair records are held only while that anchor is
+    # in service: its bucket is created on first serve and dropped
+    # at its fold.
     pending = {}
     active = [a for a in anchors if occurrences[a]]
     stopped = total >= budget

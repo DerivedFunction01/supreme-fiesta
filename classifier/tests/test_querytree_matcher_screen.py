@@ -1,14 +1,6 @@
-"""Controls for the querytree screen lane of the one-pass matcher cure.
-
-Every expected value below is a literal recorded from the
-pre-cure implementation of classifier/querytree/screen.py at
-the matcher core tip 1ca7c32d4850690e7fb0a0e22bd0925fb330d665,
-by running the standing fire_legs, negation_outcomes, and
-screen over these fixtures before the scan replacement. The
-cure is proven when the cured functions reproduce the literals
-exactly. Fixtures are fictional and minimal: each one is the
-smallest case that decides the claim its test names.
-"""
+"""Controls for the querytree screen lane of the one-pass matcher
+cure. Expected values are literals recorded from the pre-cure
+implementation; fixtures are fictional and minimal."""
 from classifier.querytree import screen as screen_mod
 
 VOCAB = {"between": {10}, "near": set(), "governing": set()}
@@ -82,11 +74,8 @@ def test_between_leg_not_evaluated():
 
 
 def test_empty_phrase_leg_edge():
-    # The phrase "!!!" tokenizes to nothing in the screen stream.
-    # The standing slice scan matches the empty slice at every
-    # position, so over the three-token sentence the leg fires
-    # four times with first span 0. The Matcher refuses empty
-    # patterns; fire_legs reproduces this edge itself.
+    # The phrase "!!!" tokenizes to nothing; the leg fires four
+    # times with first span 0. fire_legs reproduces this edge itself.
     node = {"legs": [{"kind": "phrase", "phrase": "!!!"}]}
     assert screen_mod.fire_legs(node, "One two three.") == [
         {"kind": "phrase", "outcome": "in-sentence", "firings": 4,

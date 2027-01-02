@@ -1,37 +1,7 @@
 """The corpus build: catalog rows to corpus parts and a manifest.
-
-For each catalog row, in catalog order: fetch the row's documents,
-clean and tokenize each, and emit one document record (the schema's
-fields) whose sentences run in document order, primary first and
-Exhibit 13 second. Records write to JSON-lines parts under the output
-directory; the manifest (the schema's catalog form) names every part
-with its rows, bytes, and sha256. The build is deterministic over its
-inputs: the same rows and documents produce the same parts and the
-same manifest, hashes apart from nothing.
-
-The build resumes from a standing manifest in its output directory:
-the manifest is the corpus identity, and a row whose accession a
-standing part already covers is not fetched, not rebuilt, and not
-re-emitted. Only the uncovered rows produce new parts, appended after
-the standing parts in the manifest. The bucket-cached form and the
-local form share this build entire; they differ only in where the
-standing manifest and parts come from (corpus/producer/cache.py).
-
-The fetch forms stand here beside the build they serve: the local
-fetcher (a directory laid out by accession; the fixture and staging
-form), the raw sinks (the local and bucket landings for fetched
-documents), and the production fetcher. The production form is the
-primary-resolution plan's fallback form, landed on its deciding
-check's evidence: the package's pipeline mode cannot pin the
-corpus's per-class dispositions (planning pins a missing primary
-to a bundle scan only before filing year 2000, to a bundle
-sequence only for exact-form lazy-index families, and otherwise
-to no retrieval at all, and it constructs a direct URL for a
-catalog-only placeholder where the corpus's ruling lands the
-class placeholder-unresolved), so the fetch leg runs
-broker-mediated transport in this tree: a managed broker with
-SecBrokerClient as its only transport, and the package's bundle
-library forms consumed for sub-document selection.
+For each catalog row, in catalog order: fetch, clean, and tokenize
+its documents and emit one document record per row. The build is
+deterministic over its inputs and resumes from a standing manifest.
 """
 
 from __future__ import annotations
@@ -52,12 +22,9 @@ PART_ROWS = 500
 
 USER_AGENT = "derivative-corpus-build/1.0 (research)"
 
-# The build record's fetch-failure classes (Step 5 carries them
-# onto the manifest): a per-row HTTP failure is data; the bundle
-# dispositions are distinct; a catalog-only placeholder is never
-# fetched on a constructed locator. A transport-level failure (no
-# HTTP response, broker unreachable) is none of these: it raises
-# as itself and aborts the build.
+# The build record's fetch-failure classes: a per-row HTTP failure
+# is data; a transport-level failure (no HTTP response) is none of
+# these: it raises as itself and aborts the build.
 FAILURE_HTTP = "http"
 FAILURE_AMBIGUOUS = "ambiguous"
 FAILURE_REQUIRED_MISSING = "required-missing"
@@ -65,8 +32,7 @@ FAILURE_NOT_FILED = "not-filed"
 FAILURE_PLACEHOLDER = "placeholder-unresolved"
 
 # Broker error codes under which an HTTP response stood: the
-# failure is the row's data. Every other broker failure (timeout,
-# transport error, an exchange that never completed) is a
+# failure is the row's data. Every other broker failure is a
 # transport-level fact.
 _HTTP_FAILURE_CODES = (
     "http_not_found", "http_error", "empty_body",
@@ -94,9 +60,8 @@ def _documents_of(row):
 
 class LocalFetcher:
     """Reads filing documents from a local directory: one directory
-    per accession, named by the dashed accession, holding the
-    documents under the names the catalog row carries. The fixture
-    and staging fetcher."""
+    per accession, named by the dashed accession. The fixture and
+    staging fetcher."""
 
     def __init__(self, root):
         self.root = pathlib.Path(root)
@@ -118,8 +83,7 @@ class LocalFetcher:
 class DirectoryRawSink:
     """The local form's raw landing: each fetched document lands
     under a local raw directory, one directory per accession, under
-    the name the catalog row carries. A later publish uploads these
-    files unchanged to the working bucket's raw/ prefix."""
+    the name the catalog row carries."""
 
     def __init__(self, root):
         self.root = pathlib.Path(root)
@@ -133,15 +97,9 @@ class DirectoryRawSink:
 
 
 class BucketRawSink:
-    """The bucket-cached form's raw landing: each fetched document
-    uploads to the working bucket's raw/ prefix, one object per
-    document under its accession, before any cleaning runs, through
-    the published package's bucket provider (its put form). The
-    provider is injectable for fixture runs; the staged bytes land
-    under the build's cache directory first, and an upload failure
-    raises the provider's RemoteUploadError naming the provider and
-    the destination. Staging is path-keyed, so a resumed build
-    re-stages each destination idempotently."""
+    """The bucket form's raw landing: each fetched document uploads to the
+    working bucket's raw/ prefix through the package's bucket provider,
+    before any cleaning runs; an upload failure raises RemoteUploadError."""
 
     def __init__(self, bucket, staging_dir, provider=None, token=None):
         self.bucket = bucket
@@ -185,28 +143,9 @@ def _archives_url(cik, accession, name):
 
 
 class BrokerFetcher:
-    """The production fetcher: broker-mediated transport over the
-    package's managed SEC broker, SecBrokerClient as the fetch
-    leg's only transport. Venue work, never run from the authoring
-    machine.
-
-    Each row fetches on its resolved locator (the catalog row's
-    archive_url, verbatim). A bundle row (document_path_source
-    submission_bundle) fetches the bundle and selects the filing's
-    own document inside it by form type, through the package's
-    bundle library form: exactly one match is acquired, multiple
-    matches fail ambiguous, none fails required-missing. A stub
-    row whose locator this side's derivation constructed (the
-    catalog row carries archive_url_constructed) is not fetched:
-    locator construction is not retrieval authorization, and the
-    row fails placeholder-unresolved. Per-row HTTP failures raise
-    FetchFailure with their class; transport failures propagate.
-
-    The broker stands for the fetcher's lifetime: enter the
-    fetcher (or call start) before fetching, and close it after.
-    A broker client may be injected (the fixture form); an
-    injected client is not closed here.
-    """
+    """The production fetcher: broker-mediated transport over the package's
+    managed SEC broker, SecBrokerClient as its only transport; per-row HTTP
+    failures raise FetchFailure, transport failures propagate."""
 
     def __init__(self, user_agent=USER_AGENT, broker_client=None):
         self.user_agent = user_agent
@@ -267,10 +206,9 @@ class BrokerFetcher:
         )
 
     def _select_bundle_member(self, row, raw):
-        """The filing's own document inside a fetched bundle, by
-        form type, through the package's bundle library form:
-        (name, bytes) for the one match, a FetchFailure in its own
-        class otherwise."""
+        """The filing's own document inside a fetched bundle, by form
+        type, through the package's bundle library form: (name, bytes)
+        for the one match, a FetchFailure otherwise."""
         from edgar_sec.engine.document.unpacking.streaming import (
             BundleExtractionFailure,
             extract_bundle_document_by_type,
@@ -335,14 +273,9 @@ def schema():
 
 
 def bucket_parts(field=None):
-    """Split a schema bucket field into (bucket id, prefix).
-
-    The field names the corpus placement as bucket plus prefix
-    (org, bucket, then the prefix segments); a field with no
-    prefix segment names a bare bucket. Every hub call in this
-    package resolves the field through here, so the bucket id a
-    hub client receives never carries the prefix.
-    """
+    """Split a schema bucket field into (bucket id, prefix); every
+    hub call in this package resolves the field through here, so the
+    bucket id a hub client receives never carries the prefix."""
     field = field if field is not None else schema()["bucket"]
     segments = field.split("/")
     if len(segments) >= 3:
@@ -355,10 +288,9 @@ def _sha256(data):
 
 
 def corpus_identity(manifest):
-    """The corpus identity of a manifest: a hash over the schema name
-    and version and every part's path, rows, and sha256, in manifest
-    order. Two manifests with the same identity name the same corpus;
-    any part change mints a new identity."""
+    """The corpus identity of a manifest: a hash over the schema
+    name and version and every part's path, rows, and sha256, in
+    manifest order; any part change mints a new identity."""
     payload = {
         "schema": manifest["schema"],
         "version": manifest["version"],
@@ -375,15 +307,8 @@ def corpus_identity(manifest):
 
 def record_for(row, fetcher, cleaner=clean_mod.clean_to_text, raw_sink=None):
     """One catalog row's document record, per the schema's fields.
-
-    Where a raw sink stands, each fetched document lands in it (the
-    raw/ population path) before it is cleaned. The primary entry
-    carries the row's resolution state: name as fetched,
-    catalogued_name as the row's primary_document (empty for a
-    bundle row), and path_source as the row's document_path_source.
-    An exhibit entry's catalogued name is its own name, the name
-    its locator is built from.
-    """
+    Where a raw sink stands, each fetched document lands in it
+    before it is cleaned."""
     documents = []
     sentences = []
     for role, name, raw in fetcher.fetch(row):
@@ -415,9 +340,7 @@ def record_for(row, fetcher, cleaner=clean_mod.clean_to_text, raw_sink=None):
 def _standing(out_dir, spec):
     """The standing manifest's parts, covered accessions, row count,
     skipped accessions, and fetch-failure entries, or an empty
-    standing where no manifest stands. A standing part whose bytes
-    do not verify against the manifest is refused by name: a
-    resumed build never builds over a corrupt cache."""
+    standing where no manifest stands."""
     manifest_path = out_dir / spec["manifest_path"]
     if not manifest_path.is_file():
         return [], set(), 0, [], []
@@ -456,11 +379,8 @@ _POOL_STATE = {}
 
 def _pool_init(spec, cleaner):
     """One pool worker's standing state: its own fetcher and raw
-    sink, built from the spec's plain data (the fetcher kind and
-    source, the sink kind and root, the bucket and token). The
-    production fetcher starts its own managed broker in the
-    worker; the broker's pacing is the package's own, and the
-    worker's fetcher closes at the worker's exit."""
+    sink, built from the spec's plain data; the production fetcher
+    starts its own managed broker in the worker."""
     if spec["fetcher"] == "archives":
         fetcher = BrokerFetcher()
         atexit.register(fetcher.close)
@@ -479,10 +399,9 @@ def _pool_init(spec, cleaner):
 
 
 def _pool_work(row):
-    """One row's pooled outcome: its record, or its fetch failure
-    as data (class and reason). Any other failure propagates: a
-    transport failure in a worker aborts the build, as in the
-    serial form."""
+    """One row's pooled outcome: its record, or its fetch failure as
+    data. Any other failure propagates and aborts the build, as in
+    the serial form."""
     try:
         record = record_for(
             row, _POOL_STATE["fetcher"], _POOL_STATE["cleaner"],
@@ -497,63 +416,9 @@ def build_corpus(rows, fetcher, out_dir, part_rows=PART_ROWS,
                  cleaner=clean_mod.clean_to_text, raw_sink=None,
                  skipped=(), retry_failed=False, workers=1,
                  pool_spec=None):
-    """Build the corpus under out_dir and return its manifest.
-
-    Resumes from the standing manifest in out_dir where one stands:
-    rows it already covers are skipped entire, and the returned
-    manifest names the standing parts first, unchanged, then the new
-    parts this build produced.
-
-    The manifest carries the build's skip record under
-    "skipped_rows": the count and the accessions of the catalog rows
-    the intake collected as unfetchable (no derivable locator),
-    merged over the standing manifest's record and this build's
-    skipped accessions, each accession once, in first-seen order.
-
-    The manifest carries the fetch record under "fetch_failures":
-    one entry (accession, class, reason) per row whose fetch failed
-    as data, the classes kept distinct, merged over the standing
-    manifest's entries. A failed accession counts as covered under
-    this record alone: a resumed build never re-fetches it, unless
-    retry_failed stands (the build command's --retry-failed), in
-    which case the row fetches again and its outcome replaces or
-    clears its entry. A transport-level fetch failure is not data:
-    it propagates and aborts the build, and no manifest is written
-    for the aborted build.
-
-    The three records are the build's completeness face, an
-    equation: built rows (total_rows) + fetch-failed rows
-    (fetch_failures) + intake-skipped rows (skipped_rows) = the
-    intake rows the build accounts for, each term read from its own
-    record. Neither record is part of the corpus identity, which
-    names the built content.
-
-    The manifest also carries this build's covered record under
-    "covered_rows": the count and the accessions, one entry per
-    row in first-seen order, of the rows this build was given
-    whose accession already stood covered when the row was
-    reached (by a standing part, by the standing fetch-failure
-    record, or by a row built or failed earlier in this same
-    build). Such a row is neither built nor failed by this build,
-    and without the record it closes no account. The record is
-    the writing build's own, never merged: a resumed build
-    replaces it with its own covered rows. Per build, the account
-    closes in three classes: rows given = rows newly built +
-    rows newly failed + covered rows.
-
-    The pooled form (workers above one, with pool_spec naming the
-    worker fetcher and sink as plain data) computes each uncovered
-    row's outcome (its record, or its fetch failure as data) in a
-    worker process, fetch and parse entire, and folds the outcomes
-    back in catalog order through the same accounting as the
-    serial form: the parts, the failure entries, and the covered
-    record are the serial build's, byte for byte. A row is
-    submitted once: a row covered by the standing state, and any
-    later copy of an accession already submitted in this build,
-    are covered at plan time and never fetched. A transport
-    failure in any worker propagates and aborts the build before
-    any manifest is written, as in the serial form.
-    """
+    """Build the corpus under out_dir and return its manifest, resuming from
+    the standing manifest where one stands. The account closes in three
+    classes: built + fetch-failed + intake-skipped rows = the rows given."""
     out_dir = pathlib.Path(out_dir)
     (out_dir / "parts").mkdir(parents=True, exist_ok=True)
     spec = schema()

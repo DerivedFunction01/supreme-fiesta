@@ -1,22 +1,7 @@
-"""Filing catalog rows: the producer's metadata intake.
-
-A catalog row names one filing occurrence: its accession, CIK, form,
-file date, period of report, and the documents to fetch (the primary
-document, and Exhibit 13 where the row names one). Rows arrive as a
-JSON-lines export of the filing catalog or through the plan
-intake; the fields read here are the ones corpus/schema.json
-declares.
-
-Every row carries the primary document's resolution in the filing
-catalog pipeline's solved form: document_path (the locator the
-build fetches), document_path_source (the pipeline class that
-produced the locator: primary_document, or submission_bundle where
-the primary document is missing and the locator is the
-complete-submission bundle), archive_url, and primary_exhibit_like.
-Rows the catalog materialized carry the four fields already; rows
-arriving without them (the JSON-lines export form) derive them
-here, at validation, so both forms emit one shape.
-"""
+"""Filing catalog rows: the producer's metadata intake. A catalog
+row names one filing occurrence and carries the primary document's
+resolution in the catalog pipeline's solved form; rows arriving
+without the resolution fields derive them here, at validation."""
 
 from __future__ import annotations
 
@@ -32,12 +17,9 @@ PATH_SOURCE_BUNDLE = "submission_bundle"
 
 
 def _resolution_surface():
-    """The published package's resolution surface, imported at
-    call time as clean.py imports the cleaner: the callable
-    primary-resolution derivation, the placeholder filename
-    set its stub class names, and the accession identity type
-    whose from_any form normalizes either accession spelling
-    to the hyphenated one."""
+    """The published package's resolution surface, imported at call
+    time: the primary-resolution derivation, the placeholder filename
+    set, and the accession identity type."""
     try:
         from edgar_sec.domain.document.path_facts import (
             PLACEHOLDER_PRIMARY_FILENAMES,
@@ -55,38 +37,9 @@ def _resolution_surface():
 
 
 def resolve_row(row):
-    """One catalog row with its resolution fields carried.
-
-    A row that already carries document_path is the catalog's
-    materialized form and returns unchanged. A row without it
-    derives the same fields through the package's callable
-    derivation (resolve_primary_document), whose semantics the
-    package pins against its materialization across the classes;
-    this module carries no derivation rule of its own. A row
-    whose accession is empty cannot ground a derivation and keeps
-    no document_path, so validation names the lack instead of
-    this function raising over it.
-
-    The callable's contract takes the hyphenated accession, and
-    the catalog's rows carry the flat spelling, so the accession
-    is normalized here, at this one derivation home, through the
-    package's identity surface before the call: without it the
-    bundle and stub classes derive locators off the flat string,
-    which the materialization never produces. The row itself
-    keeps its own spelling; only the derivation input is
-    normalized. A string that is no accession in either spelling
-    passes through unchanged, under the derivation's standing
-    behavior over it.
-
-    One marker is this side's own: a derived placeholder-stub
-    locator (the primary names one of the package's placeholder
-    filenames) is locator construction, not evidence authorizing
-    retrieval, so the row carries archive_url_constructed and
-    the fetch leg lands it under the placeholder-unresolved
-    class instead of fetching on the strength of the
-    construction. A catalog-materialized stub row carries no
-    marker: its qualified locator is the catalog's own.
-    """
+    """One catalog row with its resolution fields carried: a row already
+    carrying document_path returns unchanged; a row without it derives the
+    fields through the package's derivation. No derivation rule lives here."""
     if row.get("document_path"):
         return dict(row)
     accession = str(row.get("accession") or "").strip()
@@ -126,15 +79,9 @@ def missing_fields(row):
 
 
 def validate_row(row):
-    """Return one catalog row in its resolved shape, or refuse it
-    by name.
-
-    A row missing a required field is refused: the accession it
-    cannot name is a row the build cannot fetch. Every intake form
-    (a JSON-lines export, the plan intake in catalog_intake)
-    validates through this one home, and resolution runs here so
-    both forms emit one shape.
-    """
+    """Return one catalog row in its resolved shape, or refuse it by
+    name. Every intake form validates through this one home, and
+    resolution runs here so both forms emit one shape."""
     resolved = resolve_row(row)
     missing = missing_fields(resolved)
     if missing:
@@ -145,19 +92,9 @@ def validate_row(row):
 
 
 def partition_row(row):
-    """One catalog row's intake disposition, as a (row, skip) pair.
-
-    A row that validates returns (row, None). A row with no
-    derivable locator at all returns (None, skip): after
-    resolution, the only way a row lacks document_path is an
-    accession that cannot ground the bundle derivation, a catalog
-    defect the pipeline's materialization cannot produce (its
-    locator branch always yields a path), and the intake collects
-    the row under the build's skip record instead of refusing the
-    whole intake on it. The skip entry names the row's accession
-    and the missing field. Every other defect refuses through
-    validate_row, by name.
-    """
+    """One catalog row's intake disposition, as a (row, skip) pair: a row that
+    validates returns (row, None); a row with no derivable locator returns
+    (None, skip). Every other defect refuses through validate_row."""
     resolved = resolve_row(row)
     missing = missing_fields(resolved)
     if not missing:

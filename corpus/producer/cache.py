@@ -1,15 +1,7 @@
-"""The producer's build form: one local build per population.
-
-Every population builds through build.build_corpus into a local
-directory: the output directory is the cache, the build resumes
-from any standing manifest in it, the fetched documents land
-under its raw/ tree, and nothing uploads. A population that
-publishes (the register population) reaches its bucket through
-the publish act (publish.publish_dir) over the built directory;
-a population that does not publish (the production corpus) ends
-at its local manifest. The two populations build through this one
-form under separate manifests and never merge into one frame.
-"""
+"""The producer's build form: one local build per population. Every
+population builds through build.build_corpus into a local directory
+and nothing uploads; a publishing population reaches its bucket
+through publish.publish_dir over the built directory."""
 
 from __future__ import annotations
 
@@ -24,12 +16,8 @@ def build_local(rows, fetcher, out_dir, part_rows=build_mod.PART_ROWS,
                 retry_failed=False, workers=1, fetcher_kind="local",
                 fetcher_src=""):
     """The local build: the output directory is the cache, the build
-    resumes from any standing manifest in it, the fetched documents
-    land under its raw/ tree, and nothing uploads. Returns the
-    manifest. The skipped accessions land in the manifest's skip
-    record, and recorded fetch failures count as covered under the
-    fetch_failures record alone, re-fetched only under retry_failed
-    (see build.build_corpus)."""
+    resumes from any standing manifest in it, and nothing uploads.
+    Returns the manifest."""
     out_dir = pathlib.Path(out_dir)
     raw_sink = build_mod.DirectoryRawSink(out_dir / "raw")
     pool_spec = {

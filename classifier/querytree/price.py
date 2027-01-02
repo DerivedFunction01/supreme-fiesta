@@ -1,18 +1,7 @@
 """PRICE: the interlock reads the operator's hold at fire time.
-
-Under an operator-set hold the stage refuses and the refusal is a
-round state; past it, it prices per label over a named basis.
-
-The faces are computed as SQL aggregates over the flat hits
-relation: one pass builds the per-node label counts, one pass
-the single-pass union form (a node's unique documents are the
-documents exactly one priced node claims, counted in the same
-pass, never by rebuilding an others set per node), and one pass
-the partition counts, whose DEV/OOS split is the standing
-partition function's parity form expressed in SQL. Python
-receives aggregate rows only: no hits row, per-node document
-set, or gold population is materialized here.
-"""
+Under an operator-set hold the stage refuses; past it, it prices per
+label over a named basis. The faces are SQL aggregates over the flat
+hits relation; Python receives aggregate rows only."""
 from . import dbingest
 from . import dbread
 from . import dbstate
@@ -28,13 +17,9 @@ _GOLD = _q(['WITH', 'gold', 'AS', '(SELECT', 'doc,',
 
 
 def _part(col):
-    """The DEV/OOS partition of a document column, in SQL.
-
-    Parity form of cells.partition_of: the partition is the
-    parity of the same MD5 over the same keyed string, and the
-    parity of a hex integer is the parity of its last digit.
-    The fixture tests pin this expression against partition_of.
-    """
+    """The DEV/OOS partition of a document column, in SQL: the parity
+    form of cells.partition_of. The fixture tests pin this expression
+    against partition_of."""
     return _q(['CASE', 'WHEN', 'contains(', "'02468ace',",
                'right(md5(', "'lane14-sep-split:'", '||', col + '),',
                '1))', 'THEN', "'dev'", 'ELSE', "'oos'", 'END'])

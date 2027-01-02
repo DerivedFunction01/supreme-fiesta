@@ -1,21 +1,7 @@
-"""Filing cleaning: the published package's normalize call.
-
-The corpus stage cleans each filing document with the published
-cleaning package. The producer carries no cleaning
-composition of its own: cleaning is the package's single
-normalize call, with the options this consumer selects
-(table geometry off, cosmetic reflow off, attribute stripping
-off, non-displaying strip on). Removal of the inline tagged
-header and hidden blocks is normalize's standing default through
-the cleaner's first pass; no separate strip call stands here,
-and no second cleaner is authored (spec R-5). Cleaning
-correctness is the package's own test burden; this side's
-fixtures assert nothing about what the cleaner does to text.
-
-The dependency is imported at call time so the rest of the
-producer imports without it; a missing dependency is refused
-by name.
-"""
+"""Filing cleaning: the published package's normalize call. The
+producer carries no cleaning composition of its own and no second
+cleaner is authored; cleaning correctness is the package's own test
+burden. The dependency is imported at call time."""
 
 from __future__ import annotations
 

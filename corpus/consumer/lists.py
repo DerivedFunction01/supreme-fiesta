@@ -1,40 +1,7 @@
-"""The compiled word lists as the consumer reads them: data, under
-a set manifest, with the set hash as the list-set identity.
-
-The set stands at classifier/querytree/lists/ on the branch (the
-compilation act's home). Each file the manifest names is verified
-against the manifest's per-file sha256 before it is read; the
-manifest's set_hash is the list-set identity every hit store pair
-records. A file whose digest differs from the manifest is refused
-by name, and a set with no set_hash carries no identity and is
-refused.
-
-Entry forms, as the compiled set declares them:
-
-- plain entries: a word or phrase, rendered to a token tuple in
-  the corpus token form (entry_tokens below) and matched by the
-  one-pass trie matcher over the corpus token stream.
-- regex entries: word-bearing regexes, compiled as they stand and
-  matched over token windows of the corpus token stream by the
-  matcher (corpus/consumer/match.py).
-- template leg phrases: a template whose leaf carries a phrase leg
-  contributes that phrase as an entry under the template's own id,
-  carrying the template's slot types as its slot assignments.
-  Between legs are window compositions for the mining stages, not
-  sentence match entries, and do not enter the match set.
-
-Slot assignments come from the set's slot declarations: a slot
-whose filler set names a category and lists its fillers assigns
-its name to a hit on any listed filler entry of that category.
-Slots whose declarations carry no filler list assign nothing here;
-their form (generalizing, or fillers as separate entries) is list
-data the claim side reads, not a match-time fact.
-
-Entry identity is the category and the entry's index in its file,
-in manifest file order: an identity is stable for exactly one set
-identity, and a list change mints a new set identity under which
-the identities re-derive.
-"""
+"""The compiled word lists as the consumer reads them: data, under a
+set manifest, with the set hash as the list-set identity. Each file
+the manifest names is verified against its per-file sha256 before it
+is read; a mismatch is refused by name."""
 
 from __future__ import annotations
 
@@ -57,12 +24,8 @@ def default_lists_dir():
 
 def entry_tokens(text):
     """One list entry's text rendered to the corpus token form:
-    lowercased word forms with internal apostrophes or hyphens,
-    numbers kept whole, currency signs as their own tokens. This
-    renders list entries, the consumer's own input; corpus text is
-    never tokenized here, the corpus token stream arrives already
-    tokenized in the corpus records. The token form itself is the
-    tokenizer module's, the pattern's one home."""
+    lowercased word forms, numbers kept whole, currency signs as their
+    own tokens. Corpus text is never tokenized here."""
     return tuple(tokenize_mod.tokens_of(text))
 
 

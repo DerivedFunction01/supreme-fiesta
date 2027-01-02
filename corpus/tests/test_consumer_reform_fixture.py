@@ -1,17 +1,6 @@
-"""Fixture controls for the consumer completion: cached corpus
-files to the hit store in the DAG form, under the pair identity.
-
-Fictional throughout: two catalog rows, small filing documents, a
-fixture list set, and a stand-in hub client. The corpus build rides
-a plumbing double for the cleaning stage; no control here asserts
-anything about cleaning behavior, which is the published package's
-own test surface. The controls assert this side's behavior only:
-the verified intake, the match over the corpus token stream, the
-hit store's schema and publication form, the pair identity and its
-miss-by-construction read, the delta form, the ordered upload, and
-the slice export's standing form. No live connections, no real
-sleeps.
-"""
+"""Fixture controls for the consumer completion: cached corpus files
+to the hit store in the DAG form, under the pair identity. Fictional
+throughout. No live connections, no real sleeps."""
 
 from __future__ import annotations
 
@@ -328,10 +317,7 @@ def test_delta_extension_merges_under_the_extended_pair(tmp_path):
 
 class FakeProvider:
     """A stand-in remote-object provider with bucket semantics:
-    objects keyed by destination path, put_many batches of
-    (dest, source) entries, and a destination whose batch raises,
-    simulating a torn upload. Downloads serve the same store at
-    the hub seam the package's bucket provider calls."""
+    objects keyed by destination path, put_many batches of (dest, source)."""
 
     def __init__(self, fail_on_dest=None):
         self.store = {}

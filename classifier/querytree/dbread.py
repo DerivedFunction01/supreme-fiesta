@@ -1,11 +1,7 @@
-"""Serving reads over the fresh database in `db.py`.
-
-The read surfaces of the store live here: bounded results and
-streamed cursors only. A read returns a latest-state row set,
-an aggregate, a keyed page, or a streamed cursor over one
-chain; no read API materializes a whole chain as a list. Hash
-verification and the jsonl export stand here as the on-demand
-verbs over the same streamed reads."""
+"""Serving reads over the fresh database in `db.py`: bounded
+results and streamed cursors only; no read API materializes a whole
+chain as a list. Hash verification and the jsonl export stand here
+as the on-demand verbs over the same streamed reads."""
 
 
 import pathlib
@@ -255,11 +251,9 @@ def verify_store(store):
 
 
 def content_bytes(store):
-    """The store's content size: the summed byte length of
-    every chain's exported canonical lines. Content-derived,
-    so two stores holding identical content measure identical;
-    the database file's physical size is not content and never
-    enters a record."""
+    """The store's content size: the summed byte length of every
+    chain's exported canonical lines. The database file's physical
+    size is not content and never enters a record."""
     total = 0
     for chain in CHAINS:
         for entry in stream_entries(store, chain):
@@ -270,11 +264,9 @@ def content_bytes(store):
 
 
 def verify_hashes(store):
-    """Verify every chain's hash links, on demand only.
-
-    Streams each chain and recomputes each entry's hash from its
-    reconstructed record. A mismatch stands under "tears" with
-    its seq and the verified prefix count before it."""
+    """Verify every chain's hash links, on demand only: streams each
+    chain and recomputes each entry's hash from its reconstructed
+    record. A mismatch stands under "tears"."""
     counts, tears = {}, {}
     for chain in CHAINS:
         prev, count = "", 0
@@ -293,11 +285,9 @@ def verify_hashes(store):
 
 
 def export_store(store, out_dir):
-    """Write the store's chains out as jsonl chain files.
-
-    The export is the only jsonl the database produces, and it
-    streams: one entry at a time from a cursor, one line at a
-    time to the file, in seq order, in canonical form."""
+    """Write the store's chains out as jsonl chain files: the only
+    jsonl the database produces, streamed one entry at a time from a
+    cursor, in seq order, in canonical form."""
     out_dir = pathlib.Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     counts = {}

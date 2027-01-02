@@ -1,52 +1,7 @@
-"""The register's one-time migration acts, in code.
-
-This module carries the gold register's migration into two DAG
-snapshots roots under its own bucket, one per tranche, executing
-the register RelationSpec declarations in dag_specs under the
-publication discipline in publication and publish (parts first,
-catalog last).
-
-Register data mapping, executed on the dag_specs declarations
-(the declarations govern each relation's primary key, merge
-strategy, and sort order; fields beyond the key and join fields
-are this mapping):
-
-- Every relation's rows are restricted to its tranche's filings.
-  The filing key is (cik, fiscal_year), the register's grain; the
-  tranche of a filing is the tranche its cells were resolved
-  under: a filing whose cells carry the unseen manual read's
-  resolving lane is unseen, and every other filing is seen. On
-  the standing register this rule yields the tranches of record:
-  4,716 unseen filings and 10,284 seen filings.
-- accession_bridge carries its source columns entire.
-- filings gains its accession from accession_bridge (the bridge
-  is in the dataset, so the join contract does not change); its
-  declared form and filing-date fields carry null, because the
-  standing register's filings relation carries no such values.
-- cells and flags carry their source columns entire, beyond
-  their declared key fields: the payload is the register.
-- gen_records gains its accession from accession_bridge and
-  carries the GEN risk class, the class-independent class its
-  records stand for; its other columns are its source columns.
-- split gains its accession from accession_bridge and a tranche
-  column naming its filing's tranche; its other columns are its
-  source columns.
-
-Each tranche root publishes one checkpoint node whose snapshot id
-names the tranche and the source manifest (publication's
-register_snapshot_id over the source catalog.json and its sha256),
-with the tranche and the source manifest recorded in the node's
-metadata. Uploads ride publish.upload_dag_root under the seen/
-and unseen/ prefixes, parts first and catalog last.
-
-The spanning-join read contract over the two roots stands in
-spanning_join_sample: pin one snapshot id per DAG, compile the
-same views per DAG through the package's resolution, union each
-relation, and join on accession, CIK, and fiscal year.
-
-Transfer sources are read only: this module carries no act on
-any source-org bucket or dataset beyond reading it.
-"""
+"""The register's one-time migration acts, in code: the gold
+register migrates into two DAG snapshots roots under its own bucket,
+one per tranche, under the publication discipline in publication
+and publish. Transfer sources are read only."""
 
 from __future__ import annotations
 
@@ -77,10 +32,9 @@ def _sha256_file(path):
 
 
 def tranche_keys(source_dir):
-    """The two tranches' filing keys, read from the standing
-    register's relations in source_dir: unseen is the set of keys
-    whose cells the unseen manual read resolved; seen is every
-    other filing key the register carries."""
+    """The two tranches' filing keys, read from the standing register
+    in source_dir: unseen is the keys whose cells the unseen manual
+    read resolved; seen is every other filing key."""
     import pyarrow.parquet as pq
 
     source_dir = pathlib.Path(source_dir)
@@ -230,10 +184,9 @@ def build_register_root(source_dir, tranche, keys, root_dir,
 
 def migrate_register(source_dir, work_dir, bucket=None, token=None,
                      provider=None):
-    """The register migration entire: download-side relations in
-    source_dir, both roots built under work_dir and uploaded to
-    the register bucket under their tranche prefixes, parts first
-    and catalog last. Returns one record per tranche root."""
+    """The register migration entire: both roots built under work_dir
+    and uploaded to the register bucket under their tranche prefixes,
+    parts first and catalog last. Returns one record per root."""
     bucket = bucket or population.REGISTER_BUCKET
     source_dir = pathlib.Path(source_dir)
     manifest_sha = _sha256_file(source_dir / SOURCE_REGISTER_MANIFEST)
@@ -257,11 +210,9 @@ def migrate_register(source_dir, work_dir, bucket=None, token=None,
 
 
 def spanning_join_sample(seen_root, unseen_root, snapshot_ids, keys):
-    """The spanning-join read over a drawn sample of filing keys:
-    pin one snapshot id per DAG, compile the same views per DAG,
-    union each relation, and join the bridge to cells on
-    accession, CIK, and fiscal year. Returns the joined rows for
-    the sample, one mapping per (key, risk class)."""
+    """The spanning-join read over a drawn sample of filing keys: pin
+    one snapshot id per DAG, compile the same views per DAG, union each
+    relation, and join on accession, CIK, and fiscal year."""
     from edgar_sec.infra.storage.dag.working import resolution, traversal
 
     specs = dag_specs.register_relation_specs()

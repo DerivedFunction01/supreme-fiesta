@@ -29,13 +29,8 @@ def _context_key(ctx):
 
 def _parent_rows(store, ctx, node):
     """One parent's enumerated variant rows, from the bounded
-    per-context cache or enumerated on a miss. The cache
-    holds at most VARIANT_CACHE_PARENTS parents' row lists,
-    least recently used evicted first; the enumeration
-    itself streams through expand.variant_rows, so no pass
-    materializes the whole variant graph for a context
-    (A-03). The hashes in each row are the enumeration's
-    own, passed through to every consumer (B-08)."""
+    per-context cache or enumerated on a miss; the enumeration
+    streams, so no pass materializes the whole variant graph."""
     key = (str(store), _context_key(ctx), node["form_id"])
     rows = _VARIANT_ROW_CACHE.get(key)
     if rows is not None:
@@ -50,10 +45,9 @@ def _parent_rows(store, ctx, node):
 
 
 def stream_neighbours(store, cell):
-    """Stream the cell's neighbour rows (hash, generated
-    hash, candidate), hash-distinct, in serving-parent then
-    enumeration order. One parent's rows are in hand at a
-    time; the full graph is never materialized."""
+    """Stream the cell's neighbour rows (hash, generated hash,
+    candidate), hash-distinct, in serving-parent then enumeration
+    order. The full graph is never materialized."""
     ctx = expand_mod.context(store)
     seen = set()
     for node in serving_nodes(store, cell):
@@ -86,12 +80,9 @@ class _Deferred(Exception):
 def greedy_ceiling(store, cell, face_of, budget, beam=1,
                    claims_of=None, alpha=0.0, depth_cap=None,
                    recorded_pruned=frozenset()):
-    """Price a cell's combinations greedily to its ceiling.
-    The budget binds inside the loop; a stall runs one pair
-    probe. Beam width keeps that many path states per step.
-    Alpha prunes a step whose winner's gain on the min(P, R)
-    component does not cover alpha times the pricings the
-    step spent; depth_cap bounds the path's length."""
+    """Price a cell's combinations greedily to its ceiling. The
+    budget binds inside the loop; a stall runs one pair probe.
+    Beam width keeps that many path states per step."""
     neighbour_rows = list(stream_neighbours(store, cell))
     cands = [cand for _h, _hg, cand in neighbour_rows]
     hash_of = {id(cand): h for h, _hg, cand in neighbour_rows}

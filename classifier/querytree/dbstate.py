@@ -1,12 +1,7 @@
-"""Operator state and build-time tables for the store.
-
-Documents in the same flat fields form as entries (config,
-hold, fixtures, and the documents the list set loads name) live
-here, with the budget and hold verbs over the config and hold
-documents. The build-time tables with query weight, era bands
-and width vocabularies, load and serve here as well. All of it
-rides the store core in `db.py` for connections and the flat
-encoding."""
+"""Operator state and build-time tables for the store: documents in
+the same flat fields form as entries, with the budget and hold verbs
+over the config and hold documents. All of it rides the store core
+in `db.py` for connections and the flat encoding."""
 
 
 import json

@@ -1,13 +1,7 @@
 """Engine intake over the corpus: records, and the slice export.
-
-documents() yields the schema's document records as they stand:
-the re-formed engine's stages consume the records and the hit
-store (corpus/consumer/store.py), never a rebuilt text (R-9).
+documents() yields the schema's document records as they stand;
 slice_rows() is an export only, for stages outside the re-formed
-engine: it yields the standing slice form (doc, year, text), with
-the text rebuilt from the record's sentences for that export's
-own consumers. No re-formed surface reads it.
-"""
+engine. No re-formed surface reads it."""
 
 from __future__ import annotations
 

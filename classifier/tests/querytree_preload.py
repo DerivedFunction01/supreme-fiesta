@@ -1,34 +1,6 @@
-"""The Step 8 preload form for the querytree suites.
-
-Basis (test inspection account, 2026-12-30): the set paid a
-full engine init about 124 times per run although init output
-is byte-identical across calls by the engine's own control.
-This helper builds the template store once per session (one
-init, over the compiled list set and nothing else, the
-engine's intake on this branch) and hands every
-store-needing test a private directory copy of it. A test's
-store is a copy no other test has touched; no test reads a
-path another test writes; caches keyed by store path (the
-expand static cache) therefore cannot cross
-between tests, and test order cannot matter. Init-subject
-tests are the exception: they keep calling
-init directly, because init is their subject.
-
-Shared read-only preloads, computed once on the template:
-
-- the census record (the dimension census face over the
-  template store);
-- the fx|fas161 neighbour enumeration: the candidate list
-  with both hashes per candidate (the node hash and the
-  generated-state hash) and the generated-hash list.
-
-Vocabularies and expand contexts are per module in effect:
-load_vocabularies runs on the caller's own copy, and
-shared_context caches per store path, so a context is shared
-only among builds over one store in one state; a test that
-plants records into its copy builds on a path no other test
-shares.
-"""
+"""The preload form for the querytree suites: the template store is
+built once per session and every store-needing test gets a private
+directory copy of it, so test order cannot matter."""
 import pathlib
 import shutil
 import tempfile
@@ -80,8 +52,7 @@ def census_record():
 
 def neighbours():
     """The fx|fas161 enumeration, computed once on the template:
-    (candidate, node hash, generated-state hash) triples, plus
-    the generated-hash list the parity test hashes."""
+    (candidate, node hash, generated-state hash) triples."""
     global _NEIGHBOURS
     if _NEIGHBOURS is None:
         from classifier.querytree.store import node_hash
