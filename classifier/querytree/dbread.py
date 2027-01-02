@@ -133,6 +133,37 @@ def unscreened_candidates(store):
             conn.close()
 
 
+def doc_coverage(store, filing_key):
+    """One filing's coverage record, or None where no record stands.
+    Absence of a record is uncertified."""
+    if not stands(store):
+        return None
+    conn, owned = _read_conn(store)
+    try:
+        row = conn.execute(
+            _q(['SELECT', 'fully_read,', 'sentence_count', 'FROM',
+                'doc_coverage', 'WHERE', 'filing_key=?']),
+            (str(filing_key),),
+        ).fetchone()
+        if not row:
+            return None
+        return {
+            "filing_key": str(filing_key),
+            "fully_read": bool(row[0]),
+            "sentence_count": int(row[1]) if row[1] is not None else None,
+        }
+    finally:
+        if owned:
+            conn.close()
+
+
+def is_doc_fully_read(store, filing_key):
+    """True only when doc_coverage records fully_read=True for the
+    filing; missing or false reads as uncertified."""
+    record = doc_coverage(store, filing_key)
+    return bool(record and record["fully_read"])
+
+
 def latest_cells(store):
     """The latest record per cell, from the latest-state
     relation: one reconstructed record per cell, no rescan."""

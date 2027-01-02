@@ -41,6 +41,7 @@ _SCHEMA = (
     _q(['CREATE', 'TABLE', 'IF', 'NOT', 'EXISTS', 'width_vocabularies(kind', 'VARCHAR,', 'width', 'BIGINT,', 'PRIMARY', 'KEY(kind,', 'width))']),
     _q(['CREATE', 'TABLE', 'IF', 'NOT', 'EXISTS', 'hits(pos', 'BIGINT,', 'doc', 'VARCHAR,', 'form_id', 'VARCHAR,', 'gold', 'VARCHAR,', 'body', 'VARCHAR)']),
     _q(['CREATE', 'TABLE', 'IF', 'NOT', 'EXISTS', 'hits_meta(fingerprint', 'VARCHAR,', 'row_count', 'BIGINT)']),
+    _q(['CREATE', 'TABLE', 'IF', 'NOT', 'EXISTS', 'doc_coverage(filing_key', 'VARCHAR', 'PRIMARY', 'KEY,', 'fully_read', 'BOOLEAN,', 'sentence_count', 'BIGINT)']),
     _q(['CREATE', 'TABLE', 'IF', 'NOT', 'EXISTS', 'hit_cache(batch', 'BIGINT,', 'pos', 'BIGINT,', 'body', 'VARCHAR,', 'source_risk_class', 'VARCHAR,', 'span_start', 'BIGINT,', 'span_end', 'BIGINT,', 'boundary_form', 'VARCHAR,', 'filing_key', 'VARCHAR,', 'source_family', 'VARCHAR,', 'source_stem', 'VARCHAR,', 'PRIMARY', 'KEY(batch,', 'pos))']),
     _q(['CREATE', 'TABLE', 'IF', 'NOT', 'EXISTS', 'counters(name', 'VARCHAR', 'PRIMARY', 'KEY,', 'value', 'BIGINT)']),
 )

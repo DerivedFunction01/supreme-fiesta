@@ -94,23 +94,64 @@ def ingest_hit_rows(store, rows):
     return fingerprint
 
 
+def ingest_coverage_rows(store, rows):
+    """Load per-document coverage rows into doc_coverage, keyed by
+    filing_key. Duplicate keys collapse to the last row seen."""
+    rows = list(rows)
+    by_key = {}
+    for r in rows:
+        key = _text(r.get("filing_key"))
+        if key is None:
+            continue
+        count = r.get("sentence_count")
+        by_key[key] = (
+            key,
+            bool(r.get("fully_read", False)),
+            int(count) if count is not None else None,
+        )
+    fingerprint = sha(canon(rows))
+    conn, owned = _write_conn(store)
+    try:
+        conn.execute("BEGIN TRANSACTION")
+        try:
+            conn.execute("DELETE FROM doc_coverage")
+            _append_rows(
+                conn, "doc_coverage",
+                [by_key[k] for k in sorted(by_key)],
+            )
+            conn.execute("COMMIT")
+        except Exception:
+            conn.execute("ROLLBACK")
+            raise
+    finally:
+        if owned:
+            conn.close()
+    return fingerprint
+
+
 def ingest_hit_store(store, hit_root, corpus_identity,
                      list_set_identity, cache_root):
     """Load the consumer's hit store for one pair identity into the
-    hits table, through the consumer's pinned read form. Returns the
-    run record for the load: the pair and the row count."""
+    hits and doc_coverage tables, through the consumer's pinned read
+    form. A pre-cure root with no coverage relation leaves
+    doc_coverage empty."""
     from corpus.consumer import store as consumer_store
 
     rows = consumer_store.read_local(
         hit_root, corpus_identity, list_set_identity, cache_root)
+    coverage_rows = consumer_store.read_local_coverage(
+        hit_root, corpus_identity, list_set_identity, cache_root)
     fingerprint = ingest_hit_rows(store, rows)
-    set_document(store, "hit_store", {
+    ingest_coverage_rows(store, coverage_rows)
+    record = {
         "corpus_identity": corpus_identity,
         "list_set_identity": list_set_identity,
-        "rows": len(rows), "fingerprint": fingerprint})
-    return {"corpus_identity": corpus_identity,
-            "list_set_identity": list_set_identity,
-            "rows": len(rows), "fingerprint": fingerprint}
+        "rows": len(rows),
+        "coverage_rows": len(coverage_rows),
+        "fingerprint": fingerprint,
+    }
+    set_document(store, "hit_store", record)
+    return record
 
 
 def ingest_hits(store, hits_path):
