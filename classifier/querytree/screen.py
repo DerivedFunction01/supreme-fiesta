@@ -83,6 +83,60 @@ def strictness_of(node, ordering):
                for k in kinds)
 
 
+def load_section_markers(store):
+    """The section markers, as list data: the store's
+    section_markers document, loaded at init from the
+    compiled list set's section markers file."""
+    from . import dbstate
+    return dbstate.get_document(store, "section_markers") or {}
+
+
+def _marker_starts(statements, marker):
+    """Statement indices whose tokens carry the marker phrase
+    as one contiguous token run."""
+    words = tuple(_tokens(marker))
+    if not words:
+        return []
+    out = []
+    for i, stmt in enumerate(statements):
+        toks = _tokens(stmt)
+        n = len(words)
+        if any(tuple(toks[j:j + n]) == words
+               for j in range(len(toks) - n + 1)):
+            out.append(i)
+    return out
+
+
+def statement_sections(statements, pairs):
+    """The pool's section field: one section name per statement,
+    from the section-markers list data's (start, end) pairs;
+    outside every pair a statement stands None."""
+    spans = []
+    for start, end in pairs or []:
+        ends = _marker_starts(statements, end)
+        for s in _marker_starts(statements, start):
+            stop = next((e for e in ends if e > s),
+                        len(statements))
+            spans.append((s, stop, start))
+    sections = []
+    for i in range(len(statements)):
+        name, best = None, -1
+        for s, stop, start in spans:
+            if s <= i < stop and s > best:
+                best, name = s, start
+        sections.append(name)
+    return sections
+
+
+def section_sentences(statements, sections, idx):
+    """The statements standing in one statement's section, or
+    None when it stands outside every section."""
+    name = sections[idx] if idx < len(sections) else None
+    if name is None:
+        return None
+    return [s for s, n in zip(statements, sections) if n == name]
+
+
 TOK = re.compile(r"[a-z0-9]+")
 
 
@@ -314,7 +368,8 @@ def fire_or_series(node, sentence):
     return any(True for _ in matcher.match(toks))
 
 
-def _negation_outcomes(node, sentence, leg_outcomes, matcher):
+def _negation_outcomes(node, sentence, leg_outcomes, matcher,
+                       section=None):
     from . import trie as trie_mod
     toks, _offsets = trie_mod.tokenize("screen", sentence)
     hits = _starts_by_id(matcher, toks)
@@ -339,6 +394,22 @@ def _negation_outcomes(node, sentence, leg_outcomes, matcher):
             veto = subject_present and any(
                 abs(s - sp) <= width for s in starts for sp in spans)
             basis = "presence within width of a fired span"
+        elif scope == "section" and section is not None:
+            sec_starts = []
+            sec_subject = not subjects
+            for sec_stmt in section:
+                sec_toks, _off = trie_mod.tokenize(
+                    "screen", sec_stmt)
+                sec_hits = _starts_by_id(matcher, sec_toks)
+                for k in range(len(phrases)):
+                    sec_starts.extend(
+                        sec_hits.get(f"neg{j}p{k}", []))
+                if subjects and any(
+                        sec_hits.get(f"neg{j}s{k}")
+                        for k in range(len(subjects))):
+                    sec_subject = True
+            veto = bool(sec_starts) and sec_subject
+            basis = "presence in section"
         else:
             veto = False
             basis = "not-evaluated: no section structure"
@@ -354,12 +425,13 @@ def _negation_outcomes(node, sentence, leg_outcomes, matcher):
     return out
 
 
-def negation_outcomes(node, sentence, leg_outcomes):
+def negation_outcomes(node, sentence, leg_outcomes, section=None):
     """Per-negation scope evaluation over one sentence: sentence
-    scope vetoes on presence, local_window within the negation's
-    width of a fired leg's span, section scope is not evaluated."""
+    scope on presence, local_window within a fired span's width,
+    section scope on presence in the sentence's section."""
     return _negation_outcomes(node, sentence, leg_outcomes,
-                              _node_matcher(node, legs=False))
+                              _node_matcher(node, legs=False),
+                              section=section)
 
 
 _FINGERPRINT_CACHE = []

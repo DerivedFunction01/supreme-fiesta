@@ -52,6 +52,10 @@ def load_list_tables(store, lists_dir=None):
             ("open_slots", "slots.json")):
         set_document(store, doc_name, json.loads(
             (lists_dir / file_name).read_text()))
+    markers_path = lists_dir / "section_markers.json"
+    if markers_path.exists():
+        set_document(store, "section_markers", json.loads(
+            markers_path.read_text()))
     set_document(store, "context_sets",
                  {"sets": {}, "source": "list set context terms"})
     return identity

@@ -420,7 +420,7 @@ class ClaimService:
         return result
 
     def resolve_document(self, nodes, doc, sentences,
-                         labels_of=None):
+                         labels_of=None, sections=None):
         """The ordering cascade over one document: per risk class, the
         statement sequence in reading order, resolved by
         screen.resolve_sequence. Returns {risk_class: end_state}."""
@@ -443,8 +443,12 @@ class ClaimService:
                         hit = screen_mod.fire_or_series(
                             node, stmt)
                     if hit:
+                        sec = None
+                        if sections is not None:
+                            sec = screen_mod.section_sentences(
+                                sentences, sections, idx)
                         negs = screen_mod.negation_outcomes(
-                            node, stmt, outcomes)
+                            node, stmt, outcomes, section=sec)
                         if any(o["veto"] for o in negs):
                             hit = False
                 if hit:
