@@ -127,6 +127,20 @@ assignments. The filing key is a declared index key, so keyed mining
 scans route through its key-index relation and part key ranges prune
 before any read."""
 
+COVERAGE_RELATION = RelationDeclaration(
+    name="coverage",
+    fields=(("filing_key", "string"), ("accession", "string"),
+            ("cik", "string"), ("fiscal_year", "int64"),
+            ("fully_read", "bool"), ("sentence_count", "int64")),
+    primary_key=("filing_key",),
+    merge_strategy="upsert",
+    sort_order=("filing_key",),
+    index_keys=("filing_key",),
+)
+"""Per-document scan coverage: one row per scanned filing,
+including zero-hit filings, recording full-read certification
+and sentence count."""
+
 
 def _arrow_type(name):
     import pyarrow as pa
@@ -178,6 +192,11 @@ def register_relation_specs():
 def hit_relation_spec():
     """The hit relation's RelationSpec object."""
     return relation_spec(HIT_RELATION)
+
+
+def coverage_relation_spec():
+    """The coverage relation's RelationSpec object."""
+    return relation_spec(COVERAGE_RELATION)
 
 
 def catalog_relation_specs():

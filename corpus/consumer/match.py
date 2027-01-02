@@ -85,13 +85,15 @@ def _regex_hits(entry, tokens):
     return hits
 
 
-def match_index(index, list_set):
-    """Every hit row over the index, in the hit relation's sort
-    order (filing_key, sentence_index, entry_id)."""
+def match_index_with_coverage(index, list_set):
+    """Every hit row and per-document coverage row over the index,
+    sorted by each relation's sort order."""
     matcher = trie_mod.Matcher("corpus", list_set.trie_patterns())
     by_id = list_set.by_id()
     rows = []
+    coverage_rows = []
     for record, sentences in index.documents():
+        sentences_read = 0
         for sentence_index, tokens in enumerate(sentences):
             occurrences = {}
             for entry_id, start, _end in matcher.match(tokens):
@@ -111,10 +113,36 @@ def match_index(index, list_set):
                     "token_positions": sorted(set(starts)),
                     "slot_assignments": list(entry.slot_assignments),
                 })
+            sentences_read += 1
+        fully_read = (
+            sentences_read == len(sentences)
+            and bool(record.get("fully_read", True))
+        )
+        coverage_rows.append({
+            "filing_key": record["filing_key"],
+            "accession": record["accession"],
+            "cik": record["cik"],
+            "fiscal_year": int(record["fiscal_year"]),
+            "fully_read": fully_read,
+            "sentence_count": len(sentences),
+        })
     rows.sort(key=lambda row: (
         row["filing_key"], row["sentence_index"], row["entry_id"],
     ))
-    return rows
+    coverage_rows.sort(key=lambda row: row["filing_key"])
+    return rows, coverage_rows
+
+
+def match_index(index, list_set):
+    """Every hit row over the index, in the hit relation's sort
+    order (filing_key, sentence_index, entry_id)."""
+    return match_index_with_coverage(index, list_set)[0]
+
+
+def match_records_with_coverage(records, list_set):
+    """Every hit row and coverage row over an iterable of corpus
+    records: the per-run index built once, then one-pass match."""
+    return match_index_with_coverage(CorpusIndex(records), list_set)
 
 
 def match_records(records, list_set):

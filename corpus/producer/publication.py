@@ -9,6 +9,7 @@ import hashlib
 import json
 
 HIT_SCHEMA_VERSION = "1.0.0"
+COVERAGE_SCHEMA_VERSION = "1.0.0"
 
 
 def _sha256_text(text):
@@ -150,9 +151,12 @@ def publish_hit_node(root, relations, corpus_identity, list_set_identity,
         corpus_identity, list_set_identity, kind,
         parent["snapshot_id"] if parent else None,
     )
+    schema_versions = {"hits": HIT_SCHEMA_VERSION}
+    if "coverage" in relations:
+        schema_versions["coverage"] = COVERAGE_SCHEMA_VERSION
     manifest = build_manifest(
         snapshot_id, kind, relations,
-        schema_versions={"hits": HIT_SCHEMA_VERSION},
+        schema_versions=schema_versions,
         metadata=pair_identity(corpus_identity, list_set_identity),
         parent=parent, created_at=created_at,
     )

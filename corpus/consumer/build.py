@@ -23,10 +23,13 @@ def build_hit_store(corpus_dir, hit_root, lists_dir=None,
     corpus_identity = corpus.identity()
     list_set = lists_mod.load_list_set(lists_dir)
     records = list(corpus.records())
-    rows = match_mod.match_records(records, list_set)
+    rows, coverage_rows = match_mod.match_records_with_coverage(
+        records, list_set
+    )
     record = store_mod.publish_hit_store(
         hit_root, rows, corpus_identity, list_set.identity,
         expected_parent_id, created_at=created_at,
+        coverage_rows=coverage_rows,
     )
     record.update({
         "documents": len(records),
@@ -52,10 +55,13 @@ def publish_extension(corpus_dir, hit_root, lists_dir, corpus_identity,
             "extension list set does not match the parent node's pair"
         )
     records = list(corpus.records())
-    rows = match_mod.match_records(records, list_set)
+    rows, coverage_rows = match_mod.match_records_with_coverage(
+        records, list_set
+    )
     record = store_mod.publish_hit_store(
         hit_root, rows, corpus_identity, list_set.identity,
         expected_parent_id, parent=parent, created_at=created_at,
+        coverage_rows=coverage_rows,
     )
     record.update({
         "documents": len(records),

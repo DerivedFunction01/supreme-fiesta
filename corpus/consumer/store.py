@@ -15,15 +15,12 @@ from corpus.producer import publish as publish_mod
 HITCACHE_PREFIX = "hitcache/"
 
 
-def _stage_part(root, snapshot_id, rows):
-    """Write the hit rows as one parquet part under the snapshot
-    id and return its descriptor, with the filing-key range the
-    query layer prunes on."""
+def _stage_relation_part(root, snapshot_id, rows, declaration, spec):
+    """Write rows for one relation as a single parquet part under
+    the snapshot id and return its descriptor."""
     import pyarrow as pa
     import pyarrow.parquet as pq
 
-    declaration = dag_specs.HIT_RELATION
-    spec = dag_specs.hit_relation_spec()
     columns = {name: [] for name, _ in declaration.fields}
     for row in rows:
         for name, _kind in declaration.fields:
@@ -47,9 +44,19 @@ def _stage_part(root, snapshot_id, rows):
     }
 
 
+def _stage_part(root, snapshot_id, rows):
+    """Write the hit rows as one parquet part under the snapshot
+    id and return its descriptor, with the filing-key range the
+    query layer prunes on."""
+    return _stage_relation_part(
+        root, snapshot_id, rows,
+        dag_specs.HIT_RELATION, dag_specs.hit_relation_spec(),
+    )
+
+
 def publish_hit_store(root, rows, corpus_identity, list_set_identity,
                       expected_parent_id, parent=None, branch="main",
-                      created_at=""):
+                      created_at="", coverage_rows=None):
     """Publish one hit node under its pair identity and return its run
     record. With a parent, the node is a delta under an unchanged pair;
     without one, a checkpoint. A stale parent raises StaleParentError."""
@@ -70,6 +77,18 @@ def publish_hit_store(root, rows, corpus_identity, list_set_identity,
         root / snapshot_id, path_prefix=f"{snapshot_id}/",
     )
     relations = {dag_specs.HIT_RELATION.name: [part], **index_relations}
+    if coverage_rows is not None:
+        cov_decl = dag_specs.COVERAGE_RELATION
+        cov_spec = dag_specs.coverage_relation_spec()
+        cov_part = _stage_relation_part(
+            root, snapshot_id, coverage_rows, cov_decl, cov_spec
+        )
+        cov_index = build_index_parts(
+            [(root / cov_part["path"], cov_part["path"])], cov_spec,
+            root / snapshot_id, path_prefix=f"{snapshot_id}/",
+        )
+        relations[cov_decl.name] = [cov_part]
+        relations.update(cov_index)
     record = publication_mod.publish_hit_node(
         root, relations, corpus_identity, list_set_identity,
         expected_parent_id, parent=parent, branch=branch,
@@ -77,6 +96,8 @@ def publish_hit_store(root, rows, corpus_identity, list_set_identity,
     )
     publish_mod._checkpoint_catalog(root / publish_mod._catalog_names()[0])
     record["row_count"] = len(rows)
+    if coverage_rows is not None:
+        record["coverage_count"] = len(coverage_rows)
     return record
 
 
@@ -219,6 +240,48 @@ class HitStoreReader:
         return rows
 
 
+    def coverage_for_pair(self, corpus_identity, list_set_identity):
+        """Every coverage row under the pair, or [] where the pinned
+        lineage carries no coverage relation (pre-cure hit root)."""
+        snapshot_id = self.snapshot_for_pair(
+            corpus_identity, list_set_identity
+        )
+        if snapshot_id is None:
+            raise LookupError(
+                "no hit store resolvable for pair: corpus "
+                + corpus_identity + ", lists " + list_set_identity
+            )
+        lineage = self._materialize_lineage(snapshot_id)
+        cov_name = dag_specs.COVERAGE_RELATION.name
+        if not any(cov_name in node.relations for node in lineage.nodes):
+            return []
+        from edgar_sec.infra.storage.dag.working.resolution import (
+            compile_virtual_views,
+        )
+        from edgar_sec.infra.storage import duckdb as duckdb_storage
+
+        spec = dag_specs.coverage_relation_spec()
+        con = duckdb_storage.connect(database=":memory:")
+        try:
+            views = compile_virtual_views(
+                con, [spec], lineage, self.cache_root
+            )
+            fetched = con.execute(
+                "SELECT filing_key, accession, cik, fiscal_year, "
+                "fully_read, sentence_count FROM " + views[spec.name]
+                + " ORDER BY filing_key"
+            ).fetchall()
+        finally:
+            con.close()
+        names = [name for name, _ in dag_specs.COVERAGE_RELATION.fields]
+        rows = []
+        for values in fetched:
+            row = dict(zip(names, values))
+            row["fully_read"] = bool(row["fully_read"])
+            rows.append(row)
+        return rows
+
+
 def read_local(root, corpus_identity, list_set_identity, cache_root):
     """The pinned read over a local snapshots root, through the
     reader form above with the published package's local
@@ -229,6 +292,18 @@ def read_local(root, corpus_identity, list_set_identity, cache_root):
 
     reader = HitStoreReader(LocalDirectoryProvider(root), cache_root)
     return reader.rows_for_pair(corpus_identity, list_set_identity)
+
+
+def read_local_coverage(root, corpus_identity, list_set_identity,
+                        cache_root):
+    """The pinned coverage read over a local snapshots root, or []
+    where the snapshot carries no coverage relation."""
+    from edgar_sec.infra.storage.remote.local import (
+        LocalDirectoryProvider,
+    )
+
+    reader = HitStoreReader(LocalDirectoryProvider(root), cache_root)
+    return reader.coverage_for_pair(corpus_identity, list_set_identity)
 
 
 def upload_hit_root(local_root, bucket, token=None, provider=None,
