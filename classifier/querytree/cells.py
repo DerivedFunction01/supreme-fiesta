@@ -469,10 +469,9 @@ class ClaimService:
                              excluded_families=None,
                              bp_labels_of=None, reason_tags_of=None,
                              section_pairs=None):
-        """Evaluate one node over a document's tag-partitioned pool
-        and Option C view. Reads only the node's own partition and
-        applies the node's exclude_boilerplate list in-tree. Returns
-        (fired, partition_hits)."""
+        """Evaluate one node over a tag-partitioned pool and Option C
+        view; reads only the node's own partition and applies its
+        exclude_boilerplate list in-tree. Returns (fired, hits)."""
         if pool is None:
             body = self.bodies.get(doc)
             if not body:

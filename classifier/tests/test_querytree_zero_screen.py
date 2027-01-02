@@ -1,6 +1,5 @@
-"""Fixture controls for Step 5: the explicit-zero screen data file,
-its inputs.json classification (unregistered in manifest.json), and
-the standing zero representation and ClaimService.zero_claim path.
+"""Fixture controls for Step 5: zero_screen.json classification
+(unregistered in manifest.json) and the ClaimService.zero_claim path.
 Fixtures are fictional and minimal."""
 
 import json

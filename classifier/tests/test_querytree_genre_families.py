@@ -1,7 +1,6 @@
-"""Fixture controls for Step 6: widened risk-factor recital and
-litigation families exist as classified list data only, unregistered
-in manifest.json and absent from BOILERPLATE_CLASSES until Step 3
-drop-risk measurement lands."""
+"""Fixture controls for Step 6: widened genre families stand as
+classified list data only, unregistered in manifest.json and absent
+from BOILERPLATE_CLASSES pending Step 3 measurement."""
 
 import json
 import pathlib
